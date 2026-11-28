@@ -173,9 +173,9 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],
 const uniq=a=>[...new Set(a)];
 const norm=s=>String(s).toLowerCase().trim().replace(/[.!?,;:]+$/,'').replace(/\s+/g,' ');
 const LS='bmkendiri_v1';
-let S={nama:'',sekolah:'SK Langkawi, Kuah (KBA6013)',tahun:1,consent:false,bintang:0,a:0,c:0,streak:0,best:0,units:{},last:0,pal:'1',mode:'light'};
+let S={nama:'',sekolah:'SK Langkawi, Kuah (KBA6013)',tahun:1,consent:false,bintang:0,a:0,c:0,streak:0,best:0,units:{},sps:{},last:0,pal:'1',mode:'light'};
 let CAP={db:null,user:null,room:null,dl:null,sample:null},UID=null,PEERS=[];
-let tab='latihan',timers=[],sel={},run=null;
+let MY='';let tab='latihan',timers=[],sel={},run=null;
 function clearT(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]}
 async function cap(n){try{return await window.claude.use(n)}catch(e){return null}}
 function load(){try{const j=localStorage.getItem(LS);if(j)Object.assign(S,JSON.parse(j))}catch(e){}}
@@ -294,10 +294,10 @@ n:['Karangan terdiri daripada pendahuluan, isi dan penutup. Setiap isi ditulis d
 f:[[1,'Perenggan mempunyai idea utama dan idea ___.','sokongan','kosong|asing|lain'],[2,'Bahagian pertama karangan ialah ___.','pendahuluan','penutup|isi|tajuk kecil'],[2,'Bahagian akhir karangan ialah ___.','penutup','pendahuluan|isi|tajuk'],[3,'Ejaan yang betul ialah ___ rumah.','di','dirumah|dii|dee'],[3,'Ejaan yang betul ialah buku itu ___ oleh Ali.','dibaca','di baca|dibacaa|dibacah'],[3,'Awalan di- pada dimakan ditulis ___.','rapat','berasingan|dengan sengkang|dengan koma'],[3,'Kata sendi nama di pada di sekolah ditulis ___.','berasingan','rapat|dengan sengkang|dengan noktah']],
 pr:[[1,'Ayat topik','Menyatakan idea utama'],[2,'Isi karangan','Ditulis dalam perenggan berasingan'],[3,'di rumah','di ditulis berasingan'],[3,'dimakan','di- ditulis rapat']],
 k:[[2,'Rancang kerangka karangan Hari Sukan Sekolah dengan pendahuluan, dua isi dan penutup.','Pendahuluan: hari sukan sekolah; Isi 1: acara larian; Isi 2: acara kumpulan; Penutup: perasaan dan harapan.']]});
-U(3,'Aspek Seni Bahasa','3.S1','Pantun, syair, sajak dan lagu',['SP 4.1.1 Bercerita dengan gaya bahasa yang indah dan santun (simpulan bahasa)','SP 4.2.1 Melafazkan pantun dan menjelaskan maksud','SP 4.2.3 Melagukan syair dan mendeklamasikan sajak','SP 4.3.2 Mengubah suai cerita yang ada unsur pengajaran'],{
-n:['Syair mempunyai empat baris serangkap dengan rima akhir a-a-a-a dan biasanya bercerita.','Pantun empat kerat mempunyai pembayang dan maksud dengan rima a-b-a-b.','Simpulan bahasa contohnya buah hati bermaksud orang yang disayangi, makan angin bermaksud bersiar-siar.'],
-f:[[0,'Simpulan bahasa makan angin bermaksud ___.','bersiar-siar','makan banyak|berlari|tidur'],[0,'Simpulan bahasa buah hati bermaksud orang yang ___.','disayangi','dibenci|dilupakan|ditakuti'],[1,'Pantun empat kerat mempunyai rima akhir ___.','a-b-a-b','a-a-a-a|a-b-c-d|b-b-a-a'],[2,'Syair mempunyai ___ baris serangkap.','empat','dua|tiga|enam'],[2,'Rima akhir syair ialah ___.','a-a-a-a','a-b-a-b|a-b-c-d|a-b-b-a'],[2,'Puisi bebas yang disusun dalam rangkap ialah ___.','sajak','pantun|syair|gurindam'],[3,'Cerita yang mempunyai unsur ___ boleh kita ubah suai secara berpandu.','pengajaran','kesedihan sahaja|tiada makna|pergaduhan sahaja']],
-pr:[[0,'makan angin','Bersiar-siar'],[0,'buah hati','Orang yang disayangi'],[2,'syair','Empat baris, rima a-a-a-a'],[2,'sajak','Puisi bebas dalam rangkap']],
+U(3,'Aspek Seni Bahasa','3.S1','Simpulan bahasa, bandingan semacam, perumpamaan, pantun, syair, sajak dan lagu',['SP 4.1.1 Bercerita dengan gaya bahasa yang indah dan santun (simpulan bahasa, bandingan semacam, perumpamaan)','SP 4.2.1 Melafazkan pantun dan menjelaskan maksud','SP 4.2.3 Melagukan syair dan mendeklamasikan sajak','SP 4.3.2 Mengubah suai cerita yang ada unsur pengajaran','SP 4.2.2 Menyanyikan lagu kanak-kanak dan lagu rakyat serta menjelaskan maksud bahasa indah dalam lirik','SP 4.3.1 Mencipta pantun empat kerat dan sajak secara berpandu','SP 4.3.3 Mengubah suai seni kata lagu secara berpandu'],{
+n:['Syair mempunyai empat baris serangkap dengan rima akhir a-a-a-a dan biasanya bercerita.','Pantun empat kerat mempunyai pembayang dan maksud dengan rima a-b-a-b.','Simpulan bahasa contohnya buah hati bermaksud orang yang disayangi, makan angin bermaksud bersiar-siar.','Bandingan semacam membandingkan dua perkara dengan kata seperti, bagai atau umpama, contohnya putih seperti kapas.','Perumpamaan ialah ungkapan yang bermula dengan seperti atau bagai dan mengandungi pengajaran, contohnya bagai aur dengan tebing.','Sajak ialah puisi moden yang tidak terikat dengan rima tetap. Lagu rakyat dan lagu kanak-kanak mempunyai lirik atau seni kata yang indah.'],
+f:[[0,'Simpulan bahasa makan angin bermaksud ___.','bersiar-siar','makan banyak|berlari|tidur'],[0,'Simpulan bahasa buah hati bermaksud orang yang ___.','disayangi','dibenci|dilupakan|ditakuti'],[1,'Pantun empat kerat mempunyai rima akhir ___.','a-b-a-b','a-a-a-a|a-b-c-d|b-b-a-a'],[2,'Syair mempunyai ___ baris serangkap.','empat','dua|tiga|enam'],[2,'Rima akhir syair ialah ___.','a-a-a-a','a-b-a-b|a-b-c-d|a-b-b-a'],[2,'Puisi bebas yang disusun dalam rangkap ialah ___.','sajak','pantun|syair|gurindam'],[3,'Cerita yang mempunyai unsur ___ boleh kita ubah suai secara berpandu.','pengajaran','kesedihan sahaja|tiada makna|pergaduhan sahaja'],[0,'Putih seperti kapas ialah contoh ___.','bandingan semacam','simpulan bahasa|pantun|syair'],[0,'Bagai aur dengan tebing ialah contoh ___.','perumpamaan','pantun|sajak|syair'],[4,'Seni kata lagu juga dipanggil ___.','lirik','tajuk|rima|pembayang'],[5,'Pantun empat kerat terdiri daripada pembayang dan ___.','maksud','tajuk|lagu|noktah'],[6,'Mengubah suai seni kata lagu bermaksud mengubah ___ lagu itu.','perkataan','irama sahaja|warna|saiz']],
+pr:[[0,'makan angin','Bersiar-siar'],[0,'buah hati','Orang yang disayangi'],[0,'bagai aur dengan tebing','Saling bergantung'],[0,'putih seperti kapas','Bandingan semacam'],[2,'syair','Empat baris, rima a-a-a-a'],[2,'sajak','Puisi bebas dalam rangkap'],[4,'seni kata','Lirik lagu']],
 k:[[1,'Apakah beza pantun dengan syair? Terangkan dua perbezaan.','Pantun ada pembayang dan maksud, rima a-b-a-b; syair biasanya bercerita, empat baris serangkap, rima a-a-a-a.']]});
 U(3,'Aspek Tatabahasa','3.T1','Golongan kata dan pembentukan kata',['SP 5.1.1 Kata nama am','SP 5.1.2 Kata kerja aktif transitif dan tak transitif','SP 5.1.3 Kata adjektif jarak','SP 5.1.4 Kata hubung','SP 5.2.1 Kata dasar','SP 5.2.2 Kata majmuk','SP 5.2.3 Kata ganda penuh'],{
 n:['Kata kerja transitif mesti diikuti objek, contohnya Ali membaca buku. Kata kerja tak transitif tidak memerlukan objek, contohnya Adik tidur.','Kata adjektif jarak: jauh, dekat. Kata hubung: dan, atau, tetapi, kerana, supaya.','Kata ganda penuh ialah kata dasar yang diulang penuh, contohnya kanak-kanak, rumah-rumah.'],
@@ -422,7 +422,7 @@ pr:[[2,'Adik membaca buku.','Ayat aktif'],[2,'Buku dibaca oleh adik.','Ayat pasi
 k:[[2,'Tukarkan kepada ayat pasif: Cikgu menegur murid yang lewat.','Murid yang lewat ditegur oleh cikgu.']]});
 
 /* pembantu bank soalan */
-function X(id,items){const u=UN.find(x=>x.id===id);if(!u)throw new Error('unit?'+id);const seen=new Set(u.f.map(i=>i[1]+'|'+i[2]));items.forEach(i=>{const k=i[1]+'|'+i[2];if(!seen.has(k)){seen.add(k);u.f.push(i)}})}
+function X(id,items){const u=UN.find(x=>x.id===id);if(!u)throw new Error('unit?'+id);const seen=new Set(u.f.map(i=>i[1]+'|'+i[2]));items.forEach(i=>{i=i.slice();i[0]=-1;const k=i[1]+'|'+i[2];if(!seen.has(k)){seen.add(k);u.f.push(i)}})}
 function cls(sp,t,pairs,cats){cats=cats||[...new Set(pairs.map(p=>p[1]))];return pairs.map(p=>[sp,t.split('{w}').join(p[0]),p[1],cats.filter(x=>x!==p[1]).join('|')])}
 function Q(sp,t,a,d){return [sp,t,a,d]}
 
@@ -1387,7 +1387,7 @@ X('2.T1',K(0,0,12));X('2.T2',K(0,30,45));
 X('3.M1',[...SITS(0,0,22),...TQ.slice(0,14),...INT(0,0,30)]);
 X('3.R1',[...antQ(0,45).slice(30),...sinQ(0,26).slice(18),...K(0,0,12)]);
 X('3.W1',[...SPS(0,0,30),...TB(0,10,34),...DIS(0)]);
-X('3.S1',[...SBS(0,SBX),...PRS(0,0,6)]);
+X('3.S1',[...SBS(0,SBX)]);
 X('3.T1',[...K(0,0,40),...KGS(0,0,14)]);
 X('3.T2',[...Y(0,0,40),...TB(0,0,26)]);
 X('4.M1',[...SITS(0,6,30),...TQ.slice(4,20),...INT(0,15,45)]);
@@ -1436,6 +1436,39 @@ X('6.S1',[Q(0,'Seloka ialah puisi ___.','tradisional','moden|asing|iklan'),Q(0,'
 X('2.R1',[Q(0,'Sinonim bagi indah ialah ___.','cantik','hodoh|buruk|kotor'),Q(0,'Antonim bagi kaya ialah ___.','miskin','senang|besar|cantik')]);
 X('2.T3',[Q(0,'Kata ganda bagi pokok ialah ___.','pokok-pokok','pokok pokok|pokokan|pokokpokok'),Q(0,'Kata ganda bagi bunga ialah ___.','bunga-bunga','bunga bunga|bungaan|bungabunga')]);
 
+X('3.S1',[
+Q(0,'Putih seperti kapas ialah contoh ___.','bandingan semacam','simpulan bahasa|pantun|syair'),
+Q(0,'Kata yang sering digunakan dalam bandingan semacam ialah ___.','seperti','tetapi|kerana|supaya'),
+Q(0,'Hitam seperti arang bermaksud sangat ___.','hitam','putih|tinggi|manis'),
+Q(0,'Laju seperti kilat bermaksud sangat ___.','laju','perlahan|berat|tinggi'),
+Q(0,'Manis seperti gula bermaksud sangat ___.','manis','pahit|masam|masin'),
+Q(0,'Bagai aur dengan tebing ialah contoh ___.','perumpamaan','pantun|sajak|simpulan bahasa'),
+Q(0,'Perumpamaan biasanya bermula dengan kata ___.','seperti atau bagai','kerana atau supaya|dan atau tetapi|di atau ke'),
+Q(0,'Bagai aur dengan tebing bermaksud saling ___.','bergantung','bergaduh|melupakan|menjauhi'),
+Q(0,'Seperti kucing dengan tikus bermaksud selalu ___.','bergaduh','bermain|berkawan|berkongsi'),
+Q(0,'Bagai pinang dibelah dua bermaksud sangat ___.','serupa','berbeza|tinggi|jauh'),
+Q(0,'Bagai isi dengan kuku bermaksud sangat ___.','rapat','jauh|benci|berbeza'),
+Q(0,'Seperti ayam kehilangan induk bermaksud ___.','kebingungan','gembira|kenyang|marah'),
+Q(0,'Seperti cacing kepanasan bermaksud ___.','gelisah','tenang|lapar|mengantuk'),
+Q(0,'Bagai kacang lupakan kulit bermaksud orang yang melupakan ___.','asal usulnya','buku|makanannya|kasutnya'),
+Q(0,'Pantun dua kerat mempunyai ___ baris.','dua','tiga|empat|enam'),
+Q(0,'Dalam pantun empat kerat, baris pertama dan kedua ialah ___.','pembayang','maksud|tajuk|rima'),
+Q(0,'Dalam pantun empat kerat, baris ketiga dan keempat ialah ___.','maksud','pembayang|tajuk|bait'),
+Q(0,'Dalam pantun "Pulau Pandan jauh ke tengah, Gunung Daik bercabang tiga", baris tersebut ialah ___.','pembayang','maksud|tajuk|rima'),
+Q(0,'"Budi baik dikenang juga" bermaksud budi yang baik tidak akan ___.','dilupakan','dibuang|dijual|dimarahi'),
+Q(0,'Sajak tidak terikat dengan ___ yang tetap.','rima','tajuk|huruf|nama'),
+Q(0,'Rangkap sajak terdiri daripada beberapa ___.','baris','kerat sahaja|nombor|gambar'),
+Q(0,'Menyampaikan sajak dengan intonasi dan gaya yang sesuai dipanggil ___ sajak.','mendeklamasi','menyalin|menyanyikan|mengira'),
+Q(0,'Syair dilagukan dengan ___ tertentu.','lagu','warna|saiz|nombor'),
+Q(0,'Menyanyikan syair dipanggil ___ syair.','melagukan','mendeklamasi|menyalin|menulis'),
+Q(0,'Seni kata lagu juga dipanggil ___.','lirik','tajuk|rima|pembayang'),
+Q(0,'Lagu "Rasa Sayang" ialah lagu ___.','rakyat','pop moden|iklan|asing sahaja'),
+Q(0,'Lagu kanak-kanak biasanya mempunyai ___ yang mudah.','lirik','nombor|gambar|tulisan khat'),
+Q(0,'Mengubah suai seni kata lagu bermaksud mengubah ___ lagu itu.','perkataan','irama sahaja|warna|saiz'),
+Q(0,'Semasa menyanyi, kita perlu menyebut ___ dengan jelas.','lirik','nombor|warna|bentuk'),
+Q(0,'Cerita yang ada unsur pengajaran boleh diubah suai dengan ___ guru.','bimbingan','larangan|gambar|bunyi'),
+]);
+
 
 const BIDANG={M:'Mendengar dan Bertutur',R:'Membaca',W:'Menulis',S:'Aspek Seni Bahasa',T:'Aspek Tatabahasa'};
 function unitsOf(y){return UN.filter(u=>u.y===y)}
@@ -1467,12 +1500,12 @@ function mkPool(us,kuiz){
 }
 function picQs(us){const out=[];if(S.tahun>2||!us.length)return out;
  shuf(ART_KEYS).slice(0,4).forEach(k=>{const ds=shuf(ART_KEYS.filter(x=>x!==k)).slice(0,3);
-  out.push({t:'mcq',u:us[0],sp:0,art:k,text:'Apakah nama gambar ini?',opts:shuf([k,...ds]),ans:k,ex:'Perkataan ini ialah '+k+'.'})});return out}
+  out.push({t:'mcq',u:us[0],sp:-1,art:k,text:'Apakah nama gambar ini?',opts:shuf([k,...ds]),ans:k,ex:'Perkataan ini ialah '+k+'.'})});return out}
 function pickQs(us,n,kuiz){let pool=mkPool(us,kuiz).concat(picQs(us));
  pool=shuf(pool);const seen=new Set(),out=[];
  for(const q of pool){const key=q.t+q.text+(q.ans||'')+(q.pairs?q.pairs[0][0]:'')+(q.art||'');if(seen.has(key))continue;seen.add(key);out.push(q);if(out.length>=n)break}
  return out}
-function rec(u,ok){S.a++;if(ok){S.c++;S.streak++;if(S.streak>S.best)S.best=S.streak}else S.streak=0;
+function rec(u,ok,sp){S.a++;if(sp!=null&&sp>=0){const k=u.id+'#'+sp;const r=(S.sps||(S.sps={}))[k]||(S.sps[k]=[0,0]);r[0]++;if(ok)r[1]++}if(ok){S.c++;S.streak++;if(S.streak>S.best)S.best=S.streak}else S.streak=0;
  const r=S.units[u.id]||(S.units[u.id]=[0,0]);r[0]++;if(ok)r[1]++;S.last=Date.now()}
 function level(){const b=S.bintang;return b>=300?'Pakar Bahasa':b>=150?'Pelajar Emas':b>=60?'Pelajar Perak':b>=15?'Pelajar Gangsa':'Pelajar Baharu'}
 function pct(){return S.a?Math.round(100*S.c/S.a):0}
@@ -1538,19 +1571,19 @@ function pageView(v){const start=run.i,end=Math.min(start+run.page,run.qs.length
  const nxt=$('#pgNext');
  const upd=()=>{$('#pgst').textContent='Dijawab '+run.answered+' / '+cnt;if(run.answered>=cnt)nxt.disabled=false};
  nxt.onclick=()=>{run.i=end;if(run.i>=run.qs.length){run.done=true;save()}render();window.scrollTo(0,0)};
- v.querySelectorAll('.qc').forEach(card=>{const q=run.qs[+card.dataset.i];let tries=0,locked=false;const fb=card.querySelector('.fbq');
+ v.querySelectorAll('.qc').forEach(card=>{const q=run.qs[+card.dataset.i];let tries=0,locked=false,my='';const fb=card.querySelector('.fbq');
   const showF=(ok,extra)=>{fb.innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul! ':'')+(extra||'')+'</div>'+(q.ex?'<div class="fb info"><b>Ingat:</b> '+esc(q.ex)+'</div>':'')};
-  const fin=(ok,first)=>{if(locked)return;locked=true;if(first){rec(q.u,ok);if(ok)S.bintang+=1}if(ok)run.score++;run.log.push({q,ok});save();drawBar();card.style.borderColor=ok?'var(--good)':'var(--bad)';run.answered++;upd()};
-  if(q.t==='mcq'||q.t==='tf'){card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=q.opts[+b.dataset.o]===q.ans;tries++;
+  const fin=(ok,first)=>{if(locked)return;locked=true;if(first){rec(q.u,ok,q.sp);if(ok)S.bintang+=1}if(ok)run.score++;run.log.push({q,ok,firstOk:!!(ok&&first),my});save();drawBar();card.style.borderColor=ok?'var(--good)':'var(--bad)';run.answered++;upd()};
+  if(q.t==='mcq'||q.t==='tf'){card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=q.opts[+b.dataset.o]===q.ans;tries++;if(tries===1)my=q.opts[+b.dataset.o];
    if(ok){b.classList.add('ok');card.querySelectorAll('.opt').forEach(x=>x.disabled=true);showF(true);fin(true,tries===1)}
-   else if(tries===1){b.classList.add('no');b.disabled=true;rec(q.u,false);fb.innerHTML='<div class="fb no">Belum tepat. Cuba lagi!</div>'}
+   else if(tries===1){b.classList.add('no');b.disabled=true;rec(q.u,false,q.sp);fb.innerHTML='<div class="fb no">Belum tepat. Cuba lagi!</div>'}
    else{b.classList.add('no');card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.o]===q.ans)x.classList.add('ok')});showF(false,'Jawapan: '+esc(q.ans));fin(false,false)}})}
-  else if(q.t==='fill'){const inp=card.querySelector('.fin'),go=card.querySelector('.fgo');const chk=()=>{if(locked||!inp.value.trim())return;const ok=norm(inp.value)===norm(q.ans);tries++;
+  else if(q.t==='fill'){const inp=card.querySelector('.fin'),go=card.querySelector('.fgo');const chk=()=>{if(locked||!inp.value.trim())return;const ok=norm(inp.value)===norm(q.ans);tries++;if(tries===1)my=inp.value;
    if(ok){inp.disabled=true;go.disabled=true;showF(true);fin(true,tries===1)}
-   else if(tries===1){rec(q.u,false);fb.innerHTML='<div class="fb no">Belum tepat. Cuba lagi!</div>';inp.select()}
+   else if(tries===1){rec(q.u,false,q.sp);fb.innerHTML='<div class="fb no">Belum tepat. Cuba lagi!</div>';inp.select()}
    else{inp.disabled=true;go.disabled=true;showF(false,'Jawapan: '+esc(q.ans));fin(false,false)}};go.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()}}
-  else if(q.t==='match'){card.querySelector('.mgo').onclick=()=>{if(locked)return;const sels=[...card.querySelectorAll('[data-m]')];if(sels.some(s=>!s.value))return;let all=true;sels.forEach(s=>{const ok=s.value===q.pairs[+s.dataset.m][1];if(!ok)all=false;s.disabled=true;s.style.borderColor=ok?'var(--good)':'var(--bad)'});card.querySelector('.mgo').disabled=true;showF(all,all?'':'Semak jawapan yang bertanda merah:<br>'+q.pairs.map(p=>esc(p[0])+' = '+esc(p[1])).join('<br>'));fin(all,true)}}
-  else{card.querySelector('.ogo').onclick=()=>{if(locked)return;card.querySelector('.oin').disabled=true;card.querySelector('.ogo').disabled=true;
+  else if(q.t==='match'){card.querySelector('.mgo').onclick=()=>{if(locked)return;const sels=[...card.querySelectorAll('[data-m]')];if(sels.some(s=>!s.value))return;let all=true;my=sels.map((s,i)=>q.pairs[i][0]+' = '+s.value).join('; ');sels.forEach(s=>{const ok=s.value===q.pairs[+s.dataset.m][1];if(!ok)all=false;s.disabled=true;s.style.borderColor=ok?'var(--good)':'var(--bad)'});card.querySelector('.mgo').disabled=true;showF(all,all?'':'Semak jawapan yang bertanda merah:<br>'+q.pairs.map(p=>esc(p[0])+' = '+esc(p[1])).join('<br>'));fin(all,true)}}
+  else{card.querySelector('.ogo').onclick=()=>{if(locked)return;my=card.querySelector('.oin').value;card.querySelector('.oin').disabled=true;card.querySelector('.ogo').disabled=true;
    fb.innerHTML='<div class="fb info"><b>Jawapan contoh:</b> '+esc(q.sample)+'</div><div class="row" style="margin-top:8px"><span class="small">Adakah jawapan anda hampir sama?</span><button class="btn sm oy">Ya</button><button class="btn sm alt on">Belum</button></div>';
    fb.querySelector('.oy').onclick=()=>{fin(true,true);fb.querySelector('.row').remove()};fb.querySelector('.on').onclick=()=>{fin(false,true);fb.querySelector('.row').remove()}}}
  })}
@@ -1571,27 +1604,27 @@ function runView(v){if(run.done)return resultView(v);if(!run.kz&&run.page)return
  if(q.t==='open')$('#ogo').onclick=()=>ansOpen(q);
  if(run.kz){let t=25;const bar=$('#tm');const iv=setInterval(()=>{t-=.25;if(bar)bar.style.width=Math.max(0,t/25*100)+'%';if(t<=0){clearInterval(iv);if(!run.locked&&run.qs[run.i]===q)timeUp(q)}},250);timers.push(iv)}}
 function finishQ(q,ok,firstTry){if(run.locked)return;run.locked=true;clearT();
- if(firstTry){rec(q.u,ok);if(ok)S.bintang+=run.kz?2:1}
- if(ok)run.score++;run.log.push({q,ok});save();drawBar();
+ if(firstTry){rec(q.u,ok,q.sp);if(ok)S.bintang+=run.kz?2:1}
+ if(ok)run.score++;run.log.push({q,ok,firstOk:!!(ok&&firstTry),my:MY});MY='';save();drawBar();
  const nx=$('#nx');if(!nx)return;
  nx.innerHTML='<button class="btn" id="nxt">'+(run.i+1>=run.qs.length?'Lihat keputusan':'Seterusnya')+'</button>';
  $('#nxt').onclick=()=>{run.i++;if(run.i>=run.qs.length){run.done=true;if(run.kz)S.bintang+=Math.round(10*run.score/run.qs.length);save()}render()};$('#nxt').focus()}
-function timeUp(q){document.querySelectorAll('.opt,#fgo,#mgo,#ogo').forEach(b=>b.disabled=true);
+function timeUp(q){MY='(tiada jawapan, masa tamat)';document.querySelectorAll('.opt,#fgo,#mgo,#ogo').forEach(b=>b.disabled=true);
  if(q.t!=='open'){const fb=$('#fb');fb.innerHTML='<div class="fb no">Masa tamat.'+(run.kz?'':' Jawapan: '+esc(q.ans))+'</div>'}
  finishQ(q,false,true)}
 function showFb(ok,q,extra){$('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul! ':'')+(extra||'')+'</div>'+(q.ex?'<div class="fb info"><b>Ingat:</b> '+esc(q.ex)+'</div>':'')}
-function ansOpt(b,q){if(run.locked)return;const val=q.opts[+b.dataset.o];const ok=val===q.ans;run.tries++;
+function ansOpt(b,q){if(run.locked)return;const val=q.opts[+b.dataset.o];if(!MY)MY=val;const ok=val===q.ans;run.tries++;
  if(run.kz){document.querySelectorAll('.opt').forEach(x=>{x.disabled=true});b.classList.add('pick');finishQ(q,ok,true);return}
  if(ok){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);showFb(true,q);finishQ(q,true,run.tries===1)}
- else if(run.tries===1){b.classList.add('no');b.disabled=true;rec(q.u,false);$('#fb').innerHTML='<div class="fb no">Belum tepat. Cuba lagi!</div>'}
+ else if(run.tries===1){b.classList.add('no');b.disabled=true;rec(q.u,false,q.sp);$('#fb').innerHTML='<div class="fb no">Belum tepat. Cuba lagi!</div>'}
  else{b.classList.add('no');document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.o]===q.ans)x.classList.add('ok')});showFb(false,q,'Jawapan: '+q.ans);finishQ(q,false,false)}}
-function ansFill(q){if(run.locked)return;const v=$('#fin').value;if(!v.trim())return;const ok=norm(v)===norm(q.ans);run.tries++;
+function ansFill(q){if(run.locked)return;const v=$('#fin').value;if(!v.trim())return;if(!MY)MY=v;const ok=norm(v)===norm(q.ans);run.tries++;
  if(run.kz){$('#fin').disabled=true;$('#fgo').disabled=true;finishQ(q,ok,true);return}
  if(ok){$('#fin').disabled=true;$('#fgo').disabled=true;showFb(true,q);finishQ(q,true,run.tries===1)}
- else if(run.tries===1){rec(q.u,false);$('#fb').innerHTML='<div class="fb no">Belum tepat. Cuba lagi!</div>';$('#fin').select()}
+ else if(run.tries===1){rec(q.u,false,q.sp);$('#fb').innerHTML='<div class="fb no">Belum tepat. Cuba lagi!</div>';$('#fin').select()}
  else{$('#fin').disabled=true;$('#fgo').disabled=true;showFb(false,q,'Jawapan: '+q.ans);finishQ(q,false,false)}}
 function ansMatch(q){if(run.locked)return;const sels=[...document.querySelectorAll('[data-m]')];if(sels.some(s=>!s.value))return;
- let all=true;sels.forEach(s=>{const ok=s.value===q.pairs[+s.dataset.m][1];if(!ok)all=false;s.disabled=true;s.style.borderColor=ok?'var(--good)':'var(--bad)'});
+ let all=true;MY=sels.map((s,i)=>q.pairs[i][0]+' = '+s.value).join('; ');sels.forEach(s=>{const ok=s.value===q.pairs[+s.dataset.m][1];if(!ok)all=false;s.disabled=true;s.style.borderColor=ok?'var(--good)':'var(--bad)'});
  $('#mgo').disabled=true;
  if(run.kz)return finishQ(q,all,true);
  showFb(all,q,all?'':'Semak jawapan yang bertanda merah:<br>'+q.pairs.map(p=>esc(p[0])+' = '+esc(p[1])).join('<br>'));finishQ(q,all,true)}
@@ -1599,10 +1632,20 @@ function ansOpen(q){if(run.locked)return;$('#oin').disabled=true;$('#ogo').disab
  $('#fb').innerHTML='<div class="fb info"><b>Jawapan contoh:</b> '+esc(q.sample)+'</div><div class="row" style="margin-top:8px"><span class="small">Bandingkan dengan jawapan anda. Adakah jawapan anda hampir sama?</span><button class="btn sm" id="oy">Ya</button><button class="btn sm alt" id="on">Belum</button></div>';
  $('#oy').onclick=()=>{$('#fb').innerHTML+='';finishQ(q,true,true)};$('#on').onclick=()=>{finishQ(q,false,true)}}
 function stars(p){return p>=90?3:p>=70?2:p>=40?1:0}
-function resultView(v){const n=run.qs.length,p=Math.round(100*run.score/n);const st=stars(p);
- let h='<div class="card"><h2>'+(run.kz?'Keputusan Kuiz':'Tamat Latihan')+'</h2><div class="q">'+run.score+' / '+n+' ('+p+'%) '+'★'.repeat(st)+'☆'.repeat(3-st)+'</div><p>'+(p>=90?'Cemerlang! Teruskan usaha.':p>=70?'Bagus! Sedikit lagi untuk cemerlang.':p>=40?'Boleh tahan. Baca nota dan cuba lagi.':'Jangan putus asa. Ulang kaji nota dan cuba semula.')+'</p>';
- const bad=run.log.filter(x=>!x.ok);
- if(bad.length){h+='<h3>Semak semula</h3>'+bad.map(x=>'<div class="fb no" style="margin-bottom:6px"><b>'+esc(x.q.text)+'</b><br>'+(x.q.ans?'Jawapan: '+esc(x.q.ans):x.q.pairs?x.q.pairs.map(p=>esc(p[0])+' = '+esc(p[1])).join('; '):'Jawapan contoh: '+esc(x.q.sample))+(x.q.ex?'<br><span class="small">'+esc(x.q.ex)+'</span>':'')+'</div>').join('')}
+function spText(q){const t=q.u.sp&&q.u.sp[q.sp];return t||null}
+function ansText(q){return q.ans?q.ans:q.pairs?q.pairs.map(p=>p[0]+' = '+p[1]).join('; '):q.sample}
+function status(p){return p>=80?['Kukuh','var(--good)']:p>=50?['Perlu latihan','var(--gold)']:['Lemah','var(--bad)']}
+function resultView(v){const n=run.qs.length,fo=run.log.filter(x=>x.firstOk).length,p=Math.round(100*fo/n);const st=stars(p);
+ const topics={};run.log.forEach(x=>{const t=topics[x.q.u.id]||(topics[x.q.u.id]={u:x.q.u,tot:0,ok:0,sp:{}});t.tot++;if(x.firstOk)t.ok++;const s=spText(x.q);if(s){const r=t.sp[s]||(t.sp[s]=[0,0]);r[0]++;if(x.firstOk)r[1]++}});
+ const tl=Object.values(topics).map(t=>Object.assign(t,{p:Math.round(100*t.ok/t.tot)})).sort((a,b)=>a.p-b.p);
+ const weak=tl.filter(t=>t.p<80);
+ let h='<div class="card"><h2>'+(run.kz?'Keputusan Kuiz':'Keputusan Latihan')+'</h2><div class="q">Betul kali pertama: '+fo+' / '+n+' ('+p+'%) '+'★'.repeat(st)+'☆'.repeat(3-st)+'</div>'+(run.score!==fo?'<p class="small muted">Selepas cuba semula, jumlah betul ialah '+run.score+' / '+n+'.</p>':'')+'<p>'+(p>=90?'Cemerlang! Teruskan usaha.':p>=70?'Bagus! Sedikit lagi untuk cemerlang.':p>=40?'Boleh tahan. Baca nota dan cuba lagi.':'Jangan putus asa. Ulang kaji nota dan cuba semula.')+'</p>';
+ h+=weak.length?'<div class="fb info"><b>Fokus ulang kaji:</b> '+weak.map(t=>esc(t.u.t)+' ('+t.p+'%)').join('; ')+'</div>':'<div class="fb ok">Semua topik dalam latihan ini kukuh.</div>';
+ h+='<h3 style="margin-top:14px">Prestasi mengikut topik</h3><div class="tw"><table><thead><tr><th>Topik</th><th>Betul</th><th>%</th><th>Status</th></tr></thead><tbody>'+tl.map(t=>{const s=status(t.p);return '<tr><td>'+esc(t.u.b)+': '+esc(t.u.t)+'</td><td>'+t.ok+' / '+t.tot+'</td><td>'+t.p+'%</td><td><b style="color:'+s[1]+'">'+s[0]+'</b></td></tr>'}).join('')+'</tbody></table></div>';
+ const sps=[];tl.forEach(t=>Object.keys(t.sp).forEach(k=>{const r=t.sp[k];if(r[1]<r[0])sps.push([k,r[0]-r[1],r[0]])}));
+ if(sps.length){sps.sort((a,b)=>b[1]-a[1]);h+='<h3 style="margin-top:14px">Standard Pembelajaran yang perlu diulang</h3><ul>'+sps.slice(0,8).map(s=>'<li>'+esc(s[0])+' <span class="muted small">('+s[1]+' salah daripada '+s[2]+' soalan)</span></li>').join('')+'</ul>'}
+ const bad=run.log.filter(x=>!x.firstOk);
+ if(bad.length){h+='<h3 style="margin-top:14px">Soalan yang perlu disemak ('+bad.length+')</h3>'+bad.map((x,i)=>{const q=x.q;const sp=spText(q);return '<div class="fb no" style="margin-bottom:8px"><div class="small"><b>'+esc(q.u.t)+'</b>'+(sp?' · '+esc(sp):'')+'</div><div style="margin:4px 0"><b>'+(i+1)+'. '+esc(q.text)+'</b></div>'+(x.my?'<div>Jawapan anda: '+esc(x.my)+'</div>':'')+'<div>Jawapan betul: '+esc(ansText(q))+'</div>'+(x.ok?'<div class="small">(Akhirnya betul selepas cuba semula.)</div>':'')+(q.ex?'<div class="small" style="margin-top:4px"><b>Ingat:</b> '+esc(q.ex)+'</div>':'')+'</div>'}).join('')}
  h+='<div class="row" style="margin-top:12px"><button class="btn" id="rAgain">Cuba lagi</button><button class="btn alt" id="rPick">Pilih topik lain</button><button class="btn alt" id="rDl">Muat turun keputusan</button></div></div>';
  v.innerHTML=h;
  $('#rAgain').onclick=()=>{const us=unitsOf(S.tahun).filter(u=>(sel[tab]||new Set()).has(u.id));run={kz:run.kz,n:run.n,page:run.page,qs:pickQs(us.length?us:unitsOf(S.tahun),run.n||(run.kz?15:10),run.kz),i:0,score:0,log:[],tries:0,done:false,locked:false};render()};
@@ -1708,19 +1751,19 @@ function gRace(){clearT();const A=$('#gArea');const pool=gQs(q=>q.t==='mcq');con
  if(!N){A.innerHTML='<div class="card">Tiada soalan.</div>';return}step()}
 /* ---------- download ---------- */
 function reportData(rows,title){return {title,date:new Date().toLocaleDateString('ms-MY'),rows}}
-function myRows(){return unitsOf(S.tahun).map(u=>{const r=S.units[u.id]||[0,0];return [u.t,r[0],r[1],r[0]?Math.round(100*r[1]/r[0])+'%':'-']})}
+function myRows(){return unitsOf(S.tahun).map(u=>{const r=S.units[u.id]||[0,0];const p=r[0]?Math.round(100*r[1]/r[0]):null;return [u.t,r[0],r[1],p==null?'-':p+'%',p==null?'Belum dicuba':status(p)[0]]})}
 function reportHtml(d,head){return '<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#222}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:6px 8px;text-align:left}th{background:#f2e9dc}</style></head><body><h1>'+esc(d.title)+'</h1>'+head.map(h=>'<p>'+esc(h)+'</p>').join('')+'<table><thead><tr>'+d.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></body></html>'}
 async function saveBlob(name,blob){
  if(CAP.dl){try{await CAP.dl.save({filename:name,data:blob});return true}catch(e){}}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
 function loadPdf(){return new Promise((res,rej)=>{if(window.jspdf)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function pdfOut(name,title,head,cols,rows){await loadPdf();const {jsPDF}=window.jspdf;const d=new jsPDF();let y=16;d.setFontSize(15);d.text(title,14,y);y+=8;d.setFontSize(10);head.forEach(h=>{d.text(String(h),14,y);y+=6});y+=2;
- const xs=cols.length===4?[14,100,130,160]:cols.map((_,i)=>14+i*(180/cols.length));d.setFont(undefined,'bold');cols.forEach((c,i)=>d.text(String(c),xs[i],y));d.setFont(undefined,'normal');y+=6;
+ const xs=cols.length===5?[14,88,112,136,164]:cols.map((_,i)=>14+i*(180/cols.length));d.setFont(undefined,'bold');cols.forEach((c,i)=>d.text(String(c),xs[i],y));d.setFont(undefined,'normal');y+=6;
  rows.forEach(r=>{if(y>280){d.addPage();y=16}r.forEach((c,i)=>d.text(String(c).slice(0,i===0?44:20),xs[i],y));y+=6});
  await saveBlob(name,d.output('blob'))}
 function dlMenu(){const g=$('#gate');g.classList.remove('hide');
  g.innerHTML='<div class="card"><h2 id="gt">Muat turun keputusan</h2><p class="muted small">Keputusan untuk '+esc(S.nama||'Tetamu')+' (Tahun '+S.tahun+').</p><div class="row"><button class="btn" id="dP">PDF</button><button class="btn alt" id="dH">HTML</button><button class="btn alt" id="dX">Tutup</button></div><p class="small muted" id="dM"></p></div>';
- const cols=['Topik','Soalan','Betul','Ketepatan'];const head=['Nama: '+S.nama,'Sekolah: '+S.sekolah,'Tahun: '+S.tahun,'Tarikh: '+new Date().toLocaleDateString('ms-MY'),'Bintang: '+S.bintang+' · Ketepatan: '+pct()+'% · Tahap: '+level()];
+ const cols=['Topik','Soalan','Betul','Ketepatan','Status'];const head=['Nama: '+S.nama,'Sekolah: '+S.sekolah,'Tahun: '+S.tahun,'Tarikh: '+new Date().toLocaleDateString('ms-MY'),'Bintang: '+S.bintang+' · Ketepatan: '+pct()+'% · Tahap: '+level()];
  $('#dX').onclick=()=>g.classList.add('hide');
  $('#dH').onclick=async()=>{const ok=await saveBlob('keputusan_bm_tahun'+S.tahun+'.html',new Blob([reportHtml({title:'Keputusan Pembelajaran Kendiri Bahasa Melayu',cols,rows:myRows()},head)],{type:'text/html'}));$('#dM').textContent=ok?'Fail dihantar.':'Gagal memuat turun.'};
  $('#dP').onclick=async()=>{try{await pdfOut('keputusan_bm_tahun'+S.tahun+'.pdf','Keputusan Pembelajaran Kendiri Bahasa Melayu',head,cols,myRows());$('#dM').textContent='Fail dihantar.'}catch(e){$('#dM').textContent='PDF tidak dapat dijana sekarang. Cuba HTML.'}}}
