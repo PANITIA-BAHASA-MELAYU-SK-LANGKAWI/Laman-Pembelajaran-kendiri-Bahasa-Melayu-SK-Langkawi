@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Bungee&display=swap" rel="stylesheet">
 <style>
-:root{--night:#6a1bd1;--night2:#e6249a;--teal:#c4137a;--gold:#ffe14a;--bg:#fff4c9;--surface:#fff;--ink:#1d1230;--muted:#5b4a73;--line:#1d1230;--soft:#ffe0f3;--lime:#7dff6b;--cyan:#2be4ff;--c3:#ff8a1f;--dot:rgba(196,19,122,.14);--o1:#ffe9a8;--o2:#c9f7ff;--o3:#d7ffd0;--o4:#ffd0ee;--good:#1b7f45;--goodbg:#e3f5ea;--bad:#b3322a;--badbg:#fbe9e7;--accent-ink:#fff;
+:root{--night:#e10600;--night2:#ffe500;--teal:#d90000;--gold:#ffe500;--bg:#ffec3d;--surface:#fff;--ink:#1d1230;--muted:#5b4a73;--line:#1d1230;--soft:#fff6a8;--lime:#fff200;--cyan:#ffffff;--c3:#e10600;--dot:rgba(225,6,0,.16);--o1:#fff200;--o2:#ffb3b3;--o3:#ffd000;--o4:#ffffff;--good:#1b7f45;--goodbg:#e3f5ea;--bad:#b3322a;--badbg:#fbe9e7;--accent-ink:#fff;
 --display:'Bungee','Fredoka','Segoe UI',system-ui,sans-serif;--body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a0b33;--surface:#2a1450;--ink:#fff7ff;--muted:#d6b9f5;--line:#ff7bd5;--soft:#47206e;--lime:#7dff6b;--cyan:#2be4ff;--good:#5fd18a;--goodbg:#14331f;--bad:#ff8a7e;--badbg:#3a1b19;--teal:#ff5fc4;--accent-ink:#1a0b33}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#1a0b33;--surface:#2a1450;--ink:#fff7ff;--muted:#d6b9f5;--line:#ff7bd5;--soft:#47206e;--lime:#7dff6b;--cyan:#2be4ff;--good:#5fd18a;--goodbg:#14331f;--bad:#ff8a7e;--badbg:#3a1b19;--teal:#ff5fc4;--accent-ink:#1a0b33}
@@ -86,18 +86,18 @@ dialog,.gate{border:0}
 .sr{position:absolute;left:-9999px}
 
 /* tema funky */
-.hdr{background:linear-gradient(120deg,var(--night) 0%,var(--night2) 55%,var(--c3) 100%);border-bottom:5px solid var(--ink);position:relative;overflow:hidden}
+.hdr{background:var(--night);border-bottom:5px solid var(--ink);position:relative;overflow:hidden}
 .hdr::before,.hdr::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .hdr::before{width:160px;height:160px;right:-40px;top:-60px;background:var(--cyan);opacity:.55}
 .hdr::after{width:90px;height:90px;left:42%;bottom:-50px;background:var(--lime);opacity:.6}
 .hdr .in{position:relative;z-index:1}
-.hdr h1{font-size:clamp(20px,4.6vw,30px);text-shadow:3px 3px 0 #1d1230;letter-spacing:.5px;transform:rotate(-1deg)}
+.hdr h1{font-size:clamp(20px,4.6vw,30px);color:#ffe500;text-shadow:3px 3px 0 #1d1230;letter-spacing:.5px;transform:rotate(-1deg)}
 .hdr p{color:#fff}
 .pill{background:#fff;color:#1d1230;border:2px solid #1d1230;box-shadow:2px 2px 0 #1d1230;font-weight:700}
 .pill:nth-child(odd){transform:rotate(-1.5deg)}.pill:nth-child(even){transform:rotate(1.2deg)}
 .linkbtn{color:#fff;font-weight:700}
 .tabs button{background:#fff;color:#1d1230;border:3px solid #1d1230;border-bottom:0;margin-top:4px;font-family:'Fredoka',sans-serif;font-weight:700}
-.tabs button:nth-child(1){background:var(--lime)}.tabs button:nth-child(2){background:var(--cyan)}.tabs button:nth-child(3){background:var(--gold)}.tabs button:nth-child(4){background:var(--o4)}
+.tabs button:nth-child(1){background:var(--lime)}.tabs button:nth-child(2){background:var(--cyan)}.tabs button:nth-child(3){background:var(--gold)}.tabs button:nth-child(4){background:var(--o2)}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--teal);margin-top:0;padding-top:15px}
 body{background-image:radial-gradient(var(--dot) 2px,transparent 2px);background-size:22px 22px}
 .card{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:18px}
@@ -112,11 +112,11 @@ body{background-image:radial-gradient(var(--dot) 2px,transparent 2px);background
 .opt.ok{background:var(--lime);border-color:var(--ink)}.opt.no{background:#ff8d8d;border-color:var(--ink)}
 .gcard{box-shadow:4px 4px 0 var(--ink);border-radius:16px}.gcard:nth-child(1){background:var(--o3);transform:rotate(-1deg)}.gcard:nth-child(2){background:var(--o2);transform:rotate(.8deg)}.gcard:nth-child(3){background:var(--o1);transform:rotate(-.6deg)}
 .gcard,.gcard .muted{color:#1d1230}
-.kad{background:linear-gradient(135deg,var(--night),var(--night2));box-shadow:2px 2px 0 var(--ink)}
+.kad{background:var(--night);box-shadow:2px 2px 0 var(--ink)}
 .kad.up{background:var(--gold);color:#1d1230}.kad.done{background:var(--lime);color:#1d1230}
 .tile{background:var(--cyan);color:#1d1230;box-shadow:2px 2px 0 var(--ink)}
 .slot{border-bottom:4px solid var(--teal)}
-.prog,.meter{border:2px solid var(--ink);background:#fff}.prog i{background:linear-gradient(90deg,var(--night2),var(--c3))}.meter i{background:var(--lime)}
+.prog,.meter{border:2px solid var(--ink);background:#fff}.prog i{background:var(--teal)}.meter i{background:var(--lime)}
 .fb{border:2px solid var(--ink);font-weight:700}.fb.ok{background:var(--lime);color:#1d1230}.fb.no{background:#ffb0b0;color:#1d1230}.fb.info{background:#fff;color:#1d1230}
 .msg{border:2px solid var(--ink)}.msg.bot{background:var(--o2);color:#1d1230}.msg.me{color:#fff}
 .q{font-family:'Fredoka',sans-serif}
@@ -139,6 +139,20 @@ h2{font-family:'Bungee','Fredoka',sans-serif;font-size:20px;color:var(--teal)}
 @media (prefers-color-scheme:light){:root[data-pal="5"]:not([data-theme="dark"]){--teal:#a8281a;--bg:#fff0dc;--soft:#ffdcc2}}
 :root[data-pal="5"][data-theme="light"]{--teal:#a8281a;--bg:#fff0dc;--soft:#ffdcc2}
 .sw{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:6px 0;padding:8px 10px;border:3px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;font-weight:700;box-shadow:3px 3px 0 var(--ink)}.sw[aria-pressed=true]{background:var(--soft);outline:3px solid var(--gold)}.sw i{display:block;width:64px;height:26px;border-radius:8px;border:2px solid var(--ink)}
+
+/* palet kejut tambahan */
+:root[data-pal="6"]{--night:#5a00d6;--night2:#c6ff00;--c3:#5a00d6;--lime:#c6ff00;--cyan:#ffffff;--gold:#c6ff00;--o1:#c6ff00;--o2:#d9b8ff;--o3:#ffffff;--o4:#ff9bf0;--dot:rgba(90,0,214,.16)}
+@media (prefers-color-scheme:light){:root[data-pal="6"]:not([data-theme="dark"]){--teal:#6a00f4;--bg:#c6ff00;--soft:#e6ff80}}
+:root[data-pal="6"][data-theme="light"]{--teal:#6a00f4;--bg:#c6ff00;--soft:#e6ff80}
+:root[data-pal="7"]{--night:#0033ff;--night2:#ffe500;--c3:#0033ff;--lime:#ffe500;--cyan:#ffffff;--gold:#ffe500;--o1:#ffe500;--o2:#9fc0ff;--o3:#ffffff;--o4:#ffc27a;--dot:rgba(0,51,255,.16)}
+@media (prefers-color-scheme:light){:root[data-pal="7"]:not([data-theme="dark"]){--teal:#0033ff;--bg:#ff8a00;--soft:#ffd199}}
+:root[data-pal="7"][data-theme="light"]{--teal:#0033ff;--bg:#ff8a00;--soft:#ffd199}
+:root[data-pal="8"]{--night:#ff0090;--night2:#00e676;--c3:#ff0090;--lime:#00e676;--cyan:#ffffff;--gold:#ffe500;--o1:#ffb3dd;--o2:#b9f6ca;--o3:#ffffff;--o4:#fff176;--dot:rgba(255,0,144,.16)}
+@media (prefers-color-scheme:light){:root[data-pal="8"]:not([data-theme="dark"]){--teal:#e00080;--bg:#00e676;--soft:#b9f6ca}}
+:root[data-pal="8"][data-theme="light"]{--teal:#e00080;--bg:#00e676;--soft:#b9f6ca}
+:root[data-pal="9"]{--night:#111111;--night2:#ffe500;--c3:#111111;--lime:#ffe500;--cyan:#ffffff;--gold:#ffe500;--o1:#ffe500;--o2:#ffffff;--o3:#ffd000;--o4:#cfcfcf;--dot:rgba(0,0,0,.14)}
+@media (prefers-color-scheme:light){:root[data-pal="9"]:not([data-theme="dark"]){--teal:#111111;--bg:#ffe500;--soft:#fff59d}}
+:root[data-pal="9"][data-theme="light"]{--teal:#111111;--bg:#ffe500;--soft:#fff59d}
 </style>
 </head>
 <body>
@@ -407,6 +421,928 @@ f:[[0,'Ayat majmuk campuran menggabungkan ayat ___ dan ayat tunggal.','majmuk','
 pr:[[2,'Adik membaca buku.','Ayat aktif'],[2,'Buku dibaca oleh adik.','Ayat pasif'],[3,'Pemandangan itu cantik.','Susunan biasa'],[3,'Cantik pemandangan itu.','Susunan songsang']],
 k:[[2,'Tukarkan kepada ayat pasif: Cikgu menegur murid yang lewat.','Murid yang lewat ditegur oleh cikgu.']]});
 
+/* pembantu bank soalan */
+function X(id,items){const u=UN.find(x=>x.id===id);if(!u)throw new Error('unit?'+id);const seen=new Set(u.f.map(i=>i[1]+'|'+i[2]));items.forEach(i=>{const k=i[1]+'|'+i[2];if(!seen.has(k)){seen.add(k);u.f.push(i)}})}
+function cls(sp,t,pairs,cats){cats=cats||[...new Set(pairs.map(p=>p[1]))];return pairs.map(p=>[sp,t.split('{w}').join(p[0]),p[1],cats.filter(x=>x!==p[1]).join('|')])}
+function Q(sp,t,a,d){return [sp,t,a,d]}
+
+const VW='aeiou';
+function mis(w){const out=[];const add=x=>{if(x&&x!==w&&!out.includes(x))out.push(x)};
+ const k=[...w].findIndex(c=>VW.includes(c));if(k>=0){const nv=VW[(VW.indexOf(w[k])+2)%5];add(w.slice(0,k)+nv+w.slice(k+1))}
+ const m=Math.floor(w.length/2);add(w.slice(0,m)+w[m]+w.slice(m));
+ add(w.slice(0,-1));if(w.length>3)add(w.slice(0,1)+w[2]+w[1]+w.slice(3));
+ return out.slice(0,3).join('|')}
+function spell(sp,words){return words.map(w=>[sp,'Perkataan yang betul eja ialah ___.',w,mis(w)])}
+const LB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const ANT=[['besar','kecil'],['tinggi','rendah'],['panjang','pendek'],['panas','sejuk'],['bersih','kotor'],['gemuk','kurus'],['baik','jahat'],['pandai','bodoh'],['laju','perlahan'],['siang','malam'],['murah','mahal'],['lambat','laju'],['putih','hitam'],['gelap','terang'],['lebar','sempit'],['tebal','nipis'],['berat','ringan'],['kuat','lemah'],['jauh','dekat'],['atas','bawah'],['buka','tutup'],['naik','turun'],['masuk','keluar'],['basah','kering'],['kaya','miskin'],['rajin','malas'],['gembira','sedih'],['awal','lewat'],['senang','susah'],['muda','tua']];
+const SIN=[['pandai','bijak'],['cantik','indah'],['gembira','riang'],['laju','pantas'],['rajin','tekun'],['marah','berang'],['takut','gerun'],['sedih','pilu'],['kuat','gagah'],['bising','riuh'],['kawan','rakan'],['pergi','berangkat'],['tiba','sampai'],['murid','pelajar'],['guru','cikgu'],['ibu','emak'],['ayah','bapa'],['rumah','kediaman']];
+const PRB=[['rajin pangkal pandai','rajin belajar membawa kepandaian'],['bersatu teguh, bercerai roboh','perpaduan membawa kekuatan'],['alah bisa tegal biasa','sesuatu yang sukar menjadi mudah kerana sudah biasa'],['sedikit demi sedikit, lama-lama menjadi bukit','usaha kecil yang berterusan akhirnya berjaya'],['berat sama dipikul, ringan sama dijinjing','bekerjasama dalam susah dan senang'],['ke bukit sama didaki, ke lurah sama dituruni','sama-sama menghadapi susah dan senang'],['malu bertanya sesat jalan','orang yang tidak bertanya tidak akan tahu'],['tak ada rotan, akar pun jadi','apabila tiada yang terbaik, yang kurang pun boleh digunakan'],['melentur buluh biarlah dari rebungnya','mendidik anak sejak kecil'],['di mana bumi dipijak, di situ langit dijunjung','menghormati adat tempat yang kita diami'],['ada udang di sebalik batu','ada niat yang tersembunyi'],['sepandai-pandai tupai melompat, akhirnya jatuh ke tanah juga','orang pandai pun pernah melakukan kesilapan'],['harimau mati meninggalkan belang, manusia mati meninggalkan nama','jasa dan nama baik diingati selepas mati'],['terlajak perahu boleh diundur, terlajak kata buruk padahnya','kata yang sudah diucap tidak boleh ditarik semula'],['seperti kacang lupakan kulit','tidak mengenang jasa']];
+function perib(sp,n){const L=PRB.slice(0,n);return [...cls(sp,'Peribahasa {w} bermaksud ___.',L),...L.map(p=>[sp,'Peribahasa yang bermaksud '+p[1]+' ialah ___.',p[0],L.filter(x=>x[0]!==p[0]).slice(0,4).map(x=>x[0]).join('|')])]}
+function antQ(sp,n){return cls(sp,'Antonim bagi perkataan {w} ialah ___.',ANT.slice(0,n))}
+function sinQ(sp,n){return cls(sp,'Sinonim bagi perkataan {w} ialah ___.',SIN.slice(0,n))}
+function kd(sp,L){return cls(sp,'Kata dasar bagi {w} ialah ___.',L)}
+
+/* ===== Tahun 1 ===== */
+X('1.M1',[
+...cls(0,'Huruf {w} ialah huruf ___.',[...'aeiou'].map(w=>[w,'vokal']).concat([...'bcdfghjklmnpqrstvwxyz'].map(w=>[w,'konsonan'])),['vokal','konsonan']),
+...cls(0,'Perkataan {w} mempunyai ___ suku kata.',[['ibu','dua'],['baju','dua'],['nasi','dua'],['buku','dua'],['meja','dua'],['kucing','dua'],['pensel','dua'],['gajah','dua'],['bunga','dua'],['pisang','dua'],['ayam','dua'],['makan','dua'],['sekolah','tiga'],['kereta','tiga'],['basikal','tiga'],['telefon','tiga'],['kerusi','tiga'],['almari','tiga'],['harimau','tiga'],['membaca','tiga'],['matahari','empat'],['perpustakaan','lima']],['dua','tiga','empat','lima']),
+Q(0,'Abjad bahasa Melayu mempunyai ___ huruf.','26','24|28|20'),
+Q(0,'Bilangan huruf vokal ialah ___.','lima','empat|enam|tujuh'),
+Q(0,'Huruf vokal ialah a, e, i, o dan ___.','u','b|k|s'),
+Q(0,'Bilangan huruf konsonan ialah ___.','21','5|26|10'),
+Q(0,'Perkataan ba-ju dipecahkan kepada ___ suku kata.','dua','satu|tiga|empat'),
+Q(0,'Huruf ng dalam perkataan bunga disebut sebagai satu ___.','bunyi','huruf vokal|suku kata|ayat'),
+Q(0,'Apabila menyebut perkataan, kita mesti menyebut dengan ___.','jelas dan betul','laju sahaja|perlahan sahaja|berbisik sahaja'),
+Q(0,'Bunyi huruf pertama perkataan kucing ialah huruf ___.','k','c|u|g'),
+Q(0,'Bunyi huruf pertama perkataan ayam ialah huruf ___.','a','y|m|e'),
+Q(0,'Bunyi huruf terakhir perkataan ikan ialah huruf ___.','n','i|k|a'),
+]);
+X('1.R1',[
+...cls(0,'Suku kata {w} membentuk perkataan ___.',[['ba + ju','baju'],['bu + ku','buku'],['me + ja','meja'],['na + si','nasi'],['i + bu','ibu'],['a + yam','ayam'],['i + kan','ikan'],['ru + mah','rumah'],['bo + la','bola'],['po + kok','pokok'],['bu + nga','bunga'],['e + pal','epal'],['pi + sang','pisang'],['ga + jah','gajah'],['ku + cing','kucing'],['pen + sel','pensel'],['ma + kan','makan'],['ti + dur','tidur'],['mi + num','minum'],['ka + wan','kawan']]),
+Q(0,'Ali ada seekor kucing. Kucing itu berwarna putih. Ali ada seekor ___.','kucing','ayam|ikan|burung'),
+Q(0,'Ibu masak nasi. Ayah makan nasi. Ibu masak ___.','nasi','roti|kuih|mi'),
+Q(0,'Adik baca buku. Buku itu cantik. Adik baca ___.','buku','surat|akhbar|majalah'),
+Q(0,'Siti pergi ke sekolah. Siti pergi ke ___.','sekolah','pasar|kedai|rumah'),
+Q(0,'Bola itu bulat. Bola itu ___.','bulat','segi|panjang|pendek'),
+Q(0,'Matahari terbit pada waktu ___.','pagi','malam|senja|tengah malam'),
+Q(0,'Ayat ialah susunan perkataan yang mempunyai ___.','makna','warna|gambar|bunyi sahaja'),
+Q(0,'Ayat bermula dengan huruf ___.','besar','kecil|angka|tanda'),
+Q(0,'Ayat penyata berakhir dengan ___.','noktah','tanda soal|koma|tanda seru'),
+Q(0,'Ayat tanya berakhir dengan ___.','tanda soal','noktah|koma|titik bertindih'),
+Q(0,'Kita membaca bermula dengan huruf, kemudian suku kata, perkataan dan ___.','ayat','abjad|nombor|gambar'),
+Q(0,'Membaca dengan lancar bermaksud membaca tanpa ___ yang banyak.','berhenti','bunyi|gambar|huruf'),
+Q(0,'Bacaan yang baik perlu menyebut perkataan dengan ___.','betul','salah|senyap|laju sekali'),
+Q(0,'Buku disimpan di ___ supaya mudah dibaca oleh ramai orang.','perpustakaan','dapur|bilik air|kedai kasut'),
+Q(0,'Sebelum membaca, kita perlu ___ buku dengan elok.','memegang','mengoyak|melempar|memijak'),
+Q(0,'Perkataan sekolah mempunyai ___ suku kata.','tiga','dua|empat|lima'),
+Q(0,'Perkataan yang betul ialah ___.','kucing','kuncing|kuching|kocing'),
+Q(0,'Perkataan yang betul ialah ___.','sekolah','sikolah|sekola|sekolak'),
+Q(0,'Perkataan yang betul ialah ___.','pensel','pencil|pensil|pensal'),
+]);
+X('1.W1',[
+...cls(0,'Perkataan {w} perlu bermula dengan huruf besar kerana ia ialah nama ___.',[['Ali','orang'],['Siti','orang'],['Langkawi','tempat'],['Kedah','tempat'],['Malaysia','tempat'],['Mei','bulan'],['Januari','bulan'],['Ogos','bulan'],['Selasa','hari'],['Jumaat','hari'],['Ahmad','orang'],['Ramlah','orang'],['Kuah','tempat'],['Disember','bulan'],['Isnin','hari']],['orang','tempat','bulan','hari']),
+...cls(0,'Ayat {w} perlu diakhiri dengan ___.',[['Ibu memasak nasi','noktah'],['Siapakah nama kamu','tanda soal'],['Adik makan kuih','noktah'],['Di manakah buku saya','tanda soal'],['Ayah membaca akhbar','noktah'],['Apakah warna bola itu','tanda soal'],['Kami pergi ke sekolah','noktah'],['Bilakah kamu pulang','tanda soal'],['Kucing itu tidur','noktah'],['Mengapa awak menangis','tanda soal']],['noktah','tanda soal']),
+Q(0,'Setiap ayat bermula dengan huruf ___.','besar','kecil|angka|noktah'),
+Q(0,'Nama orang, tempat dan bulan bermula dengan huruf ___.','besar','kecil|angka|noktah'),
+Q(0,'Ayat penyata berakhir dengan ___.','noktah','tanda soal|koma|kurungan'),
+Q(0,'Ayat tanya berakhir dengan ___.','tanda soal','noktah|koma|garis'),
+Q(0,'Huruf b, d dan p mesti ditulis dengan ___.','betul','terbalik|kecil sekali|bertindih'),
+Q(0,'Tulisan yang kemas ditulis di atas ___.','garisan','udara|meja sahaja|tangan'),
+Q(0,'Jarak antara perkataan dalam ayat ialah satu ___.','ruang','garisan|noktah|huruf'),
+Q(0,'Alat tulis yang digunakan untuk menulis di buku ialah ___.','pensel','gunting|pembaris|kapur'),
+Q(0,'Untuk memadam tulisan pensel, kita menggunakan ___.','pemadam','gunting|gam|pembaris'),
+Q(0,'Cara memegang pensel yang betul menggunakan ___ jari.','tiga','satu|lima|dua'),
+Q(0,'Ayat yang betul ialah ___.','Ibu membeli ikan.','ibu membeli ikan|Ibu membeli ikan|ibu Membeli ikan.'),
+Q(0,'Ayat yang betul ialah ___.','Ali pergi ke Langkawi.','ali pergi ke langkawi.|Ali pergi ke langkawi|ali pergi ke Langkawi'),
+Q(0,'Perkataan yang disusun dengan betul ialah ___.','Saya suka membaca.','suka saya membaca.|membaca suka saya.|Saya membaca suka.'),
+Q(0,'Perkataan yang disusun dengan betul ialah ___.','Adik makan nasi.','makan adik nasi.|nasi adik makan.|Adik nasi makan.'),
+Q(0,'Perkataan yang disusun dengan betul ialah ___.','Kucing itu comel.','itu kucing comel.|comel itu kucing.|Kucing comel itu.'),
+Q(0,'Perkataan yang betul eja ialah ___.','gajah','gajh|gaja|gajaha'),
+Q(0,'Perkataan yang betul eja ialah ___.','pisang','pesang|pissang|pisanng'),
+Q(0,'Perkataan yang betul eja ialah ___.','basikal','basical|basikel|basikall'),
+Q(0,'Perkataan yang betul eja ialah ___.','bunga','bonga|bungga|bunge'),
+Q(0,'Perkataan yang betul eja ialah ___.','rumah','ruma|rumha|rumahh'),
+Q(0,'Perkataan yang betul eja ialah ___.','kerusi','kursi|kerusy|kersi'),
+]);
+X('1.S1',[
+Q(0,'Pantun dua kerat mempunyai ___ baris.','dua','satu|tiga|empat'),
+Q(0,'Baris pertama pantun ialah ___.','pembayang','maksud|tajuk|penutup'),
+Q(0,'Baris kedua pantun dua kerat ialah ___.','maksud','pembayang|tajuk|nama'),
+Q(0,'Pantun dua kerat mempunyai pembayang dan ___.','maksud','kesimpulan|gambar|nama'),
+Q(0,'Pantun ialah puisi ___ Melayu.','tradisional','moden|asing|baharu'),
+Q(0,'Simpulan bahasa kaki ayam bermaksud ___.','tidak memakai kasut','memakai kasut|kaki yang sakit|kaki ayam sebenar'),
+Q(0,'Simpulan bahasa ialah kelompok perkataan yang mempunyai makna ___.','khas','biasa|kosong|sama'),
+Q(0,'Simpulan bahasa besar kepala bermaksud ___.','sombong','pening kepala|kepala yang besar|rambut panjang'),
+Q(0,'Simpulan bahasa panjang tangan bermaksud ___.','suka mencuri','tangan yang panjang|rajin membantu|suka melukis'),
+Q(0,'Simpulan bahasa ringan tulang bermaksud ___.','rajin','malas|sakit|kuat'),
+Q(0,'Simpulan bahasa berat tulang bermaksud ___.','malas','rajin|kuat|sakit'),
+Q(0,'Simpulan bahasa murah hati bermaksud ___.','suka memberi','hati yang murah|marah|sedih'),
+Q(0,'Simpulan bahasa buah hati bermaksud orang yang ___.','disayangi','dibenci|ditakuti|dijual'),
+Q(0,'Lagu kanak-kanak biasanya dinyanyikan dengan ___.','riang','marah|diam|menangis'),
+Q(0,'Apabila menyanyi, kita menyebut lirik dengan ___.','jelas','perlahan sekali|tidak jelas|bisikan'),
+Q(0,'Apabila mendengar pantun, kita perlu ___.','memberi perhatian','bermain|tidur|bercakap'),
+Q(0,'Pantun dibacakan dengan ___ yang sesuai.','intonasi','warna|saiz|bentuk'),
+Q(0,'Pembayang pantun biasanya berkaitan dengan ___.','alam sekeliling','nombor|warna sahaja|nama sahaja'),
+Q(0,'Nyanyian lagu kanak-kanak memberi rasa ___.','gembira','takut|marah|bosan'),
+Q(0,'Kaki ayam tidak memakai ___.','kasut','baju|topi|beg'),
+Q(0,'Lagu Burung Kakak Tua ialah lagu ___.','kanak-kanak','dewasa|asing sahaja|iklan'),
+Q(0,'Lagu Rasa Sayang ialah lagu ___ Melayu.','tradisional','moden|iklan|asing'),
+]);
+X('1.T1',[
+...cls(0,'Perkataan {w} ialah kata nama ___.',[['guru','am'],['buku','am'],['sekolah','am'],['kucing','am'],['rumah','am'],['murid','am'],['Ali','khas'],['Siti','khas'],['Langkawi','khas'],['Kedah','khas'],['Malaysia','khas'],['Ahmad','khas'],['pasar','am'],['bola','am'],['kerusi','am'],['Ramlah','khas'],['Kuah','khas'],['ikan','am'],['pokok','am'],['Selasa','khas']],['am','khas']),
+...cls(0,'Perkataan {w} menamakan ___.',[['guru','orang'],['murid','orang'],['doktor','orang'],['ibu','orang'],['kucing','haiwan'],['ayam','haiwan'],['gajah','haiwan'],['ikan','haiwan'],['buku','benda'],['meja','benda'],['kerusi','benda'],['pensel','benda'],['sekolah','tempat'],['pasar','tempat'],['padang','tempat'],['masjid','tempat']],['orang','haiwan','benda','tempat']),
+Q(0,'Kata nama ialah perkataan yang menamakan orang, haiwan, benda atau ___.','tempat','perbuatan|sifat|bilangan'),
+Q(0,'Kata nama am ialah nama ___.','umum','tertentu|perbuatan|sifat'),
+Q(0,'Kata nama khas ialah nama ___.','tertentu','umum|perbuatan|sifat'),
+Q(0,'Kata nama khas bermula dengan huruf ___.','besar','kecil|angka|tanda'),
+Q(0,'Kata ganti nama menggantikan ___.','nama orang','nama benda|sifat|perbuatan'),
+Q(0,'Saya, kamu dan dia ialah kata ganti ___.','nama','tugas|sifat|kerja'),
+...cls(0,'Untuk menggantikan {w}, kita guna perkataan ___.',[['diri sendiri','saya'],['orang yang kita ajak bercakap','kamu'],['orang lain yang dibincangkan','dia'],['ramai orang yang dibincangkan','mereka']],['saya','kamu','dia','mereka']),
+Q(0,'Ali ialah kata nama ___.','khas','am|kerja|sifat'),
+Q(0,'Nama haiwan ialah kata nama ___.','am','khas|kerja|sifat'),
+Q(0,'Nama bulan seperti Mei ialah kata nama ___.','khas','am|kerja|sifat'),
+]);
+X('1.T2',[
+...cls(0,'Perkataan {w} ialah kata ___.',[['makan','kerja'],['tidur','kerja'],['membaca','kerja'],['menulis','kerja'],['berlari','kerja'],['minum','kerja'],['duduk','kerja'],['berjalan','kerja'],['menyanyi','kerja'],['melompat','kerja'],['besar','adjektif'],['kecil','adjektif'],['cantik','adjektif'],['tinggi','adjektif'],['rendah','adjektif'],['panjang','adjektif'],['pendek','adjektif'],['pandai','adjektif'],['rajin','adjektif'],['comel','adjektif'],['bersih','adjektif'],['kotor','adjektif'],['gemuk','adjektif'],['kurus','adjektif'],['manis','adjektif'],['panas','adjektif'],['sejuk','adjektif'],['merah','adjektif'],['laju','adjektif'],['berat','adjektif']],['kerja','adjektif','nama']),
+...cls(0,'Lawan bagi perkataan {w} ialah ___.',[['besar','kecil'],['tinggi','rendah'],['panjang','pendek'],['panas','sejuk'],['bersih','kotor'],['gemuk','kurus'],['baik','jahat'],['pandai','bodoh'],['laju','perlahan'],['siang','malam']]),
+Q(0,'Kata kerja ialah perkataan yang menunjukkan ___.','perbuatan','sifat|nama|bilangan'),
+Q(0,'Kata adjektif ialah perkataan yang menerangkan ___.','sifat','perbuatan|nama|tempat'),
+Q(0,'Adik sedang ___ nasi.','makan','cantik|besar|kecil'),
+Q(0,'Bunga itu sangat ___.','cantik','makan|tidur|berlari'),
+Q(0,'Ayam itu sedang ___ di bawah pokok.','tidur','cantik|manis|tinggi'),
+Q(0,'Rumah itu ___.','besar','menulis|membaca|menyanyi'),
+]);
+X('1.T3',[
+...cls(0,'Perkataan {w} ialah kata ___.',[['dan','tugas'],['atau','tugas'],['di','tugas'],['ke','tugas'],['daripada','tugas'],['dengan','tugas'],['kerana','tugas'],['tetapi','tugas'],['pada','tugas'],['untuk','tugas'],['guru','nama'],['sekolah','nama'],['makan','kerja'],['cantik','adjektif']],['tugas','nama','kerja','adjektif']),
+...cls(0,'Ayat {w} ialah ayat ___.',[['Ibu memasak nasi.','penyata'],['Adik membaca buku.','penyata'],['Siapakah nama kamu?','tanya'],['Di manakah buku saya?','tanya'],['Tutup pintu itu.','perintah'],['Duduk dengan senyap.','perintah'],['Wah, cantiknya bunga itu!','seruan'],['Aduh, sakitnya kaki saya!','seruan'],['Kucing itu tidur.','penyata'],['Bilakah kamu pulang?','tanya'],['Buang sampah di dalam tong.','perintah'],['Hebatnya lukisan itu!','seruan']],['penyata','tanya','perintah','seruan']),
+Q(0,'Ibu pergi ___ pasar.','ke','di|dan|atau'),
+Q(0,'Buku itu ada ___ atas meja.','di','ke|dan|atau'),
+Q(0,'Adik makan nasi ___ ikan.','dan','di|ke|pada'),
+Q(0,'Mahu minum teh ___ kopi?','atau','dan|di|ke'),
+Q(0,'Dia tidak datang ___ dia sakit.','kerana','dan|di|ke'),
+Q(0,'Ayat penyata menyatakan ___.','sesuatu','soalan|suruhan|perasaan'),
+Q(0,'Ayat tanya digunakan untuk ___.','bertanya','menyuruh|menyatakan perasaan|menyatakan sesuatu'),
+Q(0,'Ayat perintah digunakan untuk ___.','menyuruh','bertanya|menyatakan perasaan|bercerita'),
+Q(0,'Ayat seruan digunakan untuk menyatakan ___.','perasaan','soalan|suruhan|nama'),
+Q(0,'Ayat seruan biasanya berakhir dengan ___.','tanda seru','noktah|tanda soal|koma'),
+Q(0,'Ayat perintah mengandungi perkataan ___.','suruhan','soalan|perasaan sahaja|nama sahaja'),
+]);
+/* ---- tambahan Tahun 1 ---- */
+X('1.M1',[
+...cls(0,'Perkataan {w} mempunyai ___ suku kata.',[['singa','dua'],['ular','dua'],['lembu','dua'],['kuda','dua'],['itik','dua'],['burung','dua'],['ketam','dua'],['udang','dua'],['nenas','dua'],['cermin','dua'],['tingkap','dua'],['pintu','dua'],['lampu','dua'],['kipas','dua'],['kelas','dua'],['guru','dua'],['murid','dua'],['cikgu','dua'],['durian','tiga'],['rambutan','tiga'],['jendela','tiga'],['komputer','tiga'],['pelajar','tiga'],['berlari','tiga'],['menulis','tiga'],['kelapa','tiga'],['pelangi','tiga'],['gembira','tiga']],['dua','tiga','empat','lima']),
+...cls(0,'Perkataan {w} bermula dengan huruf ___.',[['kucing','k'],['ayam','a'],['buku','b'],['meja','m'],['ikan','i'],['rumah','r'],['pokok','p'],['bola','b'],['epal','e'],['gajah','g'],['udang','u'],['singa','s'],['harimau','h'],['dadu','d'],['topi','t'],['lampu','l'],['nenas','n'],['wang','w'],['yoyo','y'],['zirafah','z']],[...'abcdefghijklmnoprstuwyz']),
+...cls(0,'Perkataan {w} berakhir dengan huruf ___.',[['ikan','n'],['buku','u'],['bola','a'],['ayam','m'],['rumah','h'],['pokok','k'],['gajah','h'],['epal','l'],['pintu','u'],['meja','a'],['kucing','g'],['pensel','l']],[...'abcdefghijklmnoprstuwyz']),
+...cls(0,'Perkataan {w} mempunyai bunyi huruf bergabung ___.',[['bunga','ng'],['singa','ng'],['ringgit','ng'],['nyamuk','ny'],['nyanyi','ny'],['syarikat','sy'],['khabar','kh'],['ghairah','gh']],['ng','ny','sy','kh','gh']),
+Q(0,'Perkataan mak mempunyai ___ suku kata.','satu','dua|tiga|empat'),
+Q(0,'Perkataan dan mempunyai ___ suku kata.','satu','dua|tiga|empat'),
+]);
+X('1.R1',[
+...cls(0,'Suku kata {w} membentuk perkataan ___.',[['ke + re + ta','kereta'],['se + ko + lah','sekolah'],['ba + si + kal','basikal'],['te + le + fon','telefon'],['ke + ru + si','kerusi'],['al + ma + ri','almari'],['ha + ri + mau','harimau'],['mem + ba + ca','membaca'],['me + nu + lis','menulis'],['ma + ta + ha + ri','matahari'],['ku + da','kuda'],['i + tik','itik'],['bu + rung','burung'],['pin + tu','pintu'],['lam + pu','lampu'],['du + ri + an','durian'],['pe + la + jar','pelajar'],['ke + la + pa','kelapa'],['gem + bi + ra','gembira'],['pe + la + ngi','pelangi']]),
+Q(0,'Burung boleh ___.','terbang','berenang di darat|menulis|membaca'),
+Q(0,'Ikan hidup di dalam ___.','air','api|pasir|kasut'),
+Q(0,'Kucing suka makan ___.','ikan','batu|kertas|buku'),
+Q(0,'Kita menulis menggunakan ___.','pensel','gunting|sudu|garpu'),
+Q(0,'Kita minum air menggunakan ___.','cawan','pensel|beg|kasut'),
+Q(0,'Kita memakai ___ di kaki.','kasut','topi|baju|beg'),
+Q(0,'Kita memakai ___ di kepala.','topi','kasut|seluar|stokin'),
+Q(0,'Matahari bersinar pada waktu ___.','siang','malam|senja gelap|tengah malam'),
+Q(0,'Bulan dan bintang kelihatan pada waktu ___.','malam','pagi|tengah hari|siang'),
+Q(0,'Kita tidur pada waktu ___.','malam','pagi|tengah hari|petang'),
+Q(0,'Ayam bertelur dan telur itu ___.','menetas','terbang|berenang|menyanyi'),
+Q(0,'Guru mengajar murid di ___.','sekolah','pasar|hospital|stesen'),
+Q(0,'Doktor merawat orang yang ___.','sakit','sihat|gembira|lapar'),
+Q(0,'Kita membeli sayur di ___.','pasar','perpustakaan|sekolah|masjid'),
+Q(0,'Kita membaca buku di ___.','perpustakaan','dapur|bilik air|kebun'),
+Q(0,'Ali ke sekolah dengan menaiki ___.','basikal','kapal terbang|roket|kuda'),
+Q(0,'Hari ini hari hujan. Kita perlu membawa ___.','payung','kipas|topi pantai|selimut'),
+Q(0,'Siti sakit gigi. Siti pergi berjumpa ___.','doktor gigi','guru|pemandu|petani'),
+Q(0,'Ayah ialah seorang petani. Ayah bekerja di ___.','sawah','hospital|sekolah|pejabat pos'),
+Q(0,'Perkataan ayam, itik dan burung ialah nama ___.','haiwan','buah|pakaian|alat tulis'),
+Q(0,'Perkataan epal, pisang dan jambu ialah nama ___.','buah','haiwan|pakaian|alat tulis'),
+Q(0,'Perkataan pensel, pemadam dan pembaris ialah nama ___.','alat tulis','buah|haiwan|pakaian'),
+Q(0,'Perkataan baju, seluar dan skirt ialah nama ___.','pakaian','buah|haiwan|alat tulis'),
+Q(0,'Perkataan merah, biru dan hijau ialah nama ___.','warna','buah|haiwan|pakaian'),
+Q(0,'Perkataan guru, doktor dan petani ialah nama ___.','pekerjaan','buah|warna|haiwan'),
+Q(0,'Perkataan ibu, ayah dan adik ialah ahli ___.','keluarga','sekolah|kelas|kampung'),
+Q(0,'Perkataan Isnin, Selasa dan Rabu ialah nama ___.','hari','bulan|warna|buah'),
+Q(0,'Perkataan Januari, Februari dan Mac ialah nama ___.','bulan','hari|warna|buah'),
+Q(0,'Bendera Malaysia dinamakan ___.','Jalur Gemilang','Bendera Merah|Panji Biru|Jalur Putih'),
+Q(0,'Lagu kebangsaan Malaysia ialah ___.','Negaraku','Rasa Sayang|Selamat Hari Raya|Burung Kakak Tua'),
+Q(0,'Ibu negara Malaysia ialah ___.','Kuala Lumpur','Langkawi|Alor Setar|Ipoh'),
+]);
+X('1.W1',[
+...cls(0,'Huruf besar bagi huruf kecil {w} ialah ___.',[...'abcdefghijklmnopqrstuvwxyz'].map(c=>[c,c.toUpperCase()]),[...LB]),
+...spell(0,['kucing','sekolah','pensel','epal','telefon','kereta','pintu','tingkap','pokok','ikan','ayam','buku','bola','meja','rumah','nasi','kerusi','pisang','bunga','gajah','basikal','almari','lampu','kipas','cermin']),
+]);
+/* ---- tambahan Tahun 1 (bahagian 2) ---- */
+const SB1=[['kaki ayam','tidak memakai kasut'],['besar kepala','sombong'],['panjang tangan','suka mencuri'],['ringan tulang','rajin'],['berat tulang','malas'],['murah hati','suka memberi'],['buah hati','orang yang disayangi'],['kepala batu','degil'],['makan angin','bersiar-siar'],['cakar ayam','tulisan yang buruk'],['anak emas','anak yang paling disayangi'],['kepala angin','tidak tetap pendirian'],['hati batu','keras hati'],['buah tangan','hadiah yang dibawa pulang']];
+X('1.S1',[
+...cls(0,'Simpulan bahasa {w} bermaksud ___.',SB1),
+...SB1.map(p=>[0,'Simpulan bahasa yang bermaksud '+p[1]+' ialah ___.',p[0],SB1.filter(x=>x[0]!==p[0]).slice(0,5).map(x=>x[0]).join('|')]),
+Q(0,'Pisang emas dibawa ___, masak sebiji di atas peti.','belayar','pulang|ke pasar|ke hutan'),
+Q(0,'Hutang emas boleh dibayar, hutang budi dibawa ___.','mati','pergi|lari|pulang'),
+Q(0,'Buah cempedak di luar ___, ambil galah tolong jolokkan.','pagar','rumah|kebun|jalan'),
+Q(0,'Saya budak baru ___, kalau salah tolong tunjukkan.','belajar','makan|tidur|bermain'),
+Q(0,'Kalau salah tolong ___.','tunjukkan','tinggalkan|marahkan|abaikan'),
+Q(0,'Dalam pantun dua kerat, baris pertama menyebut ___.','pembayang','maksud sahaja|nama penulis|tajuk'),
+Q(0,'Baris yang mengandungi mesej atau nasihat dalam pantun ialah ___.','maksud','pembayang|tajuk|rima'),
+Q(0,'Pantun berasal daripada masyarakat ___.','Melayu','Inggeris|Jepun|Arab'),
+Q(0,'Lagu Bangau Oh Bangau ialah lagu ___.','kanak-kanak','agama|iklan|pop dewasa'),
+Q(0,'Lagu Tepuk Amai-amai dinyanyikan sambil ___.','bertepuk tangan','tidur|makan|menulis'),
+Q(0,'Lagu Burung Kakak Tua menceritakan tentang seekor ___.','burung','ikan|kucing|ayam'),
+Q(0,'Tujuan menyanyi lagu kanak-kanak ialah untuk ___.','berhibur','bergaduh|menangis|tidur sahaja'),
+Q(0,'Apabila menyanyi bersama kawan, kita perlu ___.','bekerjasama','bergaduh|berebut|mengejek'),
+Q(0,'Kita menyanyi dengan ___ yang betul.','nada','warna|bentuk|saiz'),
+Q(0,'Simpulan bahasa terdiri daripada ___ atau lebih perkataan.','dua','satu|sepuluh|seratus'),
+Q(0,'Makna simpulan bahasa berbeza daripada makna ___ perkataan.','asal','baharu|kosong|salah'),
+Q(0,'Pantun disampaikan dengan lenggok dan ___ yang indah.','irama','warna|saiz|gambar'),
+]);
+X('1.T1',[
+...cls(0,'Perkataan {w} ialah kata nama ___.',[['doktor','am'],['jururawat','am'],['pasar','am'],['masjid','am'],['sungai','am'],['bukit','am'],['kereta','am'],['basikal','am'],['telefon','am'],['pintu','am'],['Pulau Langkawi','khas'],['Sungai Kedah','khas'],['Kuala Lumpur','khas'],['Rabu','khas'],['April','khas'],['Hasnah','khas'],['Raju','khas'],['Mei Ling','khas'],['Jalur Gemilang','khas'],['Gunung Jerai','khas']],['am','khas']),
+...cls(0,'Perkataan {w} menamakan ___.',[['pelajar','orang'],['peniaga','orang'],['petani','orang'],['jiran','orang'],['kawan','orang'],['harimau','haiwan'],['kuda','haiwan'],['itik','haiwan'],['lembu','haiwan'],['kambing','haiwan'],['kipas','benda'],['almari','benda'],['beg','benda'],['kasut','benda'],['cawan','benda'],['hospital','tempat'],['kedai','tempat'],['taman','tempat'],['bilik','tempat'],['dapur','tempat']],['orang','haiwan','benda','tempat']),
+Q(0,'Perkataan dia ialah kata ganti nama untuk ___ orang.','satu','dua|ramai|tiada'),
+Q(0,'Perkataan mereka ialah kata ganti nama untuk ___ orang.','ramai','satu|diri sendiri|tiada'),
+Q(0,'Perkataan ___ digunakan apabila kita bercakap tentang diri sendiri.','saya','kamu|dia|mereka'),
+Q(0,'Perkataan ___ digunakan apabila kita bercakap dengan seseorang.','kamu','saya|dia|mereka'),
+Q(0,'Guru ialah kata nama ___.','am','khas|kerja|sifat'),
+Q(0,'Langkawi ialah kata nama ___.','khas','am|kerja|sifat'),
+Q(0,'Kata nama am tidak perlu bermula dengan huruf ___.','besar','kecil|angka|tanda'),
+Q(0,'Nama hari seperti Jumaat ialah kata nama ___.','khas','am|kerja|sifat'),
+Q(0,'Nama pulau seperti Pulau Pinang ialah kata nama ___.','khas','am|kerja|sifat'),
+Q(0,'Perkataan sungai ialah kata nama ___.','am','khas|kerja|sifat'),
+Q(0,'Ibu, ayah, kakak dan abang ialah kata nama ___.','am','khas|kerja|sifat'),
+Q(0,'Saya suka makan nasi. Kata nama dalam ayat ini ialah ___.','nasi','suka|makan|saya suka'),
+Q(0,'Ali membeli buku. Kata nama am dalam ayat ini ialah ___.','buku','Ali|membeli|ialah'),
+Q(0,'Ali membeli buku. Kata nama khas dalam ayat ini ialah ___.','Ali','buku|membeli|dalam'),
+]);
+X('1.T2',[
+...cls(0,'Perkataan {w} ialah kata ___.',[['mandi','kerja'],['menari','kerja'],['bermain','kerja'],['mencuci','kerja'],['menyapu','kerja'],['menyiram','kerja'],['menangis','kerja'],['ketawa','kerja'],['berenang','kerja'],['memasak','kerja'],['membeli','kerja'],['menutup','kerja'],['membuka','kerja'],['mengajar','kerja'],['melukis','kerja'],['baik','adjektif'],['jahat','adjektif'],['murah','adjektif'],['mahal','adjektif'],['lambat','adjektif'],['hitam','adjektif'],['putih','adjektif'],['gelap','adjektif'],['terang','adjektif'],['lebar','adjektif'],['sempit','adjektif'],['tebal','adjektif'],['nipis','adjektif'],['ringan','adjektif'],['wangi','adjektif']],['kerja','adjektif','nama']),
+...cls(0,'Lawan bagi perkataan {w} ialah ___.',[['murah','mahal'],['lambat','laju'],['putih','hitam'],['gelap','terang'],['lebar','sempit'],['tebal','nipis'],['berat','ringan'],['kuat','lemah'],['jauh','dekat'],['atas','bawah'],['buka','tutup'],['naik','turun'],['masuk','keluar'],['basah','kering'],['kaya','miskin']]),
+Q(0,'Perkataan membaca menunjukkan ___.','perbuatan','sifat|nama|warna'),
+Q(0,'Perkataan comel menerangkan ___.','sifat','perbuatan|nama|tempat'),
+Q(0,'Kakak sedang ___ lagu.','menyanyi','tinggi|cantik|besar'),
+Q(0,'Baju itu ___.','cantik','makan|menulis|tidur'),
+Q(0,'Gajah itu sangat ___.','besar','menari|makan|mandi'),
+Q(0,'Ibu sedang ___ nasi.','memasak','comel|panjang|rajin'),
+Q(0,'Murid yang ___ selalu membuat kerja rumah.','rajin','tidur|menyanyi|berlari'),
+Q(0,'Perkataan sejuk ialah kata ___.','adjektif','kerja|nama|tugas'),
+Q(0,'Perkataan melompat ialah kata ___.','kerja','adjektif|nama|tugas'),
+]);
+X('1.T3',[
+...cls(0,'Perkataan {w} ialah kata ___.',[['sebab','tugas'],['supaya','tugas'],['jika','tugas'],['seperti','tugas'],['hingga','tugas'],['bagi','tugas'],['sejak','tugas'],['oleh','tugas'],['telah','tugas'],['sedang','tugas'],['akan','tugas'],['sangat','tugas'],['amat','tugas'],['tidak','tugas'],['bukan','tugas'],['kakak','nama'],['pensel','nama'],['berlari','kerja'],['rajin','adjektif']],['tugas','nama','kerja','adjektif']),
+...cls(0,'Ayat {w} ialah ayat ___.',[['Kami bermain di padang.','penyata'],['Ayah memandu kereta.','penyata'],['Apakah makanan kegemaran kamu?','tanya'],['Siapakah yang mengetuk pintu?','tanya'],['Kemas bilik kamu.','perintah'],['Basuh tangan sebelum makan.','perintah'],['Tolong ambilkan buku itu.','perintah'],['Wah, indahnya pelangi itu!','seruan'],['Alangkah gembiranya saya!','seruan'],['Hore, kita menang!','seruan'],['Ibu pergi ke pasar.','penyata'],['Mengapa kamu lewat?','tanya'],['Dengar cakap guru.','perintah'],['Bunga itu sangat wangi.','penyata'],['Aduhai, panasnya cuaca hari ini!','seruan']],['penyata','tanya','perintah','seruan']),
+...cls(0,'Ayat ___ berakhir dengan {w}.',[['penyata','noktah'],['tanya','tanda soal'],['seruan','tanda seru'],['perintah','noktah atau tanda seru']],['noktah','tanda soal','tanda seru','koma']),
+Q(0,'Ali ___ Ahmad ialah kawan baik.','dan','di|ke|atau'),
+Q(0,'Saya pergi ke sekolah ___ berjalan kaki.','dengan','di|dan|atau'),
+Q(0,'Ibu membeli sayur ___ pasar.','di','ke|dan|atau'),
+Q(0,'Kami pergi ___ masjid.','ke','di|dan|atau'),
+Q(0,'Hadiah ini daripada guru ___ murid.','untuk','di|ke|dan'),
+Q(0,'Dia memakai payung ___ hujan turun.','kerana','dan|atau|di'),
+Q(0,'Saya mahu teh ___ kopi?','atau','di|ke|daripada'),
+Q(0,'Dia pandai ___ malas.','tetapi','di|ke|dan'),
+Q(0,'Sampah dibuang ___ dalam tong.','ke','dan|atau|tetapi'),
+Q(0,'Ayat penyata menyatakan ___.','sesuatu perkara','soalan|suruhan|jeritan'),
+Q(0,'Tanda baca di hujung ayat seruan ialah ___.','tanda seru','noktah|koma|tanda soal'),
+Q(0,'Kata tugas tidak menamakan sesuatu, tetapi ___ dalam ayat.','menghubungkan','menyanyi|melukis|menari'),
+]);
+
+/* ===== Tahun 2 ===== */
+X('2.M1',[
+...cls(0,'Ayat "{w}" ialah ___.',[['Duduk di tempat awak.','suruhan'],['Tutup pintu itu.','suruhan'],['Padamkan papan hitam.','suruhan'],['Buang sampah ke dalam tong.','suruhan'],['Tolong ambilkan pensel saya.','permintaan'],['Bolehkah awak meminjamkan pemadam?','permintaan'],['Tolong bukakan tingkap itu.','permintaan'],['Boleh saya meminta air?','permintaan'],['Ibu berpesan supaya pulang awal.','pesanan'],['Jangan lupa membawa payung.','pesanan'],['Ayah berpesan agar kita menjaga adik.','pesanan'],['Guru berpesan supaya kita membuat kerja rumah.','pesanan']],['suruhan','permintaan','pesanan']),
+...cls(0,'Apabila {w}, kita mengucapkan ___.',[['menerima hadiah','terima kasih'],['melakukan kesalahan','maaf'],['meminta sesuatu daripada orang','tolong'],['bertemu guru pada waktu pagi','selamat pagi'],['hendak lalu di hadapan orang','tumpang lalu'],['berjumpa orang pada waktu petang','selamat petang'],['hendak pulang dari rumah kawan','selamat tinggal'],['orang lain bersin','semoga sihat']],['terima kasih','maaf','tolong','selamat pagi','tumpang lalu','selamat petang','selamat tinggal','semoga sihat']),
+Q(0,'Apabila orang lain bercakap, kita perlu ___.','mendengar dengan teliti','memotong cakapnya|bermain|tidur'),
+Q(0,'Kita tidak boleh ___ percakapan orang lain.','memotong','mendengar|menghormati|memahami'),
+Q(0,'Apabila bercakap dengan orang tua, kita menggunakan bahasa yang ___.','sopan','kasar|keras|kotor'),
+Q(0,'Suruhan ialah arahan supaya ___ sesuatu.','melakukan','melupakan|menyimpan sahaja|menyembunyikan'),
+Q(0,'Permintaan ialah meminta sesuatu dengan ___.','sopan','kasar|marah|paksa'),
+Q(0,'Pesanan ialah ___ yang perlu disampaikan kepada orang lain.','maklumat','gambar|lagu|permainan'),
+Q(0,'Kata yang digunakan untuk meminta tolong dengan sopan ialah ___.','tolong','cepat|diam|pergi'),
+Q(0,'Kata sopan untuk mempelawa tetamu duduk ialah ___.','sila','pergi|diam|cepat'),
+Q(0,'Semasa bercakap, kita perlu memandang ___ orang yang kita ajak bercakap.','muka','kaki|lantai|siling'),
+Q(0,'Suara yang sesuai semasa bercakap dengan guru ialah suara yang ___.','jelas dan sederhana','sangat kuat|berbisik sangat perlahan|menjerit'),
+Q(0,'Apabila bertemu jiran, kita ___.','memberi salam','menjeling|berlari|diam'),
+Q(0,'Apabila orang memberi salam, kita ___.','menjawab salam','berdiam diri|berlari|tidur'),
+Q(0,'Untuk menyambut tetamu, kita memberi ___.','salam','arahan|hukuman|marah'),
+Q(0,'Perkataan Assalamualaikum ialah ___.','ucapan salam','nama orang|nama tempat|nama haiwan'),
+Q(0,'Menyampaikan pesanan dengan betul bermaksud menyampaikan ___ yang sama.','maklumat','warna|bunyi|gambar'),
+Q(0,'Selepas mendengar suruhan guru, murid perlu ___.','melakukannya','mengabaikannya|menolaknya|melupakannya'),
+Q(0,'Bercakap dengan kawan, kita tidak boleh menggunakan kata ___.','kesat','sopan|manis|baik'),
+Q(0,'Kita menggunakan ayat tanya apabila ingin ___.','bertanya','menyuruh|menyanyi|menangis'),
+]);
+X('2.R1',[
+...cls(0,'Antonim bagi perkataan {w} ialah ___.',ANT),
+Q(0,'Ali membaca buku di perpustakaan. Dia meminjam dua buah buku. Ali membaca di ___.','perpustakaan','rumah|kelas|kantin'),
+Q(0,'Ali membaca buku di perpustakaan. Dia meminjam dua buah buku. Ali meminjam ___ buah buku.','dua','satu|tiga|empat'),
+Q(0,'Ibu membeli ikan, sayur dan buah di pasar. Ibu membeli ikan, sayur dan buah di ___.','pasar','kedai buku|sekolah|hospital'),
+Q(0,'Siti memelihara seekor kucing bernama Comot. Nama kucing Siti ialah ___.','Comot','Siti|Ali|Putih'),
+Q(0,'Pada hari Ahad, Adik dan Kakak pergi ke taman. Mereka pergi ke taman pada hari ___.','Ahad','Isnin|Selasa|Jumaat'),
+Q(0,'Hujan turun dengan lebat. Ali membuka payung. Ali membuka payung kerana ___.','hujan turun','hari panas|dia lapar|dia mengantuk'),
+Q(0,'Guru memberi buku kepada murid yang rajin. Murid yang rajin mendapat ___.','buku','pensel|beg|topi'),
+Q(0,'Ayah bekerja sebagai petani. Ayah menanam padi di ___.','sawah','laut|kedai|sekolah'),
+Q(0,'Isi tersurat ialah maklumat yang ditulis ___ dalam teks.','dengan jelas','secara tersembunyi|tidak langsung|dalam gambar sahaja'),
+Q(0,'Isi tersirat ialah maksud yang ___ ditulis terus.','tidak','sentiasa|jelas|pasti'),
+Q(0,'Idea utama ialah isi yang paling ___ dalam perenggan.','penting','kecil|panjang|pendek'),
+Q(0,'Idea sampingan ___ idea utama.','menyokong','menolak|menghapus|menukar'),
+Q(0,'Kosa kata ialah perkataan yang kita ___.','pelajari','buang|lupakan|padam'),
+Q(0,'Antonim ialah perkataan yang ___ maksudnya.','berlawanan','sama|serupa|hampir sama'),
+Q(0,'Sinonim ialah perkataan yang ___ maksudnya.','sama atau hampir sama','berlawanan|berbeza|salah'),
+Q(0,'Sinonim bagi pandai ialah ___.','bijak','bodoh|malas|lambat'),
+Q(0,'Sinonim bagi cantik ialah ___.','indah','hodoh|kotor|buruk'),
+Q(0,'Sinonim bagi gembira ialah ___.','riang','sedih|marah|takut'),
+Q(0,'Sinonim bagi rumah ialah ___.','kediaman','sekolah|pasar|kedai'),
+Q(0,'Sinonim bagi besar ialah ___.','agam','kerdil|kecil|halus'),
+Q(0,'Tajuk cerita memberitahu kita ___ cerita itu.','nama','akhir|pengarang sahaja|warna'),
+Q(0,'Watak dalam cerita ialah orang atau ___ yang ada dalam cerita.','haiwan','warna|bunyi|bentuk'),
+Q(0,'Latar ialah ___ dan masa cerita itu berlaku.','tempat','warna|bunyi|bentuk'),
+Q(0,'Kita memahami cerita dengan membaca ___.','dengan teliti','laju sahaja|sebahagian sahaja|tanpa melihat'),
+]);
+X('2.W1',[
+...cls(0,'Dalam ayat "{w}", subjek ialah ___.',[['Ibu memasak nasi.','Ibu'],['Adik membaca buku.','Adik'],['Kucing itu tidur.','Kucing itu'],['Ayah memandu kereta.','Ayah'],['Murid menulis karangan.','Murid'],['Guru mengajar kami.','Guru'],['Burung terbang tinggi.','Burung'],['Ali bermain bola.','Ali'],['Kakak menyiram bunga.','Kakak'],['Bunga itu sangat wangi.','Bunga itu']]),
+...cls(0,'Dalam ayat "{w}", predikat ialah ___.',[['Ibu memasak nasi.','memasak nasi'],['Adik membaca buku.','membaca buku'],['Kucing itu tidur.','tidur'],['Ayah memandu kereta.','memandu kereta'],['Ali bermain bola.','bermain bola'],['Kakak menyiram bunga.','menyiram bunga'],['Burung terbang tinggi.','terbang tinggi'],['Guru mengajar kami.','mengajar kami']]),
+Q(0,'Ayat yang lengkap mempunyai subjek dan ___.','predikat','tajuk|noktah sahaja|gambar'),
+Q(0,'Subjek ialah orang atau benda yang ___.','dibincangkan','dilupakan|dipadam|dibuang'),
+Q(0,'Predikat ialah bahagian yang ___ tentang subjek.','menerangkan','menyembunyikan|menolak|menyalin'),
+Q(0,'Koma digunakan untuk memisahkan ___ dalam senarai.','perkataan','huruf|gambar|ayat sahaja'),
+Q(0,'Ibu membeli epal, pisang ___ jambu.','dan','di|ke|dengan'),
+Q(0,'Dalam senarai, kata hubung dan diletakkan sebelum perkataan ___.','terakhir','pertama|kedua|yang panjang'),
+Q(0,'Perenggan ialah kumpulan ___ yang membincangkan satu idea.','ayat','huruf|nombor|gambar'),
+Q(0,'Perenggan baharu bermula dengan ___ baris baharu.','menjorok masuk','tulisan besar sekali|tanpa ruang|garisan'),
+Q(0,'Setiap ayat dalam perenggan berkait dengan ___ yang sama.','idea','warna|bunyi|bentuk'),
+Q(0,'Ayat penyata berakhir dengan ___.','noktah','tanda soal|koma|tanda seru'),
+Q(0,'Ayat tanya berakhir dengan ___.','tanda soal','noktah|koma|garis'),
+Q(0,'Nama orang, tempat dan hari bermula dengan huruf ___.','besar','kecil|angka|noktah'),
+...spell(0,['sekolah','perpustakaan','pelajar','kantin','padang','tingkap','pensel','pemadam','pembaris','gunting','kelas','guru','murid','jambu','nenas','durian','pisang','rambutan','kereta','basikal','bunga','kucing','harimau','gajah','burung']),
+]);
+const PB=[['kucing','ekor'],['lembu','ekor'],['ayam','ekor'],['ikan','ekor'],['itik','ekor'],['rumah','buah'],['kereta','buah'],['meja','buah'],['sekolah','buah'],['pokok','batang'],['pensel','batang'],['pen','batang'],['jarum','batang'],['kertas','helai'],['baju','helai'],['kain','helai'],['telur','biji'],['bola','biji'],['pisau','bilah'],['parang','bilah'],['bunga','kuntum'],['murid','orang'],['guru','orang'],['kasut','pasang'],['stokin','pasang']];
+const PBC=['ekor','buah','batang','helai','biji','bilah','kuntum','orang','pasang'];
+X('2.T1',[
+...cls(0,'Penjodoh bilangan bagi {w} ialah ___.',PB,PBC),
+...PB.slice(0,12).map(p=>[0,'Se___ '+p[0]+' (satu '+p[0]+')',p[1],PBC.filter(x=>x!==p[1]).join('|')]),
+Q(0,'Penjodoh bilangan digunakan bersama ___.','bilangan','warna|bunyi|nama sahaja'),
+Q(0,'Kata ganti nama ialah perkataan yang menggantikan ___.','nama','kerja|sifat|tempat sahaja'),
+Q(0,'Mereka ialah kata ganti nama ___.','ramai orang','diri sendiri|seorang|benda sahaja'),
+Q(0,'Kata nama am menamakan benda yang ___.','umum','tertentu|salah|kosong'),
+Q(0,'Kata nama khas menamakan benda yang ___.','tertentu','umum|salah|kosong'),
+Q(0,'Perkataan membaca ialah kata ___.','kerja','nama|adjektif|tugas'),
+Q(0,'Perkataan guru ialah kata ___.','nama','kerja|adjektif|tugas'),
+...cls(0,'Perkataan {w} ialah kata ___.',[['menulis','kerja'],['berlari','kerja'],['menyanyi','kerja'],['memasak','kerja'],['meja','nama'],['kerusi','nama'],['pensel','nama'],['Ali','nama'],['Langkawi','nama'],['mencuci','kerja'],['membeli','kerja'],['pasar','nama']],['nama','kerja','adjektif']),
+Q(0,'Ibu membeli seekor ___.','ayam','buku|baju|beg'),
+Q(0,'Ayah menanam sebatang ___.','pokok','kucing|rumah|kasut'),
+Q(0,'Adik memakai sepasang ___.','kasut','baju|topi|buku'),
+]);
+const AW=[['merah','warna'],['biru','warna'],['hijau','warna'],['kuning','warna'],['putih','warna'],['hitam','warna'],['panjang','ukuran'],['pendek','ukuran'],['tinggi','ukuran'],['rendah','ukuran'],['besar','ukuran'],['kecil','ukuran'],['bulat','bentuk'],['leper','bentuk'],['segi empat','bentuk'],['awal','waktu'],['lewat','waktu'],['lama','waktu'],['cantik','sifat'],['rajin','sifat'],['baik','sifat'],['gembira','sifat']];
+X('2.T2',[
+...cls(0,'Perkataan {w} ialah adjektif ___.',AW,['warna','ukuran','bentuk','waktu','sifat']),
+...cls(0,'Perkataan {w} ialah kata ___.',[['dan','hubung'],['atau','hubung'],['tetapi','hubung'],['kerana','hubung'],['supaya','hubung'],['jika','hubung'],['apabila','hubung'],['di','sendi nama'],['ke','sendi nama'],['daripada','sendi nama'],['pada','sendi nama'],['kepada','sendi nama'],['apa','tanya'],['siapa','tanya'],['mengapa','tanya'],['bagaimana','tanya'],['bila','tanya'],['berapa','tanya'],['di mana','tanya']],['hubung','sendi nama','tanya']),
+Q(0,'Kata hubung menghubungkan perkataan atau ___.','ayat','huruf|gambar|bunyi'),
+Q(0,'Kata sendi nama ialah di, ke, daripada dan ___.','pada','dan|atau|tetapi'),
+Q(0,'Kata tanya digunakan untuk ___.','bertanya','menyuruh|menyanyi|menamakan'),
+Q(0,'___ nama kamu? (bertanya tentang orang)','Siapakah','Apakah|Bilakah|Berapakah'),
+Q(0,'___ umur kamu? (bertanya tentang bilangan)','Berapakah','Siapakah|Mengapakah|Bagaimanakah'),
+Q(0,'___ kamu lewat? (bertanya sebab)','Mengapakah','Siapakah|Berapakah|Di manakah'),
+Q(0,'___ kamu ke sekolah? (bertanya cara)','Bagaimanakah','Siapakah|Berapakah|Bilakah'),
+Q(0,'___ buku saya? (bertanya tempat)','Di manakah','Siapakah|Berapakah|Mengapakah'),
+Q(0,'___ kamu pulang? (bertanya masa)','Bilakah','Siapakah|Berapakah|Mengapakah'),
+Q(0,'Ibu pergi ___ pasar.','ke','di|dan|atau'),
+Q(0,'Buku itu ada ___ atas meja.','di','ke|dan|atau'),
+Q(0,'Hadiah itu daripada ayah ___ saya.','untuk','di|dan|tetapi'),
+Q(0,'Saya mahu minum teh ___ kopi.','atau','di|ke|daripada'),
+Q(0,'Dia rajin ___ adiknya malas.','tetapi','di|ke|dan'),
+Q(0,'Kami berlari ___ cuaca cerah.','kerana','di|ke|atau'),
+]);
+const KD=[['membaca','baca'],['menulis','tulis'],['berlari','lari'],['bermain','main'],['dimakan','makan'],['bacaan','baca'],['makanan','makan'],['minuman','minum'],['tulisan','tulis'],['pelajar','ajar'],['penulis','tulis'],['terjatuh','jatuh'],['berjalan','jalan'],['mengajar','ajar'],['memasak','masak'],['dibaca','baca'],['ditulis','tulis'],['berkawan','kawan'],['pemain','main'],['nyanyian','nyanyi']];
+const KG=[['buku','buku-buku'],['kuda','kuda-kuda'],['meja','meja-meja'],['murid','murid-murid'],['rumah','rumah-rumah'],['kucing','kucing-kucing'],['anak','anak-anak'],['pokok','pokok-pokok'],['kereta','kereta-kereta'],['bunga','bunga-bunga'],['ikan','ikan-ikan'],['guru','guru-guru']];
+const KM=[['kereta + api','kereta api'],['kapal + terbang','kapal terbang'],['meja + tulis','meja tulis'],['rumah + sakit','rumah sakit'],['surat + khabar','surat khabar'],['buku + teks','buku teks'],['kad + pos','kad pos'],['lampu + isyarat','lampu isyarat'],['orang + tua','orang tua'],['tanah + air','tanah air']];
+X('2.T3',[
+...cls(0,'Kata dasar bagi {w} ialah ___.',KD),
+...cls(0,'Kata ganda bagi {w} ialah ___.',KG),
+...cls(0,'Gabungan {w} membentuk kata majmuk ___.',KM),
+Q(0,'Kata dasar ialah kata ___ sebelum diberi imbuhan.','asal','baharu|kosong|salah'),
+Q(0,'Awalan me- pada kata dasar baca membentuk ___.','membaca','dibaca|bacaan|terbaca'),
+Q(0,'Awalan di- pada kata dasar tulis membentuk ___.','ditulis','menulis|tulisan|penulis'),
+Q(0,'Awalan ber- pada kata dasar lari membentuk ___.','berlari','melari|dilari|larian'),
+Q(0,'Akhiran -an pada kata dasar makan membentuk ___.','makanan','memakan|dimakan|bermakan'),
+Q(0,'Awalan ter- pada kata dasar jatuh membentuk ___.','terjatuh','menjatuh|berjatuh|jatuhan'),
+Q(0,'Kata ganda ialah perkataan yang ___.','diulang','dibuang|disingkat|dipadam'),
+Q(0,'Kata majmuk ialah gabungan ___ kata.','dua','satu|sepuluh|seratus'),
+Q(0,'Ayat tunggal mempunyai satu subjek dan satu ___.','predikat','tajuk|gambar|noktah'),
+Q(0,'Ayat yang betul ialah ___.','Murid-murid belajar di dalam kelas.','murid-murid belajar di dalam kelas|Murid-murid belajar di dalam kelas|Murid murid-belajar di dalam kelas.'),
+Q(0,'Tanda sempang digunakan dalam kata ___.','ganda','dasar|majmuk|hubung'),
+]);
+/* ---- 2.S1 ---- */
+const BS=[['seperti kucing dengan anjing','sentiasa bergaduh'],['bagai aur dengan tebing','saling bergantung'],['macam pinang dibelah dua','sangat serupa'],['seperti lipas kudung','kelam-kabut'],['bagai isi dengan kuku','sangat rapat'],['seperti cacing kepanasan','gelisah'],['seperti kacang lupakan kulit','tidak mengenang jasa'],['umpama harimau kehilangan taring','tidak berdaya']];
+X('2.S1',[
+...cls(0,'Bandingan semacam {w} bermaksud ___.',BS),
+...BS.map(p=>[0,'Bandingan semacam yang bermaksud '+p[1]+' ialah ___.',p[0],BS.filter(x=>x[0]!==p[0]).slice(0,4).map(x=>x[0]).join('|')]),
+Q(0,'Bandingan semacam menggunakan kata seperti, macam, bagai atau ___.','umpama','dan|atau|tetapi'),
+Q(0,'Bandingan semacam menggunakan kata macam, bagai, umpama atau ___.','seperti','dan|atau|tetapi'),
+Q(0,'Pantun empat kerat mempunyai ___ baris.','empat','dua|tiga|enam'),
+Q(0,'Rima akhir pantun empat kerat ialah ___.','a-b-a-b','a-a-a-a|a-b-c-d|a-a-b-b'),
+Q(0,'Dua baris pertama pantun empat kerat ialah ___.','pembayang','maksud|tajuk|nama'),
+Q(0,'Dua baris terakhir pantun empat kerat ialah ___.','maksud','pembayang|tajuk|nama'),
+Q(0,'Kalau ada sumur di ladang, boleh kita menumpang ___.','mandi','makan|tidur|bermain'),
+Q(0,'Kalau ada umur yang panjang, boleh kita berjumpa ___.','lagi','esok sahaja|di sekolah|di pasar'),
+Q(0,'Kalau ada sumur di ___, boleh kita menumpang mandi.','ladang','sekolah|pasar|jalan'),
+Q(0,'Pulau Pandan jauh ke tengah, Gunung Daik bercabang ___.','tiga','dua|empat|lima'),
+Q(0,'Hancur badan dikandung tanah, budi yang baik ___ juga.','dikenang','dilupakan|dibuang|dijual'),
+Q(0,'Pantun di atas mengajar kita supaya sentiasa ___ budi.','mengenang','melupakan|membuang|menjual'),
+Q(0,'Sajak ialah puisi ___.','moden','tradisional sahaja|lama sahaja|asing sahaja'),
+Q(0,'Sajak terdiri daripada ___.','rangkap','paragraf|bab|jilid'),
+Q(0,'Sajak tidak terikat dengan bilangan baris dan ___ yang tetap.','rima','warna|bentuk|nama'),
+Q(0,'Seperti kucing dengan anjing digunakan untuk dua orang yang ___.','bergaduh','berkawan baik|belajar|bermain'),
+Q(0,'Macam pinang dibelah dua digunakan untuk dua orang yang ___.','serupa','berlainan|bergaduh|jauh'),
+Q(0,'Peribahasa ialah ungkapan yang ___.','indah dan mengandungi pengajaran','tidak bermakna|kasar|panjang sahaja'),
+Q(0,'Apabila mendeklamasikan sajak, kita perlu menggunakan ___ yang sesuai.','intonasi','warna|gambar|bentuk'),
+Q(0,'Bagai aur dengan tebing menunjukkan dua pihak yang ___.','saling membantu','bergaduh|berjauhan|bermusuhan'),
+Q(0,'Pantun disampaikan dengan irama yang ___.','merdu','kasar|bising|marah'),
+]);
+/* ---- tambahan Tahun 2 ---- */
+X('2.M1',[...sinQ(0,12).slice(0,0),
+...cls(0,'Ucapan sesuai apabila {w} ialah ___.',[['bertemu rakan pada waktu pagi','selamat pagi'],['bertemu guru pada tengah hari','selamat tengah hari'],['bertemu jiran pada waktu petang','selamat petang'],['hendak tidur pada waktu malam','selamat malam'],['hari lahir rakan','selamat hari jadi'],['rakan sakit','semoga cepat sembuh'],['rakan akan menduduki peperiksaan','semoga berjaya'],['bertemu orang baharu','apa khabar']],['selamat pagi','selamat tengah hari','selamat petang','selamat malam','selamat hari jadi','semoga cepat sembuh','semoga berjaya','apa khabar']),
+...cls(0,'Apabila {w}, kita perlu bercakap dengan ___.',[['bercakap dengan guru','hormat'],['bercakap dengan ibu bapa','hormat'],['bercakap dengan kawan','mesra'],['bercakap dengan jiran','sopan'],['bercakap dengan orang tua','lemah lembut'],['berucap di perhimpunan','lantang dan jelas']],['hormat','mesra','sopan','lemah lembut','lantang dan jelas']),
+Q(0,'Pesanan Ibu: Jangan lupa tutup pintu. Ibu berpesan supaya kita ___.','menutup pintu','membuka pintu|membeli pintu|melukis pintu'),
+Q(0,'Guru menyuruh murid duduk. Murid perlu ___.','duduk','berdiri|berlari|tidur'),
+Q(0,'Siti meminta Ali menyampaikan pesanan kepada Ibu. Ali perlu ___ pesanan itu.','menyampaikan','melupakan|menyembunyikan|mengubah'),
+Q(0,'Apabila tidak faham, kita boleh ___ dengan sopan.','bertanya','menjerit|menangis|berlari'),
+Q(0,'Kita memanggil guru dengan sebutan ___.','cikgu','kau|awak|engkau'),
+Q(0,'Panggilan hormat bagi lelaki yang lebih tua ialah ___.','pak cik','kau|budak|kawan'),
+Q(0,'Panggilan hormat bagi perempuan yang lebih tua ialah ___.','mak cik','kau|budak|kawan'),
+Q(0,'Kita berkata ___ apabila hendak meminta izin.','boleh saya','pergi|diam|cepat'),
+Q(0,'Apabila kita lewat ke kelas, kita perlu ___.','meminta maaf','menyalahkan orang|berdiam diri|tertawa'),
+Q(0,'Menyampaikan maklumat dengan ___ membantu pendengar memahami.','jelas','perlahan sekali|tidak jelas|laju sekali'),
+Q(0,'Apabila bercerita, kita menyebut perkataan dengan ___.','betul','tersalah|tidak jelas|bisikan'),
+Q(0,'Ayat tanya bermula dengan kata ___.','tanya','hubung|sendi|nama'),
+Q(0,'Mendengar arahan dengan teliti membantu kita ___.','mengikut arahan dengan betul','lupa arahan|tidak belajar|bermain'),
+Q(0,'Apabila guru bercakap, murid perlu ___.','mendengar','berbual|bermain|tidur'),
+Q(0,'Apabila ingin bercakap di dalam kelas, kita mengangkat ___.','tangan','kaki|kepala|beg'),
+Q(0,'Ketika orang lain bercakap, kita tidak boleh ___.','mengganggu','mendengar|memerhati|menunggu'),
+Q(0,'Ucapan terima kasih menunjukkan kita ___.','menghargai','membenci|marah|takut'),
+]);
+X('2.R1',[...sinQ(0,18),
+...cls(0,'Perkataan {w} termasuk dalam kumpulan perkataan ___.',[['merah','warna'],['biru','warna'],['epal','buah'],['pisang','buah'],['jambu','buah'],['ayam','haiwan'],['kucing','haiwan'],['harimau','haiwan'],['ibu','keluarga'],['nenek','keluarga'],['abang','keluarga'],['pensel','alat tulis'],['pemadam','alat tulis'],['pembaris','alat tulis'],['kereta','kenderaan'],['bas','kenderaan'],['basikal','kenderaan'],['guru','pekerjaan'],['doktor','pekerjaan'],['petani','pekerjaan']],['warna','buah','haiwan','keluarga','alat tulis','kenderaan','pekerjaan']),
+]);
+X('2.W1',[
+...cls(0,'Ayat {w} perlu diakhiri dengan ___.',[['Adik menyiram pokok bunga','noktah'],['Bilakah kita akan pulang','tanda soal'],['Kakak sedang menyapu lantai','noktah'],['Siapakah yang mengetuk pintu','tanda soal'],['Kami bermain bola di padang','noktah'],['Apakah warna kegemaran awak','tanda soal']],['noktah','tanda soal']),
+Q(0,'Ali, Abu dan Ahmad bermain bola. Tanda yang memisahkan nama ialah ___.','koma','noktah|tanda soal|tanda seru'),
+Q(0,'Ibu membeli ikan, sayur, telur dan ayam. Tanda yang betul diletakkan selepas perkataan ikan ialah ___.','koma','noktah|tanda soal|titik bertindih'),
+Q(0,'Ayat yang tersusun dengan betul ialah ___.','Murid itu membaca buku.','Membaca murid itu buku.|Buku itu murid membaca.|Itu murid buku membaca.'),
+Q(0,'Ayat yang tersusun dengan betul ialah ___.','Ayah memandu kereta ke pejabat.','Kereta ayah ke memandu pejabat.|Ayah kereta memandu ke pejabat.|Ke pejabat ayah kereta memandu.'),
+Q(0,'Ayat yang betul ialah ___.','Kami pergi ke Langkawi.','kami pergi ke langkawi.|Kami pergi ke langkawi|kami Pergi ke Langkawi'),
+Q(0,'Ayat yang betul ialah ___.','Dia tinggal di Kuah.','dia tinggal di kuah.|Dia tinggal di kuah.|dia tinggal Di Kuah'),
+Q(0,'Perenggan yang baik mempunyai ayat ___ dan ayat huraian.','utama','tajuk|noktah|nama'),
+Q(0,'Ayat yang menyatakan idea utama dalam perenggan dipanggil ayat ___.','topik','salah|kosong|soalan'),
+Q(0,'Untuk menulis ayat yang betul, kita perlu menyusun perkataan mengikut ___.','susunan yang betul','warna|saiz|bunyi'),
+Q(0,'Huruf besar digunakan pada permulaan ___.','ayat','tengah ayat|akhir ayat|semua perkataan'),
+Q(0,'Nama bulan seperti Julai bermula dengan huruf ___.','besar','kecil|angka|noktah'),
+Q(0,'Nama pulau seperti Pulau Tuba bermula dengan huruf ___.','besar','kecil|angka|noktah'),
+Q(0,'Kita menulis dengan tulisan yang ___ supaya mudah dibaca.','kemas','comot|kecil sekali|pudar'),
+Q(0,'Selepas menulis, kita perlu ___ tulisan kita.','menyemak','membuang|mengoyak|menyorok'),
+Q(0,'Apabila ada kesalahan ejaan, kita perlu ___ perkataan itu.','membetulkan','membiarkan|menyalin|menukar warna'),
+Q(0,'Alat tulis yang digunakan untuk membuat garisan lurus ialah ___.','pembaris','pemadam|gunting|gam'),
+]);
+X('2.T1',[
+...cls(0,'Perkataan {w} ialah kata ganti nama ___.',[['saya','diri pertama'],['aku','diri pertama'],['kami','diri pertama'],['kita','diri pertama'],['kamu','diri kedua'],['awak','diri kedua'],['engkau','diri kedua'],['dia','diri ketiga'],['mereka','diri ketiga'],['beliau','diri ketiga']],['diri pertama','diri kedua','diri ketiga']),
+...cls(0,'Perkataan {w} ialah kata ___.',[['murid','nama'],['membaca','kerja'],['kerusi','nama'],['menulis','kerja'],['pelajar','nama'],['berenang','kerja'],['kebun','nama'],['menanam','kerja'],['lori','nama'],['memandu','kerja'],['sungai','nama'],['melukis','kerja'],['pintu','nama'],['membuka','kerja']],['nama','kerja','adjektif']),
+Q(0,'Ibu mempunyai sehelai ___.','kain','kucing|pisau|bola'),
+Q(0,'Adik memakan sebiji ___.','epal','kucing|rumah|pokok'),
+Q(0,'Ayah membeli sebuah ___.','kereta','kucing|baju|pensel'),
+Q(0,'Dia memotong dengan sebilah ___.','pisau','kucing|rumah|baju'),
+Q(0,'Dia memetik sekuntum ___.','bunga','kucing|rumah|kasut'),
+Q(0,'Pelajar memegang sebatang ___.','pensel','kucing|bola|kasut'),
+Q(0,'Kata ganti nama diri pertama ialah ___.','saya','kamu|dia|mereka'),
+Q(0,'Kata ganti nama diri kedua ialah ___.','kamu','saya|dia|kami'),
+Q(0,'Kata ganti nama diri ketiga ialah ___.','dia','saya|kamu|kami'),
+Q(0,'Perkataan kami digunakan untuk ___ orang termasuk diri sendiri.','beberapa','seorang|tiada|benda'),
+Q(0,'Kata kerja ialah perkataan yang menunjukkan ___.','perbuatan','sifat|nama|bilangan'),
+]);
+X('2.T2',[
+...cls(0,'Perkataan {w} ialah adjektif ___.',[['kuning','warna'],['hijau','warna'],['oren','warna'],['ungu','warna'],['merah jambu','warna'],['pendek','ukuran'],['kecil','ukuran'],['luas','ukuran'],['sempit','ukuran'],['bujur','bentuk'],['bulat','bentuk'],['segi tiga','bentuk'],['baru','waktu'],['lama','waktu'],['sedih','sifat'],['marah','sifat'],['sopan','sifat'],['jujur','sifat'],['sabar','sifat'],['berani','sifat']],['warna','ukuran','bentuk','waktu','sifat']),
+Q(0,'Kata hubung dan menghubungkan ___.','perkataan atau ayat','huruf sahaja|gambar|bunyi'),
+Q(0,'Dia suka menyanyi ___ menari.','dan','di|ke|daripada'),
+Q(0,'Saya tidak pergi ___ hari hujan.','kerana','di|ke|dan'),
+Q(0,'Dia pulang daripada sekolah ___ pukul satu.','pada','dan|atau|tetapi'),
+Q(0,'Hadiah itu diberikan ___ Ali.','kepada','di|dan|atau'),
+Q(0,'Buku itu dibeli ___ pasar.','di','ke|dan|atau'),
+Q(0,'Ayat Siapakah nama kamu? menggunakan kata tanya ___.','siapa','apa|mengapa|bila'),
+Q(0,'Ayat Apakah warna bola itu? menggunakan kata tanya ___.','apa','siapa|mengapa|bila'),
+Q(0,'Ayat Bilakah kamu pulang? menggunakan kata tanya ___.','bila','siapa|apa|mengapa'),
+Q(0,'Ayat Berapakah harga buku itu? menggunakan kata tanya ___.','berapa','siapa|apa|bagaimana'),
+Q(0,'Kata adjektif boleh menerangkan ___ benda.','sifat','nama sahaja|bunyi sahaja|kerja sahaja'),
+Q(0,'Warna bagi daun yang segar ialah ___.','hijau','biru|ungu|putih'),
+Q(0,'Warna bagi langit yang cerah ialah ___.','biru','hijau|hitam|merah'),
+Q(0,'Warna bagi darah ialah ___.','merah','hijau|biru|putih'),
+]);
+X('2.T3',[
+...kd(0,[['pelukis','lukis'],['penyanyi','nyanyi'],['pembaca','baca'],['pengajar','ajar'],['berlari','lari'],['bermain','main'],['menolong','tolong'],['menjahit','jahit'],['membeli','beli'],['menjual','jual'],['dimakan','makan'],['diminum','minum'],['dibuka','buka'],['ditutup','tutup'],['terbuka','buka']]),
+...cls(0,'Kata ganda bagi {w} ialah ___.',[['kawan','kawan-kawan'],['tiang','tiang-tiang'],['kapal','kapal-kapal'],['lori','lori-lori'],['jalan','jalan-jalan'],['sungai','sungai-sungai'],['bukit','bukit-bukit'],['gunung','gunung-gunung'],['sekolah','sekolah-sekolah'],['negeri','negeri-negeri']]),
+...cls(0,'Gabungan {w} membentuk kata majmuk ___.',[['tali + pinggang','tali pinggang'],['jam + tangan','jam tangan'],['bunga + api','bunga api'],['lampu + jalan','lampu jalan'],['buku + latihan','buku latihan'],['bola + sepak','bola sepak'],['kerusi + roda','kerusi roda'],['sungai + kecil','sungai kecil'],['kebun + bunga','kebun bunga'],['kain + pelikat','kain pelikat']]),
+Q(0,'Awalan me- pada kata dasar tulis membentuk ___.','menulis','ditulis|tulisan|penulis'),
+Q(0,'Awalan pe- pada kata dasar nyanyi membentuk ___.','penyanyi','menyanyi|nyanyian|dinyanyi'),
+Q(0,'Akhiran -an pada kata dasar tulis membentuk ___.','tulisan','menulis|ditulis|penulis'),
+Q(0,'Akhiran -an pada kata dasar minum membentuk ___.','minuman','meminum|diminum|peminum'),
+Q(0,'Awalan di- pada kata dasar baca membentuk ___.','dibaca','membaca|bacaan|pembaca'),
+Q(0,'Awalan ber- pada kata dasar main membentuk ___.','bermain','memain|dimain|mainan'),
+Q(0,'Buku-buku ialah kata ganda bagi perkataan ___.','buku','bukur|buka|bukit'),
+Q(0,'Kata ganda dibentuk dengan ___ kata dasar.','mengulang','membuang|menyingkat|menukar'),
+Q(0,'Kata majmuk ditulis ___ antara dua perkataan, kecuali kata majmuk mantap.','dengan ruang','dengan sempang|dengan titik|tanpa ruang selalu'),
+]);
+
+/* ===== Tahun 3 ===== */
+const SB3=[...SB1,['kaki bangku','tidak pandai bersukan'],['lintah darat','pemberi pinjaman wang yang mengenakan bunga tinggi'],['bulan madu','bulan pertama selepas berkahwin'],['cahaya mata','anak']];
+const W3=['perpustakaan','pengawas','pertandingan','kebersihan','sambutan','keluarga','jiran','makmal','kantin','bengkel','taman','bandar','kampung','pantai','gunung','sungai','hospital','stesen','lapangan','pelancong','nelayan','petani','jururawat','polis','bomba','askar','doktor','kejohanan','pelajaran','rakyat'];
+X('3.M1',[
+...cls(0,'Soalan "{w}" ialah soalan ___.',[['Siapakah guru kelas kamu?','bertumpu'],['Berapakah umur kamu?','bertumpu'],['Apakah ibu negara Malaysia?','bertumpu'],['Di manakah awak tinggal?','bertumpu'],['Bilakah hari lahir kamu?','bertumpu'],['Apakah warna bendera Malaysia?','bertumpu'],['Berapakah bilangan murid dalam kelas ini?','bertumpu'],['Apakah yang boleh dilakukan untuk menjaga kebersihan sekolah?','bercapah'],['Bagaimanakah cara menjimatkan air?','bercapah'],['Mengapakah kita perlu menyayangi alam sekitar?','bercapah'],['Apakah yang boleh kita buat semasa cuti sekolah?','bercapah'],['Bagaimanakah kita boleh membantu rakan yang sakit?','bercapah'],['Apakah cadangan kamu untuk mengurangkan sampah?','bercapah']],['bertumpu','bercapah']),
+Q(0,'Soalan bertumpu mempunyai ___ jawapan yang tepat.','satu','banyak|tiada|sepuluh'),
+Q(0,'Soalan bercapah mempunyai ___ jawapan.','banyak','satu sahaja|tiada|dua sahaja'),
+Q(0,'Intonasi ialah naik turun ___ suara.','nada','warna|saiz|bentuk'),
+Q(0,'Ayat tanya biasanya disebut dengan nada yang ___ di hujung ayat.','naik','turun sangat|senyap|mendatar sahaja'),
+Q(0,'Ayat penyata biasanya disebut dengan nada yang ___ di hujung ayat.','turun','naik sangat|menjerit|senyap'),
+Q(0,'Ayat seruan disebut dengan nada yang ___.','menunjukkan perasaan','mendatar sahaja|senyap|bisikan'),
+Q(0,'Apabila bersoal jawab, kita perlu menjawab dengan ___.','ayat lengkap','satu huruf|diam|menjerit'),
+Q(0,'Ketika menjawab soalan, kita menggunakan bahasa yang ___.','sopan','kasar|kesat|keras'),
+Q(0,'Sebelum bertanya, kita mengangkat ___.','tangan','kaki|beg|kepala'),
+Q(0,'Kita bertanya untuk mendapatkan ___.','maklumat','hukuman|hadiah sahaja|gambar'),
+Q(0,'Soalan Siapakah yang mengajar kamu membaca? bertanya tentang ___.','orang','tempat|masa|bilangan'),
+Q(0,'Soalan Di manakah perpustakaan? bertanya tentang ___.','tempat','orang|masa|bilangan'),
+Q(0,'Soalan Bilakah kita berehat? bertanya tentang ___.','masa','orang|tempat|bilangan'),
+Q(0,'Soalan Berapakah harga buku itu? bertanya tentang ___.','bilangan atau harga','orang|tempat|masa'),
+Q(0,'Soalan Mengapakah kamu lewat? bertanya tentang ___.','sebab','orang|tempat|masa'),
+Q(0,'Soalan Bagaimanakah cara membuat teh? bertanya tentang ___.','cara','orang|tempat|masa'),
+Q(0,'Semasa berbincang, kita perlu ___ pendapat rakan.','menghormati','mengejek|memotong|mengabaikan'),
+Q(0,'Memberikan pendapat dengan ___ membantu rakan memahami.','jelas','tidak jelas|marah|menjerit'),
+Q(0,'Bercerita dengan sebutan yang jelas menarik ___ pendengar.','perhatian','marah|tidur|ketawa'),
+]);
+X('3.R1',[...sinQ(0,18),...antQ(0,30),
+Q(0,'Label pada botol ubat memberi maklumat tentang ___ ubat itu.','cara menggunakan','warna sahaja|bunyi|harga sahaja'),
+Q(0,'Manual ialah buku panduan cara ___ sesuatu barang.','menggunakan','menghias|membuang|menjual'),
+Q(0,'Tarikh luput pada label makanan menunjukkan makanan itu ___ pada tarikh itu.','tidak elok lagi dimakan selepas','baharu dibuat|paling sedap|percuma'),
+Q(0,'Idea utama biasanya terdapat dalam ayat ___ perenggan.','pertama','terakhir sahaja|tengah sahaja|tiada'),
+Q(0,'Idea utama ialah isi yang paling ___ dalam perenggan.','penting','kecil|panjang|pendek'),
+Q(0,'Ayat penyokong ___ idea utama.','menghuraikan','menolak|menghapus|menukar'),
+Q(0,'Sinonim ialah perkataan yang sama atau ___ maksudnya.','hampir sama','berlawanan|salah|berbeza'),
+Q(0,'Antonim ialah perkataan yang ___ maksud.','berlawanan','sama|serupa|hampir sama'),
+Q(0,'Ali sangat suka membaca. Dia membaca sebelum tidur. Ali membaca pada waktu ___.','malam','pagi|tengah hari|petang'),
+Q(0,'Hari ini hari Sabtu. Keluarga Siti pergi berkelah di pantai. Mereka berkelah di ___.','pantai','sekolah|pasar|hospital'),
+Q(0,'Ibu menanam cili dan terung di belakang rumah. Ibu menanam sayur di ___ rumah.','belakang','depan|atas|bawah'),
+Q(0,'Pak Ali seorang nelayan. Dia menangkap ikan di laut. Pak Ali menangkap ikan di ___.','laut','sawah|kebun|bukit'),
+Q(0,'Murid yang rajin mendapat hadiah. Hadiah diberikan kepada murid yang ___.','rajin','malas|nakal|lewat'),
+Q(0,'Perkataan sungai, tasik dan laut ialah kumpulan ___.','sumber air','buah|pakaian|alat tulis'),
+Q(0,'Perkataan masjid, gereja dan tokong ialah kumpulan ___.','tempat ibadat','buah|pakaian|alat tulis'),
+Q(0,'Perkataan guru, doktor dan polis ialah kumpulan ___.','pekerjaan','warna|buah|haiwan'),
+Q(0,'Tulisan pada papan tanda memberi ___.','maklumat','warna sahaja|nyanyian|cerita panjang'),
+Q(0,'Poster dibuat untuk memberi ___ atau pengumuman.','maklumat','hukuman|hadiah|gambar kosong'),
+]);
+X('3.W1',[
+...spell(0,W3),
+...cls(0,'Perkataan di- dalam "{w}" ditulis ___.',[['di rumah','berasingan'],['di sekolah','berasingan'],['di pasar','berasingan'],['di padang','berasingan'],['di meja','berasingan'],['di kantin','berasingan'],['dimakan','rapat'],['ditulis','rapat'],['dibaca','rapat'],['dibuka','rapat'],['ditutup','rapat'],['dipukul','rapat']],['berasingan','rapat']),
+Q(0,'Karangan terdiri daripada pendahuluan, isi dan ___.','penutup','tajuk sahaja|gambar|lagu'),
+Q(0,'Bahagian pertama karangan ialah ___.','pendahuluan','isi|penutup|tajuk'),
+Q(0,'Bahagian terakhir karangan ialah ___.','penutup','pendahuluan|isi|tajuk'),
+Q(0,'Setiap isi ditulis dalam satu ___.','perenggan','perkataan|huruf|gambar'),
+Q(0,'Ayat topik menyatakan idea ___ perenggan.','utama','sampingan|salah|kosong'),
+Q(0,'Ayat penyokong memberi ___ kepada ayat topik.','huraian','tajuk|nama|gambar'),
+Q(0,'Perenggan baharu bermula dengan baris yang ___.','menjorok','terkeluar|kosong|digaris'),
+Q(0,'Tajuk karangan ditulis di bahagian ___ halaman.','atas','bawah sahaja|tepi|belakang'),
+Q(0,'Sebelum menulis karangan, kita perlu merancang ___.','isi','warna|saiz|bunyi'),
+Q(0,'Selepas menulis, kita ___ karangan untuk memperbaiki kesalahan.','menyemak','membuang|mengoyak|menyalin'),
+Q(0,'Tanda koma digunakan untuk memisahkan ___ dalam senarai.','perkataan','huruf|gambar|bunyi'),
+Q(0,'Tanda soal digunakan di hujung ayat ___.','tanya','penyata|perintah|seruan'),
+Q(0,'Tanda seru digunakan di hujung ayat ___.','seruan','penyata|tanya|biasa'),
+Q(0,'Tulisan berangkai ditulis dengan huruf yang ___.','bersambung','berasingan sahaja|terbalik|terlalu besar'),
+]);
+X('3.S1',[
+...cls(0,'Simpulan bahasa {w} bermaksud ___.',SB3),
+...SB3.map(p=>[0,'Simpulan bahasa yang bermaksud '+p[1]+' ialah ___.',p[0],SB3.filter(x=>x[0]!==p[0]).slice(0,5).map(x=>x[0]).join('|')]),
+Q(0,'Syair mempunyai ___ baris dalam serangkap.','empat','dua|tiga|enam'),
+Q(0,'Rima akhir syair ialah ___.','a-a-a-a','a-b-a-b|a-b-c-d|a-a-b-b'),
+Q(0,'Syair biasanya ___.','bercerita','berpantun sahaja|berlawak sahaja|berhitung'),
+Q(0,'Rima akhir pantun empat kerat ialah ___.','a-b-a-b','a-a-a-a|a-b-c-d|a-a-b-b'),
+Q(0,'Pantun terdiri daripada pembayang dan ___.','maksud','tajuk|nama|rima sahaja'),
+Q(0,'Sajak ialah puisi ___ yang tidak terikat dengan rima tetap.','moden','tradisional|lama|asing sahaja'),
+Q(0,'Lagu didendangkan dengan ___.','irama','warna|saiz|bentuk'),
+Q(0,'Apabila mendeklamasi sajak, kita menggunakan ___ yang sesuai.','intonasi dan gaya','warna sahaja|tulisan sahaja|gambar'),
+Q(0,'Kata-kata dalam syair dipilih supaya ___.','indah','kasar|kosong|salah'),
+Q(0,'Pembayang pantun biasanya berkaitan dengan ___.','alam','nombor|warna sahaja|nama sahaja'),
+Q(0,'Pantun dan syair berasal daripada kesusasteraan ___.','Melayu','Inggeris|Jepun|Arab sahaja'),
+]);
+X('3.T1',[
+...cls(0,'Kata kerja dalam ayat "{w}" ialah kata kerja ___.',[['Ali membaca buku.','transitif'],['Ibu memasak nasi.','transitif'],['Ayah membeli kereta.','transitif'],['Kakak menyapu lantai.','transitif'],['Guru mengajar murid.','transitif'],['Murid menulis karangan.','transitif'],['Adik tidur.','tak transitif'],['Burung terbang.','tak transitif'],['Kami berlari.','tak transitif'],['Bayi menangis.','tak transitif'],['Dia ketawa.','tak transitif'],['Mereka berjalan.','tak transitif']],['transitif','tak transitif']),
+...cls(0,'Perkataan {w} ialah kata ganda ___.',[['buku-buku','penuh'],['kuda-kuda','penuh'],['murid-murid','penuh'],['rumah-rumah','penuh'],['sayur-mayur','berima'],['lauk-pauk','berima'],['kuih-muih','berima'],['hiruk-pikuk','berentak'],['gunung-ganang','berima']],['penuh','berima','berentak']),
+...cls(0,'Perkataan {w} ialah kata adjektif ___.',[['jauh','jarak'],['dekat','jarak'],['merah','warna'],['hijau','warna'],['panjang','ukuran'],['pendek','ukuran'],['bulat','bentuk'],['segi empat','bentuk'],['rajin','sifat'],['jujur','sifat']],['jarak','warna','ukuran','bentuk','sifat']),
+Q(0,'Kata kerja transitif mesti diikuti ___.','objek','kata hubung|kata tanya|kata seru'),
+Q(0,'Kata kerja tak transitif ___ objek.','tidak memerlukan','memerlukan|mesti ada|sentiasa ada'),
+Q(0,'Ali membaca buku. Objek dalam ayat ini ialah ___.','buku','Ali|membaca|ayat'),
+Q(0,'Ibu memasak nasi. Objek dalam ayat ini ialah ___.','nasi','Ibu|memasak|ayat'),
+Q(0,'Dia pandai ___ rajin.','dan','di|ke|daripada'),
+Q(0,'Kami belajar bersungguh-sungguh ___ lulus peperiksaan.','supaya','dan|di|atau'),
+Q(0,'Dia tidak hadir ___ sakit.','kerana','supaya|di|dan'),
+Q(0,'Dia suka mangga ___ tidak suka durian.','tetapi','dan|di|supaya'),
+Q(0,'Kata hubung ialah dan, atau, tetapi, kerana dan ___.','supaya','di|ke|daripada'),
+Q(0,'Kata ganda penuh ialah kata dasar yang diulang ___.','sepenuhnya','sebahagian|separuh|tiada'),
+]);
+X('3.T2',[
+...cls(0,'Ayat "{w}" ialah ayat ___.',[['Wah, cantiknya pemandangan itu!','seruan'],['Aduh, sakitnya kaki saya!','seruan'],['Alangkah indahnya pelangi itu!','seruan'],['Amboi, besarnya rumah itu!','seruan'],['Syabas, kamu berjaya!','seruan'],['Siapakah nama pengetua sekolah kita?','tanya'],['Di manakah letaknya perpustakaan?','tanya'],['Ibu memasak kari ayam.','penyata'],['Kami menyambut hari kemerdekaan.','penyata'],['Tolong tutup tingkap itu.','perintah'],['Simpan buku di dalam beg.','perintah'],['Murid berbaris di padang.','penyata']],['penyata','tanya','perintah','seruan']),
+...cls(0,'Dalam ayat "{w}", subjek ialah ___.',[['Kakak membaca majalah.','Kakak'],['Burung itu terbang tinggi.','Burung itu'],['Murid-murid berbaris di padang.','Murid-murid'],['Pak Cik Ali menanam jagung.','Pak Cik Ali'],['Ayam-ayam itu makan jagung.','Ayam-ayam itu']]),
+...cls(0,'Dalam ayat "{w}", predikat ialah ___.',[['Kakak membaca majalah.','membaca majalah'],['Burung itu terbang tinggi.','terbang tinggi'],['Murid-murid berbaris di padang.','berbaris di padang'],['Pak Cik Ali menanam jagung.','menanam jagung']]),
+Q(0,'Ayat tunggal mempunyai satu subjek dan satu ___.','predikat','tajuk|noktah|tanda soal'),
+Q(0,'Ayat seruan menyatakan ___.','perasaan','soalan|suruhan|nama'),
+Q(0,'Ayat seruan berakhir dengan ___.','tanda seru','noktah|tanda soal|koma'),
+Q(0,'Perkataan wah, aduh dan amboi ialah kata ___.','seruan','nama|kerja|hubung'),
+Q(0,'Ayat penyata berakhir dengan ___.','noktah','tanda soal|tanda seru|koma'),
+Q(0,'Ayat perintah digunakan untuk ___.','menyuruh','bertanya|bercerita|bernyanyi'),
+Q(0,'Subjek ialah orang atau benda yang ___.','dibincangkan','dibuang|dipadam|disalin'),
+Q(0,'Predikat ialah bahagian yang ___ tentang subjek.','menerangkan','menyembunyikan|menolak|menyalin'),
+Q(0,'Ayat yang betul susunannya ialah ___.','Adik membaca buku di rumah.','Di rumah buku adik membaca.|Buku di adik membaca rumah.|Membaca adik di buku rumah.'),
+Q(0,'Ayat yang betul susunannya ialah ___.','Kami bermain bola di padang.','Padang kami di bola bermain.|Bola kami padang di bermain.|Bermain kami bola padang di.'),
+]);
+
+/* ===== Tahun 4 ===== */
+const W4=['kejayaan','kebudayaan','keselamatan','kegembiraan','persahabatan','pengetahuan','kemudahan','pengajaran','penghargaan','pencapaian','kemerdekaan','perpaduan','pertolongan','perkhidmatan','pemandangan','kecantikan','kecemerlangan','keharmonian','kebersihan','kepimpinan','pengurusan','persediaan','pelancongan','perayaan','pengalaman'];
+const APIT=[['keindahan','ke-an'],['kebersihan','ke-an'],['kecantikan','ke-an'],['kejayaan','ke-an'],['kegembiraan','ke-an'],['pelajaran','pe-an'],['penulisan','pe-an'],['pembacaan','pe-an'],['pengajaran','pe-an'],['pemandangan','pe-an'],['perpustakaan','per-an'],['pertandingan','per-an'],['perkampungan','per-an'],['persahabatan','per-an'],['menjalankan','me-kan'],['membersihkan','me-kan'],['menyampaikan','me-kan'],['mengemaskan','me-kan'],['berlarian','ber-an'],['berdatangan','ber-an']];
+X('4.M1',[
+...cls(0,'Situasi {w} ialah situasi ___.',[['bercakap dengan kawan di rumah','tidak formal'],['berbual dengan keluarga','tidak formal'],['bermain bersama rakan','tidak formal'],['berucap di perhimpunan','formal'],['bermesyuarat dengan guru','formal'],['menyampaikan laporan di dalam kelas','formal'],['menerima tetamu kehormat','formal'],['berjumpa pengetua','formal']],['formal','tidak formal']),
+Q(0,'Situasi tidak formal ialah keadaan yang ___.','santai','rasmi|tegang|sunyi'),
+Q(0,'Situasi formal ialah keadaan yang ___.','rasmi','santai|riuh|bebas'),
+Q(0,'Apabila bercakap dengan kawan, kita menggunakan bahasa yang lebih ___.','mesra','kaku|rasmi sekali|kasar'),
+Q(0,'Apabila berucap di perhimpunan, kita menggunakan bahasa yang ___.','sopan dan tepat','kasar|bergurau|ringkas sangat'),
+Q(0,'Semasa bercerita, kita perlu menggunakan sebutan yang ___.','jelas','tidak jelas|laju sekali|perlahan sekali'),
+Q(0,'Intonasi yang sesuai menjadikan cerita lebih ___.','menarik','bosan|sunyi|kosong'),
+Q(0,'Ekspresi muka semasa bercerita membantu pendengar ___ cerita.','memahami','melupakan|membenci|mengabaikan'),
+Q(0,'Maklumat tersurat dinyatakan secara ___ dalam teks.','jelas','tersembunyi|samar-samar|tidak langsung'),
+Q(0,'Maklumat tersirat ialah maklumat yang ___.','difahami daripada petunjuk','ditulis jelas|tiada|salah'),
+Q(0,'Apabila mendengar cerita, kita perlu ___ isi penting.','mencatat','melupakan|mengabaikan|menyembunyikan'),
+Q(0,'Isi penting ialah maklumat yang ___ dalam cerita.','utama','kecil|salah|kosong'),
+Q(0,'Bahasa santun mesti digunakan apabila bercakap dengan ___.','semua orang','orang tua sahaja|kawan sahaja|guru sahaja'),
+Q(0,'Memberi respons yang sesuai menunjukkan kita ___ dengan teliti.','mendengar','mengelamun|tidur|bermain'),
+Q(0,'Dalam perbincangan kumpulan, setiap ahli perlu ___ pendapat.','menyumbang','menyembunyikan|menolak|menyalin'),
+Q(0,'Sebelum bercerita, kita boleh membuat ___ untuk mengingat isi.','catatan','nyanyian|lukisan sahaja|permainan'),
+Q(0,'Dialog ialah ___ antara dua orang atau lebih.','perbualan','nyanyian|lukisan|catatan'),
+]);
+X('4.R1',[...sinQ(0,18),...antQ(0,30),
+...cls(0,'{w} ialah bahan ___.',[['cerita rakyat','sastera'],['pantun','sastera'],['syair','sastera'],['sajak','sastera'],['berita','bukan sastera'],['iklan','bukan sastera'],['laporan','bukan sastera'],['poster','bukan sastera'],['notis','bukan sastera'],['jadual waktu','bukan sastera']],['sastera','bukan sastera']),
+Q(0,'Watak ialah orang atau haiwan yang ___ dalam cerita.','terlibat','tiada|dilupakan|dipadam'),
+Q(0,'Latar ialah tempat, masa dan ___ cerita itu berlaku.','suasana','warna|bunyi|bentuk'),
+Q(0,'Bahan grafik termasuk gambar, carta, graf dan ___.','poster','pantun|syair|sajak'),
+Q(0,'Graf bar digunakan untuk menunjukkan ___.','perbandingan data','cerita|nyanyian|puisi'),
+Q(0,'Carta pai menunjukkan ___ keseluruhan.','bahagian daripada','warna|bunyi|hukuman'),
+Q(0,'Ayat yang menyatakan perasaan watak dalam cerita ialah contoh ___.','maklumat tersirat atau tersurat','tajuk sahaja|nama pengarang|nombor halaman'),
+Q(0,'Cerita rakyat biasanya mengandungi ___.','pengajaran','iklan|jadual|graf'),
+Q(0,'Nilai murni daripada cerita ialah ___ yang baik untuk diamalkan.','sifat','warna|bunyi|bentuk'),
+Q(0,'Kejujuran ialah nilai ___.','murni','buruk|asing|kosong'),
+Q(0,'Mentafsir maklumat daripada gambar bermaksud ___ maksudnya.','memahami','menyalin|memadam|mewarna'),
+Q(0,'Tajuk cerita dibaca ___ sebelum membaca cerita.','dahulu','kemudian sahaja|tidak perlu|akhir'),
+Q(0,'Membaca dengan sebutan, intonasi dan jeda yang betul ialah bacaan ___.','lancar','tersekat-sekat|laju sekali|perlahan sekali'),
+]);
+X('4.W1',[
+...spell(0,W4),
+Q(0,'Penulisan imaginatif menggunakan ___.','imaginasi','data sahaja|jadual|graf'),
+Q(0,'Cerita ialah contoh penulisan ___.','imaginatif','deskriptif sahaja|rasmi|jadual'),
+Q(0,'Penulisan deskriptif ialah penulisan yang ___ sesuatu.','memerihalkan','menyembunyikan|menolak|memadam'),
+Q(0,'Karangan tentang Tempat Yang Saya Gemari ialah penulisan ___.','deskriptif','rasmi|jadual|graf'),
+Q(0,'Draf ialah tulisan ___ sebelum disunting.','pertama','terakhir|kosong|salah'),
+Q(0,'Menyunting bermaksud ___ kesalahan.','membetulkan','membiarkan|menambah|menyalin'),
+Q(0,'Semasa menyunting, kita menyemak ejaan, tanda baca dan ___.','imbuhan','warna|bunyi|bentuk'),
+Q(0,'Tanda petikan digunakan untuk menulis ___ seseorang.','kata-kata','nama sahaja|nombor|alamat'),
+Q(0,'Ali berkata, "Saya hendak membaca." Tanda petikan digunakan untuk ___.','percakapan Ali','nama Ali|tajuk|nombor'),
+Q(0,'Cerita yang baik mempunyai permulaan, perkembangan dan ___.','pengakhiran','tajuk sahaja|gambar|nombor'),
+Q(0,'Bahagian cerita yang menerangkan watak dan tempat ialah ___.','permulaan','perkembangan|pengakhiran|tajuk'),
+Q(0,'Setiap perenggan mempunyai satu ___ utama.','idea','warna|bentuk|bunyi'),
+Q(0,'Untuk menjadikan karangan menarik, kita boleh menggunakan ___.','peribahasa','nombor sahaja|gambar sahaja|singkatan'),
+Q(0,'Kata hubung membantu menghubungkan ___ dalam karangan.','ayat','gambar|bunyi|tajuk'),
+Q(0,'Tanda koma digunakan selepas perkataan seperti ___ dalam permulaan ayat.','pada suatu hari','dan|atau|tetapi'),
+Q(0,'Tulisan yang kemas dan jelas membantu pembaca ___.','memahami','keliru|marah|bosan'),
+]);
+X('4.S1',[
+...perib(0,10),
+Q(0,'Peribahasa ialah ungkapan yang ___ dan mengandungi pengajaran.','indah','kasar|kosong|panjang'),
+Q(0,'Perumpamaan menggunakan kata seperti, bagai atau ___.','umpama','dan|atau|tetapi'),
+Q(0,'Sajak ialah puisi ___ yang tidak terikat dengan rima tetap.','moden','tradisional|lama|asing'),
+Q(0,'Sajak mempunyai ___ yang menyatakan perasaan atau pendapat.','rangkap','bab|jilid|nombor'),
+Q(0,'Lagu Negaraku ialah lagu ___ Malaysia.','kebangsaan','pop|tradisional sahaja|iklan'),
+Q(0,'Lagu kebangsaan dinyanyikan dengan penuh ___.','semangat patriotik','gurauan|kemarahan|kebosanan'),
+Q(0,'Seni khat ialah seni ___ tulisan jawi atau Arab yang indah.','menulis','melukis sahaja|menyanyi|menari'),
+Q(0,'Khat ditulis menggunakan pen khas yang dipanggil ___.','kalam','pensel|berus|kapur'),
+Q(0,'Sajak dibaca dengan ___ dan ekspresi yang sesuai.','intonasi','warna|saiz|bentuk'),
+Q(0,'Pengajaran daripada Rajin pangkal pandai ialah kita perlu ___.','rajin belajar','bermalas-malasan|bermain sahaja|tidur'),
+Q(0,'Pengajaran daripada Bersatu teguh, bercerai roboh ialah kita perlu ___.','bersatu padu','bergaduh|berasingan|berpecah'),
+Q(0,'Bahasa santun ialah bahasa yang ___ dan halus.','sopan','kasar|keras|kesat'),
+]);
+X('4.T1',[
+...cls(0,'Perkataan {w} ialah kata nama ___.',[['peniaga','orang'],['nelayan','orang'],['pengawas','orang'],['jurulatih','orang'],['periuk','benda'],['pasu','benda'],['kerusi','benda'],['beg','benda'],['bandar','tempat'],['pekan','tempat'],['pulau','tempat'],['kampung','tempat'],['rusa','haiwan'],['harimau','haiwan'],['helang','haiwan'],['penyu','haiwan'],['kejayaan','konsep'],['keamanan','konsep'],['kebahagiaan','konsep'],['keadilan','konsep'],['kesihatan','konsep'],['kebebasan','konsep']],['orang','benda','tempat','haiwan','konsep']),
+...cls(0,'Perkataan {w} ialah kata adjektif ___.',[['cepat','cara'],['perlahan','cara'],['kuat','cara'],['lembut','cara'],['cermat','cara'],['teliti','cara'],['merah','warna'],['biru','warna'],['tinggi','ukuran'],['besar','ukuran'],['bulat','bentuk'],['bujur','bentuk'],['jauh','jarak'],['dekat','jarak']],['cara','warna','ukuran','bentuk','jarak']),
+...cls(0,'Perkataan {w} ialah kata ___.',[['dan','hubung'],['atau','hubung'],['tetapi','hubung'],['kerana','hubung'],['supaya','hubung'],['walaupun','hubung'],['di','sendi nama'],['ke','sendi nama'],['daripada','sendi nama'],['pada','sendi nama'],['kepada','sendi nama'],['untuk','sendi nama']],['hubung','sendi nama']),
+Q(0,'Kata kerja transitif diikuti ___.','objek','kata seru|kata tanya|tanda baca'),
+Q(0,'Dia pergi ke sekolah ___ berjalan kaki.','dengan','di|dan|supaya'),
+Q(0,'Dia berlari dengan ___ untuk menangkap bas.','cepat','merah|bulat|dekat'),
+Q(0,'Kata adjektif cara menerangkan ___ sesuatu dilakukan.','cara','warna|bentuk|tempat'),
+Q(0,'Dia membaca dengan ___ supaya semua orang mendengar.','kuat','merah|jauh|bulat'),
+Q(0,'Kata nama am ialah nama umum bagi orang, benda, tempat, haiwan dan ___.','konsep','warna|bunyi|bentuk'),
+]);
+X('4.T2',[
+...cls(0,'Perkataan {w} menggunakan imbuhan ___.',APIT,['ke-an','pe-an','per-an','me-kan','ber-an']),
+...cls(0,'Perkataan {w} menggunakan awalan ___.',[['membaca','me-'],['menulis','me-'],['berlari','ber-'],['bermain','ber-'],['dimakan','di-'],['ditulis','di-'],['terjatuh','ter-'],['terbuka','ter-'],['penyanyi','pe-'],['pelukis','pe-']],['me-','ber-','di-','ter-','pe-']),
+...kd(0,[['membaca','baca'],['menulis','tulis'],['berlari','lari'],['kejayaan','jaya'],['keindahan','indah'],['pelajaran','ajar'],['pembaca','baca'],['penulis','tulis'],['pertandingan','tanding'],['persahabatan','sahabat'],['kebersihan','bersih'],['kegembiraan','gembira'],['perayaan','raya'],['pengajaran','ajar']]),
+...cls(0,'Perkataan {w} ialah kata majmuk ___.',[['kereta api','bebas'],['meja tulis','bebas'],['kapal terbang','bebas'],['surat khabar','bebas'],['rumah sakit','bebas'],['jawatankuasa','mantap'],['setiausaha','mantap'],['tandatangan','mantap'],['kerjasama','mantap'],['pesuruhjaya','mantap']],['bebas','mantap']),
+...cls(0,'Kata ganda bagi {w} ialah ___.',[['murid','murid-murid'],['guru','guru-guru'],['buku','buku-buku'],['pokok','pokok-pokok'],['bunga','bunga-bunga'],['rumah','rumah-rumah'],['kereta','kereta-kereta'],['burung','burung-burung']]),
+Q(0,'Awalan ialah imbuhan di ___ kata dasar.','hadapan','belakang|tengah|bawah'),
+Q(0,'Akhiran ialah imbuhan di ___ kata dasar.','belakang','hadapan|tengah|atas'),
+Q(0,'Apitan ialah imbuhan di ___ dan belakang kata dasar.','hadapan','tengah|atas|bawah'),
+Q(0,'Kata majmuk bebas ialah gabungan dua kata yang masih ___.','dapat dikenal','tidak dikenal|hilang|salah'),
+Q(0,'Kata majmuk mantap ditulis ___.','rapat','berasingan|dengan sempang|dengan koma'),
+]);
+X('4.T3',[
+...cls(0,'Ayat "{w}" ialah ayat ___.',[['Ali menendang bola.','aktif'],['Ibu memasak nasi.','aktif'],['Ayah membaiki kereta.','aktif'],['Adik melukis gambar.','aktif'],['Guru mengajar murid.','aktif'],['Kakak membasuh pinggan.','aktif']],['aktif','pasif']),
+...cls(0,'Ayat "{w}" ialah ayat susunan ___.',[['Pemandangan itu cantik.','biasa'],['Rumah itu besar.','biasa'],['Murid itu pandai.','biasa'],['Cantik pemandangan itu.','songsang'],['Besar rumah itu.','songsang'],['Pandai murid itu.','songsang']],['biasa','songsang']),
+...cls(0,'Ayat "{w}" ialah ayat ___.',[['Ali makan nasi.','tunggal'],['Ibu pergi ke pasar.','tunggal'],['Ali makan nasi dan Siti minum teh.','majmuk'],['Ibu memasak dan ayah membaca akhbar.','majmuk'],['Adik menangis kerana jatuh.','majmuk'],['Saya suka membaca tetapi dia suka menulis.','majmuk']],['tunggal','majmuk']),
+Q(0,'Ayat tunggal mempunyai ___ idea.','satu','dua|banyak|tiada'),
+Q(0,'Ayat majmuk menggabungkan dua atau lebih ayat dengan ___.','kata hubung','kata tanya|kata seru|tanda baca sahaja'),
+Q(0,'Dalam ayat aktif, subjek ___ perbuatan.','melakukan','menerima|menolak|menyembunyikan'),
+Q(0,'Susunan biasa ialah subjek diikuti ___.','predikat','tajuk|noktah|objek sahaja'),
+Q(0,'Susunan songsang meletakkan ___ di hadapan.','predikat','subjek|tajuk|noktah'),
+Q(0,'Ayat penyata menyatakan ___.','sesuatu','soalan|suruhan|perasaan'),
+Q(0,'Ayat perintah digunakan untuk ___.','menyuruh','bertanya|bercerita|bernyanyi'),
+Q(0,'Ayat seruan menyatakan ___.','perasaan','soalan|suruhan|nama'),
+]);
+
+/* ===== Tahun 5 ===== */
+const W5=['mesyuarat','pertimbangan','keputusan','perbincangan','penghargaan','kepelbagaian','penyelidikan','pengumuman','kecekapan','tanggungjawab','kesihatan','pemakanan','kejiranan','keselamatan','pencemaran','penjagaan','persekitaran','kemajuan','kerjasama','perkhemahan','pameran','perhimpunan','pengakap','pasukan','kejohanan'];
+X('5.M1',[
+...cls(0,'Situasi {w} ialah situasi ___.',[['mesyuarat kelas','formal'],['perhimpunan sekolah','formal'],['perbincangan rasmi dengan guru','formal'],['sesi pembentangan hasil kerja','formal'],['bersembang dengan rakan di kantin','tidak formal'],['bermain bersama adik','tidak formal'],['berbual dengan jiran','tidak formal']],['formal','tidak formal']),
+Q(0,'Situasi formal ialah keadaan ___ seperti perhimpunan dan mesyuarat.','rasmi','santai|riuh|bebas'),
+Q(0,'Dalam situasi formal, kita menggunakan bahasa yang ___.','sopan dan tepat','kasar|bergurau|singkatan sahaja'),
+Q(0,'Pertimbangan ialah berfikir dengan ___ sebelum membuat keputusan.','teliti','pantas sahaja|marah|rawak'),
+Q(0,'Keputusan ialah pilihan ___ yang dibuat.','akhir','pertama|salah|kosong'),
+Q(0,'Sebelum membuat keputusan, kita perlu ___ kebaikan dan keburukan.','menimbang','mengabaikan|melupakan|memadam'),
+Q(0,'Apabila bercerita, kita menggunakan sebutan, intonasi, gaya dan ___.','ekspresi','warna|saiz|bentuk'),
+Q(0,'Bercerita dengan penuh perasaan menjadikan cerita ___.','menarik','bosan|sunyi|kosong'),
+Q(0,'Semasa membentangkan hasil kerja, kita perlu bercakap dengan suara yang ___.','jelas dan lantang','sangat perlahan|berbisik|menjerit'),
+Q(0,'Dalam perbincangan, kita perlu menunggu giliran untuk ___.','bercakap','tidur|keluar|bermain'),
+Q(0,'Pendapat yang baik disokong dengan ___.','sebab','kemarahan|kekeliruan|gurauan'),
+Q(0,'Apabila tidak bersetuju, kita menyatakannya dengan ___.','sopan','kasar|marah|menjerit'),
+Q(0,'Maklumat yang didengar boleh dicatat dalam bentuk ___.','nota ringkas','lagu|lukisan sahaja|permainan'),
+Q(0,'Mendengar dengan teliti membantu kita ___ isi penting.','mengenal pasti','melupakan|membuang|menyembunyikan'),
+Q(0,'Pengacara majlis bertugas ___ aturcara majlis.','mengendalikan','membatalkan|melupakan|menyalin'),
+Q(0,'Ucapan aluan diberikan untuk ___ tetamu.','mengalu-alukan','memarahi|menghalau|menyoal'),
+]);
+X('5.R1',[...sinQ(0,18),...antQ(0,30),
+Q(0,'Kamus menyusun perkataan mengikut urutan ___.','abjad','warna|saiz|bunyi'),
+Q(0,'Dalam kamus, perkataan abang dicari sebelum perkataan ___.','buku','aman|ada|akar'),
+Q(0,'Kamus memberi makna, ejaan dan ___ perkataan.','penggunaan','warna|bunyi|bentuk'),
+Q(0,'Rumusan ialah ringkasan isi ___ sesuatu teks.','penting','kecil|salah|kosong'),
+Q(0,'Rumusan ditulis dengan ayat ___ sendiri.','kita','pengarang|guru|rakan'),
+Q(0,'Bahan multimedia termasuk video, animasi dan ___.','laman web','pantun|syair|sajak'),
+Q(0,'Untuk membuat rumusan, kita mencari ___ dalam setiap perenggan.','isi utama','warna|bunyi|bentuk'),
+Q(0,'Isi tersirat difahami daripada ___ dalam teks.','petunjuk','tajuk sahaja|nombor|warna'),
+Q(0,'Kosa kata baharu boleh dicari maknanya dalam ___.','kamus','jadual|carta|peta'),
+Q(0,'Apabila membaca, kita perlu membezakan fakta dan ___.','pendapat','warna|bunyi|gambar'),
+Q(0,'Fakta ialah maklumat yang ___.','benar dan boleh dibuktikan','salah|tidak pasti|khabar angin'),
+Q(0,'Nilai murni dalam cerita ialah pengajaran yang baik untuk ___.','diamalkan','dilupakan|dibuang|dijual'),
+Q(0,'Bahan bacaan seperti berita dan laporan ialah bahan ___.','bukan sastera','sastera|puisi|syair'),
+]);
+X('5.W1',[
+...spell(0,W5),
+...cls(0,'Bahagian {w} dalam surat tidak rasmi terletak di ___.',[['alamat pengirim','bahagian atas sebelah kanan'],['tarikh','bawah alamat pengirim'],['salam pembuka','sebelah kiri sebelum isi'],['penutup','selepas isi'],['nama pengirim','bahagian akhir surat']],['bahagian atas sebelah kanan','bawah alamat pengirim','sebelah kiri sebelum isi','selepas isi','bahagian akhir surat']),
+Q(0,'Penulisan berformat mempunyai ___ tertentu.','format','warna|bunyi|lagu'),
+Q(0,'Surat dan laporan ialah contoh penulisan ___.','berformat','tidak berformat|puisi|cerita'),
+Q(0,'Karangan ialah contoh penulisan ___.','tidak berformat','berformat sahaja|surat|jadual'),
+Q(0,'Surat tidak rasmi ditulis kepada ___.','rakan atau keluarga','pengetua sahaja|syarikat|pejabat'),
+Q(0,'Salam pembuka surat tidak rasmi ialah ___.','Salam sejahtera','Dengan hormatnya|Tuan|Sekian'),
+Q(0,'Penutup surat tidak rasmi ialah ___.','Sekian, terima kasih','Salam sejahtera|Tuan yang dihormati|Alamat'),
+Q(0,'Pendahuluan karangan memperkenalkan ___ karangan.','tajuk','akhir|kesimpulan|nama'),
+Q(0,'Penutup karangan mengandungi ___.','kesimpulan','pendahuluan|isi pertama|tajuk'),
+Q(0,'Setiap isi karangan ditulis dalam satu ___.','perenggan','huruf|gambar|ayat sahaja'),
+Q(0,'Ayat topik menyatakan ___ perenggan.','idea utama','tajuk karangan|nama penulis|nombor halaman'),
+Q(0,'Menyunting ialah membaca semula untuk ___ kesalahan.','membetulkan','melupakan|membiarkan|menambah'),
+Q(0,'Kata penghubung seperti selain itu menjadikan ayat ___.','bersambung','putus|kosong|salah'),
+Q(0,'Laporan bertujuan memberi ___ tentang sesuatu program.','maklumat','hukuman|hadiah|gambar'),
+Q(0,'Tarikh dalam surat ditulis dengan ___ yang lengkap.','hari, bulan dan tahun','nama sahaja|nombor sahaja|gambar'),
+]);
+X('5.S1',[
+...perib(0,15),
+Q(0,'Syair mempunyai ___ baris serangkap.','empat','dua|tiga|enam'),
+Q(0,'Rima akhir syair ialah ___.','a-a-a-a','a-b-a-b|a-b-c-d|a-a-b-b'),
+Q(0,'Syair biasanya ___.','dilagukan dan bercerita','tidak dilagukan|bergurau sahaja|berhitung'),
+Q(0,'Perumpamaan menggunakan kata seperti, bagai atau ___.','umpama','dan|atau|tetapi'),
+Q(0,'Seperti kacang lupakan kulit bermaksud ___.','tidak mengenang jasa','suka makan kacang|rajin|pandai'),
+Q(0,'Bahasa santun ialah bahasa yang ___ dan halus.','sopan','kasar|keras|kesat'),
+Q(0,'Sajak dibaca dengan ___ dan ekspresi.','intonasi','warna|saiz|bentuk'),
+Q(0,'Menghayati sajak bermaksud ___ maksud dan perasaannya.','memahami','melupakan|mengabaikan|memadam'),
+Q(0,'Huruf jawi ialah tulisan yang ditulis dari ___.','kanan ke kiri','kiri ke kanan|atas ke bawah|bawah ke atas'),
+Q(0,'Pengajaran daripada syair biasanya ___.','nasihat','iklan|jadual|graf'),
+]);
+X('5.T1',[
+...cls(0,'Dalam ayat "{w}", kata pemeri yang betul ialah ___.',[['Ayah saya ___ guru.','ialah'],['Ibu saya ___ jururawat.','ialah'],['Ali ___ ketua kelas.','ialah'],['Kuala Lumpur ___ ibu negara Malaysia.','ialah'],['Rumah itu ___ besar.','adalah'],['Cuaca hari ini ___ panas.','adalah'],['Pemandangan di pantai ___ indah.','adalah']],['ialah','adalah']),
+...cls(0,'Dalam ayat "{w}", kata kerja ialah kata kerja ___.',[['Ali membaca buku.','transitif'],['Ibu memasak nasi.','transitif'],['Adik menendang bola.','transitif'],['Kakak menyiram pokok.','transitif'],['Adik tidur.','tak transitif'],['Burung terbang.','tak transitif'],['Mereka berlari.','tak transitif'],['Bayi menangis.','tak transitif']],['transitif','tak transitif']),
+...cls(0,'Perkataan {w} ialah kata ___.',[['dan','hubung'],['tetapi','hubung'],['walaupun','hubung'],['kerana','hubung'],['supaya','hubung'],['sangat','penguat'],['amat','penguat'],['terlalu','penguat'],['tidak','nafi'],['bukan','nafi'],['telah','bantu'],['sedang','bantu'],['akan','bantu']],['hubung','penguat','nafi','bantu']),
+Q(0,'Kata pemeri ialah ialah dan ___.','adalah','tetapi|supaya|walaupun'),
+Q(0,'Ialah digunakan sebelum kata ___.','nama','adjektif sahaja|kerja sahaja|hubung'),
+Q(0,'Adalah digunakan sebelum kata adjektif atau ___.','frasa','tanda baca|huruf|nombor sahaja'),
+Q(0,'Kata kerja transitif mesti diikuti ___.','objek','kata seru|kata tanya|noktah'),
+Q(0,'Kata kerja tak transitif boleh berdiri tanpa ___.','objek','subjek|predikat|tajuk'),
+Q(0,'Kata adjektif sifat menerangkan ___ benda.','sifat','cara sahaja|tempat|masa'),
+]);
+X('5.T2',[
+...cls(0,'Perkataan {w} menggunakan awalan ___.',[['berjalan','ber-'],['bermain','ber-'],['membaca','me-'],['menulis','me-'],['dimakan','di-'],['dibuka','di-'],['terjatuh','ter-'],['terbuka','ter-'],['penyanyi','pe-'],['pelukis','pe-'],['sebuah','se-'],['sepasang','se-']],['ber-','me-','di-','ter-','pe-','se-']),
+...cls(0,'Perkataan {w} ialah kata majmuk ___.',[['jawatankuasa','mantap'],['setiausaha','mantap'],['tandatangan','mantap'],['kerjasama','mantap'],['pesuruhjaya','mantap'],['kereta api','bebas'],['meja tulis','bebas'],['kapal terbang','bebas'],['bola sepak','bebas']],['mantap','bebas']),
+...cls(0,'Perkataan {w} ialah kata ganda ___.',[['anak-anak','penuh'],['murid-murid','penuh'],['buku-buku','penuh'],['sayur-mayur','berima'],['lauk-pauk','berima'],['kuih-muih','berima'],['hiruk-pikuk','berentak'],['lintang-pukang','berentak'],['gunung-ganang','berima']],['penuh','berima','berentak']),
+...kd(0,[['berjalan','jalan'],['bermain','main'],['terjatuh','jatuh'],['penyanyi','nyanyi'],['pelukis','lukis'],['dimakan','makan'],['pemandangan','pandang'],['pengumuman','umum'],['kesihatan','sihat'],['perkhemahan','khemah'],['kejohanan','johan']]),
+Q(0,'Ber- + jalan = ___.','berjalan','menjalan|dijalan|terjalan'),
+Q(0,'Ter- + jatuh = ___.','terjatuh','menjatuh|dijatuh|bejatuh'),
+Q(0,'Pe- + nyanyi = ___.','penyanyi','menyanyi|dinyanyi|nyanyian'),
+Q(0,'Se- + buah = ___.','sebuah','mebuah|bebuah|tebuah'),
+Q(0,'Kata majmuk mantap ditulis ___.','rapat','berasingan|dengan sempang|dengan koma'),
+]);
+X('5.T3',[
+...cls(0,'Ayat "{w}" ialah ayat ___.',[['Buku itu dibaca oleh adik.','pasif'],['Kereta itu dibasuh oleh ayah.','pasif'],['Nasi itu dimasak oleh ibu.','pasif'],['Pintu itu ditutup oleh guru.','pasif'],['Adik membaca buku itu.','aktif'],['Ayah membasuh kereta itu.','aktif'],['Ibu memasak nasi itu.','aktif'],['Guru menutup pintu itu.','aktif']],['aktif','pasif']),
+...cls(0,'Ayat "{w}" ialah ayat ___.',[['Ali makan nasi.','tunggal'],['Ibu pergi ke pasar.','tunggal'],['Ali makan nasi dan Siti minum teh.','majmuk'],['Dia tidak datang kerana sakit.','majmuk'],['Saya suka membaca tetapi dia suka menulis.','majmuk'],['Murid yang rajin itu membaca buku di perpustakaan.','tunggal']],['tunggal','majmuk']),
+...cls(0,'Ayat "{w}" ialah ayat ___.',[['Wah, cantiknya pemandangan itu!','seruan'],['Syabas, kamu berjaya!','seruan'],['Alangkah indahnya pelangi itu!','seruan'],['Siapakah ketua kelas kamu?','tanya'],['Tolong bukakan pintu itu.','perintah'],['Ibu memasak kari.','penyata']],['seruan','tanya','perintah','penyata']),
+Q(0,'Ayat pasif menggunakan awalan ___.','di-','me-|ber-|ter-'),
+Q(0,'Dalam ayat pasif, pelaku boleh ditulis selepas kata ___.','oleh','dan|atau|tetapi'),
+Q(0,'Peluasan subjek dan predikat ___ maklumat dalam ayat.','menambah','mengurangkan|memadam|menukar'),
+Q(0,'Murid yang rajin itu membaca buku. Subjek yang diperluas ialah ___.','murid yang rajin itu','membaca buku|buku|murid sahaja'),
+Q(0,'Ayat seruan menyatakan perasaan seperti kagum atau ___.','terkejut','soalan|suruhan|nama'),
+]);
+
+/* ===== Tahun 6 ===== */
+const W6=['kerajaan','pentadbiran','perundangan','pengangkutan','pertanian','perindustrian','perdagangan','kesejahteraan','kemakmuran','kebajikan','ketekunan','kesabaran','keberanian','kejujuran','pengorbanan','perjuangan','kepahlawanan','pembangunan','pendidikan','kesenian','penghayatan','pemuliharaan','kepelbagaian','keharmonian'];
+X('6.M1',[
+...cls(0,'Dalam perbahasan, "{w}" ialah ___.',[['hujah','alasan atau bukti menyokong pendapat'],['rumusan','kesimpulan ringkas'],['ramalan','tekaan tentang perkara yang mungkin berlaku'],['pendapat','pandangan seseorang'],['fakta','maklumat yang benar']],['alasan atau bukti menyokong pendapat','kesimpulan ringkas','tekaan tentang perkara yang mungkin berlaku','pandangan seseorang','maklumat yang benar']),
+Q(0,'Hujah yang baik disokong oleh ___.','fakta','khabar angin|perasaan sahaja|andaian sahaja'),
+Q(0,'Dalam perbahasan, kita bertutur dengan ___ dan menghormati pihak lawan.','bertatasusila','kasar|marah|menjerit'),
+Q(0,'Rumusan dibuat di ___ perbincangan.','akhir','awal sahaja|tengah sahaja|tiada'),
+Q(0,'Ramalan dibuat berdasarkan ___.','maklumat','khayalan|mimpi|rawak'),
+Q(0,'Apabila bercerita, kita perlu menggunakan sebutan, intonasi, gaya dan ___ yang sesuai.','ekspresi','warna|saiz|bentuk'),
+Q(0,'Respons yang kritis dan kreatif ialah respons yang ___ dan berasas.','bernas','kosong|pendek|rawak'),
+Q(0,'Pendapat yang diberikan perlu disertai ___.','sebab','kemarahan|gurauan|kekeliruan'),
+Q(0,'Menghormati giliran bercakap menunjukkan sikap ___.','bertatasusila','biadab|ego|marah'),
+Q(0,'Sebelum menghujah, kita perlu mengumpul ___.','bukti dan fakta','gambar sahaja|nyanyian|khabar angin'),
+Q(0,'Ketua pasukan perbahasan dipanggil ___.','ketua pasukan','penonton|pemasa sahaja|pengacara sahaja'),
+Q(0,'Hujah balas ialah jawapan terhadap hujah ___.','pihak lawan','pihak sendiri|kawan|guru'),
+Q(0,'Menyampaikan hujah dengan nada yang yakin menunjukkan ___.','keyakinan diri','ketakutan|kemarahan|kebosanan'),
+Q(0,'Pendengar yang baik tidak ___ ketika orang lain bercakap.','mencelah','mendengar|memerhati|menunggu'),
+]);
+X('6.R1',[...sinQ(0,18),...antQ(0,30),
+Q(0,'Mentafsir ialah memahami maksud ___ sesuatu teks.','tersirat','tersurat sahaja|tajuk|nombor'),
+Q(0,'Menganalisis ialah ___ bahagian-bahagian teks.','meneliti','menyalin|memadam|mewarna'),
+Q(0,'Kita merujuk ___ untuk makna dan ejaan perkataan.','kamus','poster|iklan|cerita'),
+Q(0,'Kamus elektronik boleh dicapai melalui ___.','media elektronik','buku sahaja|poster|papan hitam'),
+Q(0,'Meneka kesudahan cerita berdasarkan petunjuk ialah membuat ___.','ramalan','salinan|nota|ejaan'),
+Q(0,'Kejujuran, kerjasama dan berani ialah nilai ___.','murni','buruk|asing|kosong'),
+Q(0,'Rumusan ditulis dengan ayat yang ___.','ringkas dan tepat','panjang sahaja|tidak jelas|salah'),
+Q(0,'Bahan sastera termasuk cerpen, sajak dan ___.','seloka','iklan|jadual|laporan'),
+Q(0,'Bahan bukan sastera termasuk berita, iklan dan ___.','laporan','sajak|seloka|pantun'),
+Q(0,'Maksud tersirat difahami daripada ___ dalam teks.','petunjuk','tajuk sahaja|nombor|warna'),
+Q(0,'Fakta ialah maklumat yang ___.','benar','salah|tidak pasti|khabar angin'),
+Q(0,'Pendapat ialah ___ seseorang tentang sesuatu.','pandangan','bukti|jadual|nama'),
+Q(0,'Apabila membaca, kita perlu menilai sama ada maklumat itu ___.','benar','cantik|pendek|panjang'),
+Q(0,'Pengajaran daripada cerita boleh digunakan dalam ___ harian.','kehidupan','nombor|warna|bunyi'),
+]);
+X('6.W1',[
+...spell(0,W6),
+...cls(0,'Kata penghubung {w} menunjukkan ___.',[['oleh itu','akibat'],['namun','pertentangan'],['selain itu','tambahan'],['di samping itu','tambahan'],['akhirnya','kesudahan'],['sebaliknya','pertentangan'],['malahan','tambahan'],['justeru itu','akibat']],['akibat','pertentangan','tambahan','kesudahan']),
+...cls(0,'Dalam surat rasmi, "{w}" terletak di ___.',[['alamat pengirim','bahagian atas sebelah kanan'],['alamat penerima','sebelah kiri selepas tarikh'],['salam pembuka','sebelum tajuk surat'],['tajuk surat','sebelum isi surat'],['penutup','selepas isi surat'],['nama pengirim','bahagian akhir surat']],['bahagian atas sebelah kanan','sebelah kiri selepas tarikh','sebelum tajuk surat','sebelum isi surat','selepas isi surat','bahagian akhir surat']),
+Q(0,'Koheren bermaksud idea yang ___ dan logik.','berkait rapat','berasingan|kosong|salah'),
+Q(0,'Kohesi bermaksud ayat yang ___ dengan kata penghubung.','dihubungkan','dipadam|dibuang|diulang'),
+Q(0,'Surat rasmi ditutup dengan ___.','Sekian, terima kasih','Salam sejahtera sahaja|Tuan yang dihormati|Alamat'),
+Q(0,'Salam pembuka surat rasmi ialah ___.','Tuan/Puan','Rakanku|Wahai kawan|Hai'),
+Q(0,'Surat rasmi ditulis kepada ___.','pihak berkuasa atau pertubuhan','kawan baik|adik|jiran sahaja'),
+Q(0,'Bahasa dalam surat rasmi ialah bahasa yang ___.','formal','santai|kasar|slanga'),
+Q(0,'Mencatat maklumat bermaksud menulis isi ___.','penting','semua ayat|nama sahaja|hiasan'),
+Q(0,'Menjana idea ialah ___ idea untuk penulisan.','mencari dan mengumpul','memadam|membuang|menyalin'),
+Q(0,'Mengedit ialah membaca semula dan ___ kesalahan.','membetulkan','membiarkan|menambah|menyalin'),
+Q(0,'Jawapan yang memberi cadangan perlu ___ dan bernas.','berasas','pendek|kosong|rawak'),
+Q(0,'Penulisan tidak berformat ialah karangan seperti ___.','karangan naratif','surat rasmi|laporan|borang'),
+Q(0,'Puisi ditulis dengan tulisan ___ secara mekanis.','berangkai','terputus-putus sahaja|terlalu besar|terbalik'),
+]);
+X('6.S1',[
+...perib(0,15),
+Q(0,'Seloka ialah puisi tradisional yang mengandungi sindiran, jenaka dan ___.','pengajaran','kemarahan|paksaan|kekosongan'),
+Q(0,'Seloka dilafazkan dan ___.','dilagukan','dihafaz sahaja|dilukis|dipadam'),
+Q(0,'Ungkapan yang mengandungi nasihat dan pengajaran ialah kata-kata ___.','hikmat','kosong|kasar|asing'),
+Q(0,'Puisi yang dihasilkan perlu menggunakan bahasa yang indah dan ___.','santun','kasar|rawak|kosong'),
+Q(0,'Bahasa santun digunakan semasa berdialog ___.','dengan orang lain','dengan diri sendiri sahaja|dengan haiwan sahaja|tiada'),
+Q(0,'Mempersembahkan puisi dengan penghayatan bermaksud menyampaikan dengan ___ dan perasaan.','intonasi','warna|saiz|bentuk'),
+Q(0,'Seloka Pak Pandir menyindir orang yang ___.','bodoh atau lalai','pandai|rajin|kaya'),
+Q(0,'Huruf jawi ditulis dari ___.','kanan ke kiri','kiri ke kanan|atas ke bawah|bawah ke atas'),
+Q(0,'Pantun, syair dan seloka ialah puisi ___.','tradisional','moden|asing|iklan'),
+Q(0,'Sajak ialah puisi ___.','moden','tradisional sahaja|lama sahaja|asing sahaja'),
+]);
+X('6.T1',[
+...cls(0,'Perkataan {w} ialah kata ___.',[['sangat','penguat'],['amat','penguat'],['terlalu','penguat'],['paling','penguat'],['-lah','penegas'],['-kah','penegas'],['pun','penegas'],['tidak','nafi'],['bukan','nafi'],['jangan','nafi'],['akan','bantu'],['telah','bantu'],['sedang','bantu'],['boleh','bantu'],['dan','hubung'],['kerana','hubung'],['walaupun','hubung'],['di','sendi nama'],['daripada','sendi nama'],['kepada','sendi nama']],['penguat','penegas','nafi','bantu','hubung','sendi nama']),
+...cls(0,'Dalam ayat "{w}", kata kerja ialah kata kerja ___.',[['Ibu membeli sayur.','transitif'],['Ayah memandu kereta.','transitif'],['Adik menyiram bunga.','transitif'],['Burung terbang.','tak transitif'],['Bayi tidur.','tak transitif'],['Mereka berjalan.','tak transitif']],['transitif','tak transitif']),
+...cls(0,'Perkataan {w} ialah kata ganti nama ___.',[['saya','diri pertama'],['aku','diri pertama'],['kami','diri pertama'],['kita','diri pertama'],['kamu','diri kedua'],['awak','diri kedua'],['dia','diri ketiga'],['mereka','diri ketiga'],['beliau','diri ketiga']],['diri pertama','diri kedua','diri ketiga']),
+Q(0,'Kata ganti nama yang termasuk pendengar ialah ___.','kita','kami|dia|mereka'),
+Q(0,'Kata ganti nama yang tidak termasuk pendengar ialah ___.','kami','kita|kamu|awak'),
+Q(0,'Kata penguat menguatkan makna kata ___.','adjektif','nama sahaja|tanya|seru'),
+Q(0,'Kata nafi menunjukkan ___.','penafian','pertanyaan|perintah|kegembiraan'),
+Q(0,'Kata bantu membantu kata ___.','kerja','nama|hubung|tanya'),
+Q(0,'Kata penegas -lah menegaskan bahagian ___ dalam ayat.','tertentu','semua|tiada|akhir sahaja'),
+Q(0,'Hari ini cuaca ___ panas.','sangat','tidak|akan|dan'),
+Q(0,'Dia ___ membaca buku di perpustakaan.','sedang','sangat|bukan|daripada'),
+]);
+X('6.T2',[
+...cls(0,'Perkataan {w} menggunakan apitan ___.',[['keindahan','ke-an'],['kebersihan','ke-an'],['kejayaan','ke-an'],['pengajaran','pe-an'],['pemandangan','pe-an'],['pengumuman','pe-an'],['perpustakaan','per-an'],['pertandingan','per-an'],['persahabatan','per-an'],['menjalankan','me-kan'],['membersihkan','me-kan'],['menyampaikan','me-kan'],['berlarian','ber-an'],['berdatangan','ber-an']],['ke-an','pe-an','per-an','me-kan','ber-an']),
+...cls(0,'Perkataan {w} ialah kata ganda ___.',[['anak-anak','penuh'],['murid-murid','penuh'],['buku-buku','penuh'],['lelaki','separa'],['pepohon','separa'],['sayur-mayur','berima'],['lauk-pauk','berima'],['kuih-muih','berima'],['hiruk-pikuk','berentak'],['lintang-pukang','berentak']],['penuh','separa','berima','berentak']),
+...cls(0,'Perkataan {w} ialah kata majmuk ___.',[['kereta api','bebas'],['meja tulis','bebas'],['kapal terbang','bebas'],['rumah sakit','bebas'],['jawatankuasa','mantap'],['setiausaha','mantap'],['tandatangan','mantap'],['kerjasama','mantap'],['kad pos','istilah khusus'],['bola sepak','istilah khusus']],['bebas','mantap','istilah khusus']),
+...kd(0,[['pengajaran','ajar'],['kejayaan','jaya'],['perpustakaan','pustaka'],['pertandingan','tanding'],['kesabaran','sabar'],['kejujuran','jujur']]),
+Q(0,'Awalan ialah imbuhan di ___ kata dasar.','hadapan','belakang|tengah|bawah'),
+Q(0,'Akhiran ialah imbuhan di ___ kata dasar.','belakang','hadapan|tengah|atas'),
+Q(0,'Apitan ialah imbuhan di ___ dan belakang kata dasar.','hadapan','tengah|atas|bawah'),
+Q(0,'Kata ganda separa ialah kata dasar yang ___ sebahagian.','diulang','dibuang|disingkat|ditukar'),
+Q(0,'Hiruk-pikuk ialah kata ganda ___.','berentak','penuh|separa|berima'),
+Q(0,'Sayur-mayur ialah kata ganda ___.','berima','penuh|separa|berentak'),
+]);
+X('6.T3',[
+...cls(0,'Ayat "{w}" ialah ayat ___.',[['Adik membaca buku itu.','aktif'],['Ibu memasak nasi.','aktif'],['Ayah membasuh kereta.','aktif'],['Buku itu dibaca oleh adik.','pasif'],['Nasi itu dimasak oleh ibu.','pasif'],['Kereta itu dibasuh oleh ayah.','pasif'],['Surat itu saya tulis.','pasif diri pertama'],['Kerja rumah itu kami siapkan.','pasif diri pertama']],['aktif','pasif','pasif diri pertama']),
+...cls(0,'Ayat "{w}" ialah ayat susunan ___.',[['Pemandangan di pantai itu cantik.','biasa'],['Murid itu pandai.','biasa'],['Cantik pemandangan di pantai itu.','songsang'],['Pandai murid itu.','songsang'],['Besar rumah itu.','songsang'],['Rumah itu besar.','biasa']],['biasa','songsang']),
+...cls(0,'Ayat "{w}" ialah ayat ___.',[['Adakah awak sudah makan?','tanya'],['Siapakah ketua kelas awak?','tanya'],['Jangan berlari di koridor.','perintah'],['Kemaskan meja anda.','perintah'],['Wah, indahnya pemandangan ini!','seruan'],['Murid-murid berbaris di padang.','penyata']],['tanya','perintah','seruan','penyata']),
+Q(0,'Ayat tanya ada dua jenis: dengan kata tanya dan tanpa ___.','kata tanya','kata hubung|kata seru|kata nafi'),
+Q(0,'Ayat majmuk campuran menggabungkan ayat majmuk dan ayat ___.','tunggal','seruan|tanya|pasif'),
+Q(0,'Ayat songsang meletakkan ___ di depan.','predikat','subjek|tajuk|noktah'),
+Q(0,'Dalam ayat pasif diri pertama, pelaku ialah ___.','saya atau kami','dia atau mereka|kamu atau awak|tiada'),
+Q(0,'Ayat Ali dilantik sebagai ketua pengawas oleh pengetua ialah ayat ___.','pasif','aktif|tanya|seruan'),
+]);
+
 
 const BIDANG={M:'Mendengar dan Bertutur',R:'Membaca',W:'Menulis',S:'Aspek Seni Bahasa',T:'Aspek Tatabahasa'};
 function unitsOf(y){return UN.filter(u=>u.y===y)}
@@ -421,7 +1357,7 @@ function mkPool(us,kuiz){
    return shuf([ans,...shuf(ds).slice(0,3)])};
   u.f.forEach((x,i)=>{const [sp,text,ans,d]=x;
    pool.push({t:'mcq',u,sp,text,opts:mkOpts(ans,d),ans,ex:note(u,i)});
-   if(text.includes('___')&&ans.length<=16)pool.push({t:'fill',u,sp,text,ans,ex:note(u,i)});
+   if(text.includes('___')&&ans.length<=16&&!u.f.some(z=>z[1]===text&&z[2]!==ans))pool.push({t:'fill',u,sp,text,ans,ex:note(u,i)});
    const ds=uniq((d||'').split('|').filter(Boolean));
    if(text.includes('___')&&ds.length){
     const truth=rnd(2)===0;const fake=ds[rnd(ds.length)];
@@ -441,7 +1377,7 @@ function picQs(us){const out=[];if(S.tahun>2||!us.length)return out;
   out.push({t:'mcq',u:us[0],sp:0,art:k,text:'Apakah nama gambar ini?',opts:shuf([k,...ds]),ans:k,ex:'Perkataan ini ialah '+k+'.'})});return out}
 function pickQs(us,n,kuiz){let pool=mkPool(us,kuiz).concat(picQs(us));
  pool=shuf(pool);const seen=new Set(),out=[];
- for(const q of pool){const key=q.t+q.text+(q.pairs?q.pairs[0][0]:'')+(q.art||'');if(seen.has(key))continue;seen.add(key);out.push(q);if(out.length>=n)break}
+ for(const q of pool){const key=q.t+q.text+(q.ans||'')+(q.pairs?q.pairs[0][0]:'')+(q.art||'');if(seen.has(key))continue;seen.add(key);out.push(q);if(out.length>=n)break}
  return out}
 function rec(u,ok){S.a++;if(ok){S.c++;S.streak++;if(S.streak>S.best)S.best=S.streak}else S.streak=0;
  const r=S.units[u.id]||(S.units[u.id]=[0,0]);r[0]++;if(ok)r[1]++;S.last=Date.now()}
@@ -451,12 +1387,12 @@ function pct(){return S.a?Math.round(100*S.c/S.a):0}
 function drawBar(){const b=$('#bar');
  b.innerHTML='<span class="pill">'+esc(S.nama||'Tetamu')+' · Tahun '+S.tahun+'</span><span class="pill">★ <b>'+S.bintang+'</b></span><span class="pill">Tepat <b>'+pct()+'%</b></span><span class="pill">Siri <b>'+S.streak+'</b></span><span class="pill">'+level()+'</span><span class="pill"><span class="dot"></span> <b>'+Math.max(PEERS.length,1)+'</b> dalam talian</span><button class="linkbtn" id="bProf">Tukar profil</button><button class="linkbtn" id="bDl">Muat turun keputusan</button><button class="linkbtn" id="bTh">Tema</button>';
  $('#bProf').onclick=openGate;$('#bDl').onclick=()=>dlMenu();$('#bTh').onclick=themeMenu;
- const t=$('#tabs');const T=[['latihan','Latihan'],['kuiz','Kuiz'],['main','Permainan'],['cikgu','Cikgu BM']];
+ const t=$('#tabs');const T=[['latihan','Latihan'],['kuiz','Kuiz'],['main','Permainan']];
  t.innerHTML=T.map(x=>'<button role="tab" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('');
- t.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{tab=bt.dataset.t;run=null;clearT();location.hash='';render()});
+ t.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{tab=bt.dataset.t;run=null;clearT();render()});
 }
 function setPresence(){if(CAP.room){try{CAP.room.presence({tahun:S.tahun})}catch(e){}}}
-const PALS=[['1','Pop Pelangi','#6a1bd1,#e6249a,#ff8a1f'],['2','Laut Neon','#0b3fd1,#00a6ff,#00e0c6'],['3','Hutan Funky','#0a7a3c,#39c453,#ffb21f'],['4','Gula-gula','#e0357f,#b36bff,#4fe3c1'],['5','Senja Retro','#7a1030,#e8452c,#ffb400']];
+const PALS=[['1','Merah Kuning Kejut','#e10600 0 50%,#ffe500 50% 100%'],['2','Laut Neon','#0b3fd1 0 34%,#00a6ff 34% 67%,#00e0c6 67% 100%'],['3','Hutan Funky','#0a7a3c 0 34%,#39c453 34% 67%,#ffb21f 67% 100%'],['4','Gula-gula','#e0357f 0 34%,#b36bff 34% 67%,#4fe3c1 67% 100%'],['5','Senja Retro','#7a1030 0 34%,#e8452c 34% 67%,#ffb400 67% 100%'],['6','Ungu Limau Kejut','#5a00d6 0 50%,#c6ff00 50% 100%'],['7','Biru Oren Kejut','#0033ff 0 50%,#ff8a00 50% 100%'],['8','Pink Hijau Kejut','#ff0090 0 50%,#00e676 50% 100%'],['9','Hitam Kuning Kejut','#111111 0 50%,#ffe500 50% 100%']];
 function applyPal(){document.documentElement.setAttribute('data-pal',S.pal||'1');document.documentElement.setAttribute('data-theme',S.mode==='dark'?'dark':'light')}
 function themeMenu(){const g=$('#gate');g.classList.remove('hide');
  g.innerHTML='<div class="card"><h2 id="gt">Pilih tema</h2>'+PALS.map(p=>'<button class="sw" data-p="'+p[0]+'" aria-pressed="'+((S.pal||'1')===p[0])+'"><i style="background:linear-gradient(90deg,'+p[2]+')"></i>'+p[1]+'</button>').join('')+'<div class="row" style="margin-top:10px"><button class="btn alt" id="tMode">Terang / Gelap</button><button class="btn" id="tX">Tutup</button></div></div>';
@@ -479,9 +1415,9 @@ function openGate(){const g=$('#gate');g.classList.remove('hide');
 function render(){clearT();drawBar();setPresence();const v=$('#view');
  if(tab==='latihan'||tab==='kuiz'){return run?runView(v):pickerView(v)}
  if(tab==='main')return gamesView(v);
- return cikguView(v)}
+ return gamesView(v)}
 function pickerView(v){const kz=tab==='kuiz';const us=unitsOf(S.tahun);const ch=sel[tab]||(sel[tab]=new Set(us.map(u=>u.id)));
- let h='<div class="card"><h2>'+(kz?'Kuiz Bermasa':'Latihan')+' · Tahun '+S.tahun+'</h2><p class="muted small">'+(kz?'Jawab 15 soalan. Setiap soalan ada 25 saat. Jawapan tepat ditunjukkan di akhir.':'Jawab 10 soalan. Anda boleh cuba semula dan membaca penerangan.')+' Pilih topik:</p>';
+ let h='<div class="card"><h2>'+(kz?'Kuiz Bermasa':'Latihan')+' · Tahun '+S.tahun+'</h2><p class="muted small">'+(kz?'Jawab 15 soalan. Setiap soalan ada 25 saat. Jawapan tepat ditunjukkan di akhir.':'Anda boleh cuba semula dan membaca penerangan.')+'</p>'+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pN">Bilangan soalan</label><select id="pN">'+[10,15,20,25,30,35,40,45,50].map(n=>'<option value="'+n+'"'+((sel.n||10)===n?' selected':'')+'>'+n+' soalan</option>').join('')+'</select></div>')+'<p class="muted small">Pilih topik:</p>';
  h+='<div class="row"><button class="btn sm alt" id="pAll">Pilih semua</button><button class="btn sm alt" id="pNone">Kosongkan</button></div><div class="units">';
  const lastB={};us.forEach(u=>{if(lastB[u.b]!==1){lastB[u.b]=1;h+='<strong class="small" style="margin-top:6px">'+esc(u.b)+'</strong>'}
   const r=S.units[u.id]||[0,0];const p=r[0]?Math.round(100*r[1]/r[0]):0;
@@ -491,7 +1427,7 @@ function pickerView(v){const kz=tab==='kuiz';const us=unitsOf(S.tahun);const ch=
  v.querySelectorAll('[data-u]').forEach(c=>c.onchange=()=>{c.checked?ch.add(c.dataset.u):ch.delete(c.dataset.u)});
  $('#pAll').onclick=()=>{us.forEach(u=>ch.add(u.id));pickerView(v)};$('#pNone').onclick=()=>{ch.clear();pickerView(v)};
  $('#pGo').onclick=()=>{const chosen=us.filter(u=>ch.has(u.id));if(!chosen.length){$('#pHint').textContent='Pilih sekurang-kurangnya satu topik.';return}
-  const qs=pickQs(chosen,kz?15:10,kz);run={kz,qs,i:0,score:0,log:[],tries:0,done:false,locked:false};render()}}
+  if(!kz){sel.n=+$('#pN').value}const N=kz?15:(sel.n||10);const qs=pickQs(chosen,N,kz);run={kz,n:N,qs,i:0,score:0,log:[],tries:0,done:false,locked:false};render()}}
 function qHead(){const q=run.qs[run.i];return '<div class="row" style="justify-content:space-between"><b>Soalan '+(run.i+1)+' / '+run.qs.length+'</b><span class="small muted">'+esc(q.u.t)+'</span></div><div class="prog" aria-hidden="true"><i style="width:'+Math.round(100*run.i/run.qs.length)+'%"></i></div>'+(run.kz?'<div class="prog" aria-label="Masa" style="height:6px"><i id="tm" style="width:100%;background:var(--gold)"></i></div>':'')}
 function runView(v){if(run.done)return resultView(v);const q=run.qs[run.i];run.tries=0;run.locked=false;
  let h='<div class="card">'+qHead();
@@ -543,16 +1479,25 @@ function resultView(v){const n=run.qs.length,p=Math.round(100*run.score/n);const
  if(bad.length){h+='<h3>Semak semula</h3>'+bad.map(x=>'<div class="fb no" style="margin-bottom:6px"><b>'+esc(x.q.text)+'</b><br>'+(x.q.ans?'Jawapan: '+esc(x.q.ans):x.q.pairs?x.q.pairs.map(p=>esc(p[0])+' = '+esc(p[1])).join('; '):'Jawapan contoh: '+esc(x.q.sample))+(x.q.ex?'<br><span class="small">'+esc(x.q.ex)+'</span>':'')+'</div>').join('')}
  h+='<div class="row" style="margin-top:12px"><button class="btn" id="rAgain">Cuba lagi</button><button class="btn alt" id="rPick">Pilih topik lain</button><button class="btn alt" id="rDl">Muat turun keputusan</button></div></div>';
  v.innerHTML=h;
- $('#rAgain').onclick=()=>{const us=unitsOf(S.tahun).filter(u=>(sel[tab]||new Set()).has(u.id));run={kz:run.kz,qs:pickQs(us.length?us:unitsOf(S.tahun),run.kz?15:10,run.kz),i:0,score:0,log:[],tries:0,done:false,locked:false};render()};
+ $('#rAgain').onclick=()=>{const us=unitsOf(S.tahun).filter(u=>(sel[tab]||new Set()).has(u.id));run={kz:run.kz,n:run.n,qs:pickQs(us.length?us:unitsOf(S.tahun),run.n||(run.kz?15:10),run.kz),i:0,score:0,log:[],tries:0,done:false,locked:false};render()};
  $('#rPick').onclick=()=>{run=null;render()};$('#rDl').onclick=()=>dlMenu()}
 /* ---------- games ---------- */
 function gamePool(){const us=unitsOf(S.tahun);return us}
+const GAMES=[
+['Kad Padanan','Temukan pasangan istilah dan maksud.',()=>gMatch()],
+['Cabaran 60 Saat','Jawab sebanyak mungkin soalan pantas.',()=>gRapid()],
+['Susun Huruf','Susun huruf menjadi perkataan yang betul.',()=>gScramble()],
+['Betul Salah Pantas','Tentukan betul atau salah. Ada 4 nyawa.',()=>gTF()],
+['Teka Gambar','Pilih nama gambar yang betul.',()=>gPic()],
+['Teka Huruf','Teka perkataan huruf demi huruf.',()=>gHang()],
+['Jodoh Pantas','Padankan istilah dengan maksudnya.',()=>gPair()],
+['Pecah Belon','Pecahkan belon jawapan yang betul sebelum masa tamat.',()=>gBalloon()],
+['Susun Ayat','Susun perkataan menjadi ayat yang betul.',()=>gOrder()],
+['Lumba Juara','Jawab betul untuk memecut mendahului lawan.',()=>gRace()]];
 function gamesView(v){
- v.innerHTML='<div class="card"><h2>Permainan</h2><p class="muted small">Main untuk mengukuhkan ingatan. Setiap permainan memberi bintang.</p><div class="grid3">'+
- '<div class="gcard"><h3>Kad Padanan</h3><p class="small muted">Temukan pasangan istilah dan maksud.</p><button class="btn sm" id="g1">Main</button></div>'+
- '<div class="gcard"><h3>Cabaran 60 Saat</h3><p class="small muted">Jawab sebanyak mungkin soalan pantas.</p><button class="btn sm" id="g2">Main</button></div>'+
- '<div class="gcard"><h3>Susun Huruf</h3><p class="small muted">Susun huruf menjadi perkataan yang betul.</p><button class="btn sm" id="g3">Main</button></div></div></div><div id="gArea"></div>';
- $('#g1').onclick=gMatch;$('#g2').onclick=gRapid;$('#g3').onclick=gScramble}
+ v.innerHTML='<div class="card"><h2>Permainan</h2><p class="muted small">10 permainan untuk mengukuhkan ingatan. Setiap permainan memberi bintang.</p><div class="grid3">'+GAMES.map((g,i)=>'<div class="gcard"><h3>'+esc(g[0])+'</h3><p class="small muted">'+esc(g[1])+'</p><button class="btn sm" data-g="'+i+'">Main</button></div>').join('')+'</div></div><div id="gArea"></div>';
+ v.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{clearT();GAMES[+b.dataset.g][2]();const A=$('#gArea');if(A&&A.scrollIntoView)A.scrollIntoView({behavior:'smooth',block:'start'})})}
+function gQs(f){return shuf(mkPool(gamePool(),true).filter(f))}
 function gdone(msg,stars){S.bintang+=stars;save();drawBar();return '<div class="fb ok">'+msg+' (+'+stars+' bintang)</div>'}
 function gMatch(){clearT();const A=$('#gArea');const prs=shuf(gamePool().flatMap(u=>u.pr.map(p=>[p[1],p[2]]))).slice(0,6);
  const cards=shuf(prs.flatMap((p,i)=>[{k:i,t:p[0],s:'a'},{k:i,t:p[1],s:'b'}]));let open=[],found=0,moves=0,lock=false;
@@ -581,26 +1526,60 @@ function gScramble(){clearT();const A=$('#gArea');
     $('#sk').disabled=true;$('#sb').disabled=true;timers.push(setTimeout(()=>{r++;step()},1200))}};
   draw()};
  step()}
-/* ---------- Cikgu BM ---------- */
-let chatLog=[];
-function offline(q){const t=norm(q).split(' ').filter(w=>w.length>3);let best=null,sc=0;
- unitsOf(S.tahun).forEach(u=>u.n.forEach(n=>{const s=t.filter(w=>norm(n).includes(w)||norm(u.t).includes(w)).length;if(s>sc){sc=s;best={u,n}}}));
- return best?'Topik '+best.u.t+': '+best.n:'Maaf, saya belum dapat menjawab soalan itu sekarang. Cuba tanya tentang topik seperti '+unitsOf(S.tahun).slice(0,3).map(u=>u.t.toLowerCase()).join(', ')+'.'}
-function cikguView(v){
- v.innerHTML='<div class="card"><h2>Cikgu BM</h2><p class="muted small">Tanya tentang tatabahasa, peribahasa, karangan atau bacaan Tahun '+S.tahun+'. Cikgu BM menjawab dengan ayat mudah.</p><div class="chat" id="chat" role="log" aria-live="polite"></div><div class="row" style="margin:8px 0">'+['Apakah kata nama?','Beri contoh peribahasa','Bagaimana menulis perenggan?'].map(s=>'<button class="chip" data-s="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div><div class="row"><input class="ansin" id="cq" maxlength="300" style="flex:1;min-width:200px" aria-label="Soalan anda" placeholder="Tulis soalan anda…"><button class="btn" id="cs">Hantar</button></div></div>';
- const box=$('#chat');const add=(t,me)=>{const d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
- if(!chatLog.length)chatLog.push({role:'assistant',content:'Hai '+(S.nama?S.nama.split(' ')[0]:'murid')+'! Saya Cikgu BM. Apa yang ingin anda tahu?'});
- chatLog.forEach(m=>add(m.content,m.role==='user'));
- const send=async txt=>{txt=txt.trim();if(!txt)return;$('#cq').value='';chatLog.push({role:'user',content:txt});add(txt,true);const b=add('…',false);$('#cs').disabled=true;
-  let out='';
-  if(CAP.sample){try{const instr='Anda Cikgu BM, guru Bahasa Melayu yang mesra untuk murid sekolah kebangsaan Tahun '+S.tahun+' di Malaysia. Jawab dalam Bahasa Melayu mudah, ringkas (paling banyak 6 ayat), beri satu contoh, dan galakkan murid. Hanya jawab soalan berkaitan Bahasa Melayu dan pembelajaran; jika soalan di luar topik, ajak murid kembali kepada Bahasa Melayu. Jangan minta atau simpan maklumat peribadi. Jangan guna Markdown.';
-   const hist=chatLog.slice(-7).slice(chatLog.length>7?0:1);const msgs=hist.map(m=>({role:m.role,content:m.content}));
-   if(!msgs.length||msgs[0].role!=='user')msgs.shift();
-   msgs[0]={role:'user',content:instr+'\n\n'+msgs[0].content};
-   const r=await CAP.sample(msgs,{cache:false,modelTier:'quick',onText:o=>{b.textContent=o.text||'…'}});out=r&&r.text||''}catch(e){out=''}}
-  if(!out)out=offline(txt);b.textContent=out;chatLog.push({role:'assistant',content:out});$('#cs').disabled=false;box.scrollTop=box.scrollHeight};
- $('#cs').onclick=()=>send($('#cq').value);$('#cq').onkeydown=e=>{if(e.key==='Enter')send($('#cq').value)};
- v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>send(b.dataset.s))}
+
+function gTF(){clearT();const A=$('#gArea');const pool=gQs(q=>q.t==='tf');let i=0,sc=0,lives=4;
+ const step=()=>{if(lives<=0||i>=Math.min(12,pool.length))return end();const q=pool[i];
+  A.innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><b>Skor: '+sc+'</b><b>Nyawa: '+'♥'.repeat(lives)+'</b></div><div class="q">'+esc(q.text.replace('Betul atau salah? ',''))+'</div><div class="opts"><button class="opt" data-a="Betul">Betul</button><button class="opt" data-a="Salah">Salah</button></div><div id="fb"></div></div>';
+  A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A.querySelectorAll('.opt').forEach(x=>x.disabled=true);const ok=b.dataset.a===q.ans;rec(q.u,ok);if(ok)sc++;else lives--;$('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul!':'Salah. Jawapan: '+esc(q.ans))+'</div>';timers.push(setTimeout(()=>{i++;step()},900))})};
+ const end=()=>{const st=sc>=10?3:sc>=6?2:sc>=3?1:0;A.innerHTML='<div class="card"><h3>Tamat</h3><div class="q">Skor: '+sc+'</div>'+gdone('Permainan tamat.',st)+'<button class="btn" id="gr">Main lagi</button></div>';$('#gr').onclick=gTF};
+ if(!pool.length){A.innerHTML='<div class="card">Tiada soalan.</div>';return}step()}
+function gPic(){clearT();const A=$('#gArea');const ks=shuf(ART_KEYS).slice(0,8);let i=0,sc=0;
+ const step=()=>{if(i>=ks.length){const st=sc>=8?3:sc>=5?2:1;A.innerHTML='<div class="card"><h3>Selesai</h3><div class="q">'+sc+' / '+ks.length+'</div>'+gdone('Tahniah!',st)+'<button class="btn" id="gr">Main lagi</button></div>';$('#gr').onclick=gPic;return}
+  const k=ks[i];const o=shuf([k,...shuf(ART_KEYS.filter(x=>x!==k)).slice(0,3)]);
+  A.innerHTML='<div class="card"><b>Gambar '+(i+1)+' / '+ks.length+'</b><div class="art">'+artSvg(k,'Gambar',130)+'</div><div class="q">Apakah nama gambar ini?</div><div class="opts">'+o.map(x=>'<button class="opt" data-a="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div><div id="fb"></div></div>';
+  A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A.querySelectorAll('.opt').forEach(x=>x.disabled=true);const ok=b.dataset.a===k;if(ok){sc++;b.classList.add('ok')}else{b.classList.add('no');A.querySelectorAll('.opt').forEach(x=>{if(x.dataset.a===k)x.classList.add('ok')})}timers.push(setTimeout(()=>{i++;step()},900))})};
+ step()}
+function gHang(){clearT();const A=$('#gArea');const ws=[];gamePool().forEach(u=>u.f.forEach(x=>{if(/^[a-z]{4,10}$/.test(x[2]))ws.push({w:x[2],c:x[1].replace('___','_____')})}));
+ const rounds=shuf(ws).slice(0,3);let r=0,won=0;if(!rounds.length){A.innerHTML='<div class="card">Tiada perkataan sesuai.</div>';return}
+ const step=()=>{if(r>=rounds.length){const st=won>=3?3:won>=2?2:1;A.innerHTML='<div class="card"><h3>Selesai</h3><div class="q">'+won+' / '+rounds.length+' betul</div>'+gdone('Tahniah!',st)+'<button class="btn" id="gr">Main lagi</button></div>';$('#gr').onclick=gHang;return}
+  const W=rounds[r];const used=new Set();let miss=0;
+  const draw=()=>{const done=[...W.w].every(c=>used.has(c));const lost=miss>=6;
+   A.innerHTML='<div class="card"><b>Pusingan '+(r+1)+' / '+rounds.length+'</b> · Salah: '+miss+' / 6<div class="q">Petunjuk: '+esc(W.c)+'</div><div>'+[...W.w].map(c=>'<span class="slot">'+((used.has(c)||lost)?esc(c.toUpperCase()):'')+'</span>').join('')+'</div><div class="row" style="margin:10px 0">'+[...'abcdefghijklmnopqrstuvwxyz'].map(c=>'<button class="tile" style="min-width:40px;min-height:40px;font-size:18px" data-c="'+c+'"'+((used.has(c)||done||lost)?' disabled':'')+'>'+c.toUpperCase()+'</button>').join('')+'</div><div id="hm"></div></div>';
+   A.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;used.add(c);if(!W.w.includes(c))miss++;draw()});
+   if(done||lost){if(done)won++;$('#hm').innerHTML='<div class="fb '+(done?'ok':'no')+'">'+(done?'Betul!':'Jawapan: '+esc(W.w))+'</div>';timers.push(setTimeout(()=>{r++;step()},1300))}};
+  draw()};
+ step()}
+function gPair(){clearT();const A=$('#gArea');const prs=shuf(gamePool().flatMap(u=>u.pr.map(p=>[p[1],p[2]]))).slice(0,5);if(prs.length<3){A.innerHTML='<div class="card">Tiada pasangan.</div>';return}
+ const defs=shuf(prs.map((p,i)=>({i,t:p[1]})));let selT=null,done=new Set(),err=0;
+ const draw=()=>{A.innerHTML='<div class="card"><b>Jodoh Pantas</b> · Silap: '+err+'<p class="small muted">Pilih istilah, kemudian pilih maksudnya.</p><div class="grid3" style="grid-template-columns:1fr 1fr"><div>'+prs.map((p,i)=>'<button class="opt" style="width:100%;margin:4px 0'+(done.has(i)?';background:var(--lime)':selT===i?';border-color:var(--teal);background:var(--soft)':'')+'" data-t="'+i+'"'+(done.has(i)?' disabled':'')+'>'+esc(p[0])+'</button>').join('')+'</div><div>'+defs.map(d=>'<button class="opt" style="width:100%;margin:4px 0;font-size:16px'+(done.has(d.i)?';background:var(--lime)':'')+'" data-d="'+d.i+'"'+(done.has(d.i)?' disabled':'')+'>'+esc(d.t)+'</button>').join('')+'</div></div><div id="pm"></div></div>';
+  A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{selT=+b.dataset.t;draw()});
+  A.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(selT===null)return;if(+b.dataset.d===selT){done.add(selT);selT=null}else{err++;selT=null}
+   draw();if(done.size===prs.length){const st=err===0?3:err<=2?2:1;$('#pm').innerHTML=gdone('Semua berpasangan!',st)+'<button class="btn" id="gr">Main lagi</button>';$('#gr').onclick=gPair}})};
+ draw()}
+function gBalloon(){clearT();const A=$('#gArea');const pool=gQs(q=>q.t==='mcq'||q.t==='tf');let i=0,sc=0;const N=Math.min(8,pool.length);
+ const step=()=>{if(i>=N){const st=sc>=7?3:sc>=5?2:sc>=2?1:0;A.innerHTML='<div class="card"><h3>Tamat</h3><div class="q">Skor: '+sc+' / '+N+'</div>'+gdone('Tahniah!',st)+'<button class="btn" id="gr">Main lagi</button></div>';$('#gr').onclick=gBalloon;return}
+  const q=pool[i];let t=8;let over=false;
+  A.innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><b>Belon '+(i+1)+' / '+N+'</b><b>Skor: '+sc+'</b></div><div class="prog"><i id="bt" style="width:100%;background:var(--gold)"></i></div>'+(q.art?'<div class="art">'+artSvg(q.art,'Gambar',90)+'</div>':'')+'<div class="q">'+esc(q.text)+'</div><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">'+q.opts.map((o,k)=>'<button class="opt" style="border-radius:50% 50% 50% 50%/60% 60% 40% 40%;min-height:110px;text-align:center;font-weight:700;background:var(--o'+(k%4+1)+')" data-a="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div><div id="fb"></div></div>';
+  const fin=(ok,msg)=>{if(over)return;over=true;clearT();rec(q.u,ok);if(ok)sc++;A.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.a===q.ans)x.classList.add('ok')});$('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+msg+'</div>';timers.push(setTimeout(()=>{i++;step()},1000))};
+  A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>fin(b.dataset.a===q.ans,b.dataset.a===q.ans?'Pop! Betul!':'Salah. Jawapan: '+esc(q.ans)));
+  timers.push(setInterval(()=>{t-=.25;const e=$('#bt');if(e)e.style.width=Math.max(0,t/8*100)+'%';if(t<=0)fin(false,'Masa tamat. Jawapan: '+esc(q.ans))},250))};
+ if(!N){A.innerHTML='<div class="card">Tiada soalan.</div>';return}step()}
+function gOrder(){clearT();const A=$('#gArea');const ss=[];gamePool().forEach(u=>u.f.forEach(x=>{if(x[1].includes('___')&&x[1].split('___').length===2&&/^[A-Za-z]+$/.test(x[2])){const s=x[1].replace('___',x[2]);const n=s.split(' ').length;if(n>=4&&n<=9&&/^[A-Z]/.test(s)&&/[.?!]$/.test(s))ss.push(s)}}));
+ const rounds=shuf([...new Set(ss)]).slice(0,5);if(!rounds.length){A.innerHTML='<div class="card">Tiada ayat sesuai.</div>';return}let r=0,sc=0;
+ const step=()=>{if(r>=rounds.length){const st=sc>=5?3:sc>=3?2:1;A.innerHTML='<div class="card"><h3>Selesai</h3><div class="q">'+sc+' / '+rounds.length+' betul</div>'+gdone('Tahniah!',st)+'<button class="btn" id="gr">Main lagi</button></div>';$('#gr').onclick=gOrder;return}
+  const S0=rounds[r];const ws=S0.split(' ');let w=shuf(ws.map((x,i)=>({x,i})));let g=0;while(w.map(o=>o.x).join(' ')===S0&&g++<9)w=shuf(w);let pick=[];
+  const draw=()=>{A.innerHTML='<div class="card"><b>Ayat '+(r+1)+' / '+rounds.length+'</b><div class="q" style="min-height:44px;border-bottom:3px solid var(--line)">'+esc(pick.map(o=>o.x).join(' '))+'</div><div class="row" style="margin:10px 0">'+w.map(o=>'<button class="tile" style="padding:6px 12px;font-size:18px" data-i="'+o.i+'"'+(pick.includes(o)?' disabled':'')+'>'+esc(o.x)+'</button>').join('')+'</div><div class="row"><button class="btn sm alt" id="ob">Padam</button><button class="btn sm" id="ok">Semak</button></div><div id="om"></div></div>';
+   A.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{pick.push(w.find(o=>o.i===+b.dataset.i));draw()});
+   $('#ob').onclick=()=>{pick.pop();draw()};
+   $('#ok').onclick=()=>{if(pick.length<ws.length)return;const ok=pick.map(o=>o.x).join(' ')===S0;if(ok)sc++;$('#om').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul!':'Ayat yang betul: '+esc(S0))+'</div>';$('#ok').disabled=true;$('#ob').disabled=true;timers.push(setTimeout(()=>{r++;step()},1500))}};
+  draw()};
+ step()}
+function gRace(){clearT();const A=$('#gArea');const pool=gQs(q=>q.t==='mcq');const N=Math.min(10,pool.length);let i=0,me=0,bot=0;
+ const step=()=>{if(i>=N){const st=me>bot?3:me===bot?2:1;A.innerHTML='<div class="card"><h3>'+(me>bot?'Anda juara!':me===bot?'Seri!':'Lawan menang kali ini')+'</h3><div class="q">Anda: '+me+' · Lawan: '+bot+'</div>'+gdone('Perlumbaan tamat.',st)+'<button class="btn" id="gr">Main lagi</button></div>';$('#gr').onclick=gRace;return}
+  const q=pool[i];
+  A.innerHTML='<div class="card"><b>Soalan '+(i+1)+' / '+N+'</b><div class="small">Anda</div><div class="prog"><i style="width:'+Math.round(100*me/N)+'%"></i></div><div class="small">Lawan</div><div class="prog"><i style="width:'+Math.round(100*bot/N)+'%;background:var(--night)"></i></div>'+(q.art?'<div class="art">'+artSvg(q.art,'Gambar',90)+'</div>':'')+'<div class="q">'+esc(q.text)+'</div><div class="opts">'+q.opts.map(o=>'<button class="opt" data-a="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div><div id="fb"></div></div>';
+  A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{A.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.a===q.ans)x.classList.add('ok')});const ok=b.dataset.a===q.ans;rec(q.u,ok);if(ok)me++;else b.classList.add('no');if(Math.random()<.6)bot++;$('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Pecut!':'Jawapan: '+esc(q.ans))+'</div>';timers.push(setTimeout(()=>{i++;step()},1000))})};
+ if(!N){A.innerHTML='<div class="card">Tiada soalan.</div>';return}step()}
 /* ---------- download ---------- */
 function reportData(rows,title){return {title,date:new Date().toLocaleDateString('ms-MY'),rows}}
 function myRows(){return unitsOf(S.tahun).map(u=>{const r=S.units[u.id]||[0,0];return [u.t,r[0],r[1],r[0]?Math.round(100*r[1]/r[0])+'%':'-']})}
@@ -620,9 +1599,8 @@ function dlMenu(){const g=$('#gate');g.classList.remove('hide');
  $('#dH').onclick=async()=>{const ok=await saveBlob('keputusan_bm_tahun'+S.tahun+'.html',new Blob([reportHtml({title:'Keputusan Pembelajaran Kendiri Bahasa Melayu',cols,rows:myRows()},head)],{type:'text/html'}));$('#dM').textContent=ok?'Fail dihantar.':'Gagal memuat turun.'};
  $('#dP').onclick=async()=>{try{await pdfOut('keputusan_bm_tahun'+S.tahun+'.pdf','Keputusan Pembelajaran Kendiri Bahasa Melayu',head,cols,myRows());$('#dM').textContent='Fail dihantar.'}catch(e){$('#dM').textContent='PDF tidak dapat dijana sekarang. Cuba HTML.'}}}
 /* ---------- start ---------- */
-window.addEventListener('hashchange',render);
 load();applyPal();render();if(!S.nama)openGate();
-(async()=>{CAP.dl=await cap('downloads');CAP.sample=await cap('sample');
+(async()=>{CAP.dl=await cap('downloads');
  CAP.room=await cap('room');if(CAP.room){try{CAP.room.onPeers(l=>{PEERS=Array.isArray(l)?l:Object.values(l||{});drawBar()});setPresence()}catch(e){}}
  })();
 
