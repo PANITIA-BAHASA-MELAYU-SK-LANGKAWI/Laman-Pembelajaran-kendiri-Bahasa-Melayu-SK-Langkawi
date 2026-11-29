@@ -175,7 +175,7 @@ const norm=s=>String(s).toLowerCase().trim().replace(/[.!?,;:]+$/,'').replace(/\
 const LS='bmkendiri_v1';
 let S={nama:'',sekolah:'SK Langkawi, Kuah (KBA6013)',tahun:1,consent:false,bintang:0,a:0,c:0,streak:0,best:0,units:{},sps:{},last:0,pal:'1',mode:'light'};
 let CAP={db:null,user:null,room:null,dl:null,sample:null},UID=null,PEERS=[];
-let MY='';let tab='latihan',timers=[],sel={},run=null;
+const ARAS=['','Aras 1 Mudah','Aras 2 Sederhana','Aras 3 Tinggi'];let pet=null,ua=null;let MY='';let tab='latihan',timers=[],sel={},run=null;
 function clearT(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]}
 async function cap(n){try{return await window.claude.use(n)}catch(e){return null}}
 function load(){try{const j=localStorage.getItem(LS);if(j)Object.assign(S,JSON.parse(j))}catch(e){}}
@@ -183,6 +183,8 @@ function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
  }
 const UN=[];
 function U(y,b,id,t,sp,o){UN.push({y,b,id,t,sp,n:o.n||[],f:o.f||[],p:o.p||[],pr:o.pr||[],k:o.k||[]})}
+const PET=[];
+function P(id,t,txt){const segs=[];let last=0,m;const re=/\[\[(\d):([^\]]+)\]\]/g;while((m=re.exec(txt))){if(m.index>last)segs.push(txt.slice(last,m.index));const o=m[2].split('|');segs.push({a:+m[1],ans:o[0],ds:o.slice(1)});last=re.lastIndex}if(last<txt.length)segs.push(txt.slice(last));PET.push({id,t,segs})}
 const ART={
 kucing:'<circle cx="50" cy="56" r="30" fill="#f4a64a"/><path d="M26 36 L30 12 L46 28Z M74 36 L70 12 L54 28Z" fill="#f4a64a"/><path d="M30 20 L33 30 L40 27Z M70 20 L67 30 L60 27Z" fill="#f7c9a0"/><circle cx="39" cy="52" r="4.5" fill="#222"/><circle cx="61" cy="52" r="4.5" fill="#222"/><path d="M46 62 L54 62 L50 67Z" fill="#d8576b"/><path d="M50 67 Q44 74 38 70 M50 67 Q56 74 62 70" stroke="#222" stroke-width="2" fill="none"/><path d="M20 60 L36 62 M20 68 L36 66 M80 60 L64 62 M80 68 L64 66" stroke="#555" stroke-width="1.5"/>',
 ayam:'<ellipse cx="48" cy="60" rx="28" ry="24" fill="#fff6d6" stroke="#e1c46a" stroke-width="2"/><circle cx="68" cy="36" r="15" fill="#fff6d6" stroke="#e1c46a" stroke-width="2"/><path d="M62 24 Q66 12 70 22 Q74 12 78 24Z" fill="#d93b3b"/><path d="M82 36 L94 40 L82 44Z" fill="#f39a1e"/><circle cx="70" cy="34" r="2.6" fill="#222"/><path d="M26 56 Q14 52 18 40 Q30 44 34 56Z" fill="#e8d28a"/><path d="M42 84 L42 94 M54 84 L54 94 M38 94 L46 94 M50 94 L58 94" stroke="#f39a1e" stroke-width="3"/>',
@@ -1602,42 +1604,592 @@ XS('6.T1',[
 (function(){const RULES=[[/(Antonim|Lawan) bagi perkataan tinggi ialah/,['pendek']]];
 UN.forEach(u=>u.f.forEach(i=>{RULES.forEach(r=>{if(r[0].test(i[1])){i[3]=i[3].split('|').filter(x=>!r[1].includes(x)).join('|')}})}))})();
 
+/* KBAT - soalan aras 3 (Tinggi) */
+(function(){const K=(id,sp,t,a,d)=>{const u=UN.find(x=>x.id===id);if(u)u.f.push([sp,t,a,d,3])};
+K('1.T1',0,'Antara perkataan berikut, yang manakah BUKAN kata nama?','makan','guru|kucing|meja');
+K('1.T2',0,'Antara ayat berikut, yang manakah ayat pasif?','Nasi dimakan oleh Ali.','Ali makan nasi.|Ibu memasak nasi.|Adik minum susu.');
+K('1.T2',1,"Antara perkataan berikut, yang manakah kata adjektif dalam ayat 'Gajah itu sangat besar'?",'besar','gajah|itu|sangat');
+K('1.R1',1,'Mak Cik Siti menjual kuih di pasar. Dia bangun awal setiap pagi untuk membuat kuih. Apakah sifat Mak Cik Siti?','rajin','malas|garang|pemarah');
+K('1.S1',0,'Adik tidak suka membantu ibu kerana malas. Simpulan bahasa yang sesuai ialah ___.','berat tulang','ringan tulang|panjang tangan|kepala batu');
+K('1.M1',0,'Antara perkataan berikut, yang manakah mempunyai tiga suku kata?','kereta','buku|ibu|bola');
+K('1.T3',1,'Antara ayat berikut, yang manakah ayat tanya?','Siapakah nama kawan awak?','Tutup pintu itu.|Wah, cantiknya bunga itu!|Saya suka makan nasi.');
+K('1.W1',0,'Antara ayat berikut, yang manakah ditulis dengan betul?','Ali pergi ke sekolah.','ali pergi ke sekolah.|Ali pergi ke sekolah|Ali Pergi ke sekolah.');
+K('2.T3',3,'Antara ayat berikut, yang manakah ayat perintah?','Tolong tutup pintu itu.','Adik membaca buku.|Siapakah yang menutup pintu?|Wah, besarnya pintu itu!');
+K('2.T2',1,'Ali ingin pergi ke taman ___ hari hujan. Kata tugas yang sesuai ialah ___.','tetapi','dan|di|ke');
+K('2.R1',2,'Pak Ali bangun awal, mandi dan menyiapkan pukat serta bot. Dia pergi ke laut menangkap ikan. Apakah pekerjaan Pak Ali?','nelayan','petani|guru|doktor');
+K('2.S1',0,'Orang yang suka mencuri dikatakan ___.','panjang tangan','ringan tulang|berat mulut|besar kepala');
+K('2.T3',0,'Antara perkataan berikut, yang manakah kata berimbuhan?','berlari','meja|kucing|buku');
+K('2.W1',3,'Antara ayat berikut, yang manakah ejaannya betul?','Saya membaca buku cerita.','Saya membacca buku cerita.|Saya memmbaca buku cerita.|Saya membaca bukku cerita.');
+K('2.M1',1,"Ibu berkata, 'Tolong ambilkan garam di dapur.' Apakah yang perlu anda lakukan?",'mengambil garam di dapur','menutup pintu dapur|menyimpan garam di bilik|memasak nasi');
+K('3.T2',0,'Antara ayat berikut, yang manakah ayat seruan?','Wah, cantiknya pemandangan di sini!','Pemandangan di sini cantik.|Di manakah pemandangan itu?|Ambil gambar pemandangan itu.');
+K('3.S1',0,"Perumpamaan 'bagai anjing dengan kucing' menggambarkan dua orang yang ___.",'selalu bergaduh','sangat rapat|selalu bergurau|suka berkongsi');
+K('3.T1',-1,'Antara perkataan berikut, yang manakah BUKAN kata ganda?','kereta api','buku-buku|kuih-muih|rama-rama');
+K('3.R1',2,'Ketika hujan lebat, Siti memayungi adiknya dan mengajaknya berteduh. Apakah nilai murni yang ditunjukkan Siti?','penyayang','sombong|pemalas|bakhil');
+K('3.M1',2,'Untuk mengetahui tarikh perkhemahan, soalan yang paling sesuai ialah ___.','Bilakah perkhemahan itu diadakan?','Siapakah yang menyertai perkhemahan itu?|Di manakah perkhemahan itu diadakan?|Mengapakah perkhemahan itu penting?');
+K('3.T2',1,'Antara ayat berikut, yang manakah ayat tunggal?','Adik membaca buku cerita.','Adik membaca buku dan kakak menulis surat.|Ali pergi ke sekolah tetapi adiknya tinggal di rumah.|Ibu memasak kerana hari sudah petang.');
+K('4.T3',3,'Antara ayat berikut, yang manakah ayat susunan songsang?','Rajin sungguh murid itu.','Murid itu rajin sungguh.|Murid itu belajar di perpustakaan.|Ibu memasak di dapur.');
+K('4.T2',1,'Antara perkataan berikut, yang manakah kata majmuk mantap?','tandatangan','rumah sakit|ibu bapa|kereta api');
+K('4.T2',2,'Antara kata ganda berikut, yang manakah kata ganda separa?','pepohon','buku-buku|rumah-rumah|kuda-kuda');
+K('4.S1',0,'Peribahasa yang sesuai untuk menasihati murid yang suka bergaduh ialah ___.','bersatu teguh, bercerai roboh','alah bisa tegal biasa|bagai pinang dibelah dua|kecil tapak tangan, nyiru ditadahkan');
+K('4.S1',0,'Murid itu mengulang kaji sedikit demi sedikit setiap hari. Akhirnya dia berjaya. Peribahasa yang sesuai ialah ___.','sedikit-sedikit lama-lama menjadi bukit','alah bisa tegal biasa|bagai aur dengan tebing|bagai pinang dibelah dua');
+K('4.R1',2,'Penduduk kampung membersihkan sungai setiap bulan. Kini sungai itu jernih dan ikan bertambah banyak. Apakah mesej utama petikan itu?','kerjasama dapat memelihara alam sekitar','ikan sangat banyak di sungai|sungai tidak penting|penduduk malas bekerja');
+K('4.W1',4,'Antara ayat berikut, yang manakah ejaan dan tanda bacanya betul?','Pemandu itu memandu kereta dengan berhati-hati.','Pemandu itu memandu kereta dengan berhati hati.|Pemandu itu mamandu kereta dengan berhati-hati.|Pemandu itu memandu kereta dengan berhati-hati');
+K('5.T3',2,'Antara ayat berikut, yang manakah ayat pasif?','Surat itu ditulis oleh Siti.','Siti menulis surat itu.|Siti sedang menulis.|Adik menangis.');
+K('5.T3',0,'Antara ayat berikut, yang manakah ayat majmuk?','Ali membaca buku dan adiknya menonton televisyen.','Ali membaca buku di perpustakaan.|Ibu memasak nasi.|Adik tidur.');
+K('5.T2',1,'Antara perkataan berikut, yang manakah kata majmuk mantap?','suruhanjaya','ibu bapa|kereta api|rumah sakit');
+K('5.R1',3,'Alam sekitar yang bersih menjamin kesihatan. Orang ramai perlu menanam pokok dan tidak membakar sampah. Rumusan petikan itu ialah ___.','kita perlu menjaga alam sekitar','pokok perlu ditebang|sampah perlu dibakar|alam sekitar tidak penting');
+K('5.S1',0,"Peribahasa 'ada ubi ada batas, ada budi ada balas' sesuai digunakan apabila kita ingin ___.",'membalas budi orang','memarahi kawan|menyimpan wang|bermain di padang');
+K('5.W1',3,'Antara berikut, yang manakah salam pembuka surat rasmi?','Tuan,','Ali sayang,|Salam rakan,|Apa khabar kawan,');
+K('5.M1',1,'Kawan anda memberi pendapat yang berbeza daripada anda. Cara yang paling sesuai untuk menyatakan ketidaksetujuan ialah ___.','Saya kurang bersetuju kerana ...','Awak salah!|Diam sahaja lalu pergi.|Awak tidak tahu apa-apa.');
+K('6.T3',3,'Antara ayat berikut, yang manakah ayat susunan songsang?','Indah sungguh pemandangan di pantai itu.','Pemandangan di pantai itu sungguh indah.|Murid itu membaca buku.|Ibu memasak di dapur.');
+K('6.T2',0,'Antara perkataan berikut, yang manakah menggunakan apitan?','kejayaan','berlari|makanan|menulis');
+K('6.T2',1,'Antara perkataan berikut, yang manakah kata majmuk mantap?','kerjasama','ibu bapa|kereta api|rumah sakit');
+K('6.R1',3,'Hutan ditebang secara haram setiap hari. Apakah kesan yang mungkin berlaku pada masa hadapan?','banjir dan kehilangan habitat haiwan','hutan bertambah luas|udara menjadi lebih bersih|haiwan bertambah banyak');
+K('6.R1',1,'Murid yang menyebarkan maklumat tanpa menyemaknya boleh ___.','menyebarkan berita palsu','menjadi lebih bijak|mendapat markah penuh|menjimatkan masa sahaja');
+K('6.M1',3,'Dalam perbahasan, hujah yang paling kukuh ialah hujah yang ___.','disokong fakta dan bukti','disebut dengan lantang sahaja|panjang sahaja|diulang-ulang');
+K('6.S1',0,"Peribahasa 'terlajak perahu boleh diundur, terlajak kata buruk padahnya' menasihati kita supaya ___.",'berhati-hati ketika bercakap','memandu perahu perlahan-lahan|rajin berusaha|menyimpan wang');
+K('6.W1',3,'Antara ayat penutup karangan berikut, yang paling sesuai ialah ___.','Oleh itu, marilah kita sama-sama menjaga kebersihan sekolah.','Pada hari Isnin, saya pergi ke sekolah.|Ibu saya memasak nasi lemak.|Pada suatu hari, ada seorang budak.');
+})();
+
+/* SOALAN BERKONTEKS AYAT (rujukan gaya UASA/UPSA: soalan dalam ayat, bukan teori) */
+(function(){
+const byId=id=>UN.find(u=>u.id===id);
+const add=(id,sp,t,a,ds)=>{const u=byId(id);if(u)u.f.push([sp,t,a,ds.join('|')])};
+const oth=(arr,ans,n)=>shuf(arr.filter(x=>x!==ans)).slice(0,n);
+/* 5. Antonim dan sinonim dalam ayat */
+const AN=[
+['Jalan ke rumah nenek sangat jauh.','jauh','dekat','lebar|tinggi|licin'],['Beg Aminah sangat berat.','berat','ringan','kecil|rendah|panjang'],['Cuaca hari ini panas.','panas','sejuk','kering|cerah|tebal'],['Lantai bilik itu kotor.','kotor','bersih','licin|luas|gelap'],['Bukit itu tinggi.','tinggi','rendah','jauh|lebar|lama'],['Kopi ini pahit.','pahit','manis','masin|pedas|panas'],['Kereta itu bergerak laju.','laju','perlahan','cepat|pantas|kencang'],['Dia seorang yang rajin.','rajin','malas','pandai|jujur|ramah'],['Air sungai itu cetek.','cetek','dalam','jernih|deras|sejuk'],['Kain itu kasar.','kasar','halus','tebal|berat|lebar'],['Dia gembira menerima hadiah.','gembira','sedih','marah|takut|letih'],['Kedai itu buka pada hari Ahad.','buka','tutup','jual|kosong|tinggal'],['Bilik itu terang.','terang','gelap','luas|sempit|bersih'],['Budak itu berani menghadapi masalah.','berani','takut','garang|marah|malu']];
+const AU=[['Sikap jujur penting dalam kehidupan.','jujur','curang','amanah|ikhlas|benar'],['Dia seorang yang kedekut.','kedekut','murah hati','pemalu|rajin|jujur'],['Pakaian itu sudah lusuh.','lusuh','baharu','cantik|kotor|besar'],['Lelaki itu sombong.','sombong','rendah diri','gagah|marah|malas'],['Usaha mereka sia-sia.','sia-sia','berguna','sedikit|lemah|lambat']];
+AN.concat(AU).forEach(([S0,w,a,d])=>{const ds=d.split('|');const lowOK=AN.some(x=>x[0]===S0);
+ const t='"'+S0+'" Antonim bagi "'+w+'" dalam ayat itu ialah ___.';
+ if(lowOK)[['1.R1',1],['2.R1',2],['3.R1',2]].forEach(([id,sp])=>add(id,sp,t,a,ds));
+ [['4.R1',2],['5.R1',1],['6.R1',1]].forEach(([id,sp])=>add(id,sp,t,a,ds))});
+const SN=[
+['Pemandangan di pantai itu cantik.','cantik','indah','kotor|sempit|bising'],['Adik saya pandai membaca.','pandai','bijak','malas|lemah|perlahan'],['Murid itu bergembira di taman.','bergembira','beriang','bersedih|berehat|berlari'],['Kawan baik saya bernama Amir.','kawan','sahabat','musuh|guru|jiran'],['Pelajar itu rajin belajar.','pelajar','murid','guru|doktor|petani'],['Mereka tiba di sekolah pagi tadi.','tiba','sampai','berangkat|pulang|bertolak'],['Ibu menyuruh adik membantu kakak.','membantu','menolong','menyuruh|memarahi|menjerit'],['Kami berjalan dengan laju.','laju','pantas','perlahan|lambat|senyap'],['Harimau itu sangat garang.','garang','bengis','jinak|lembut|manja'],['Dia berasa letih selepas berlari.','letih','penat','segar|gembira|lapar'],['Rumah nenek terletak di kampung.','rumah','kediaman','pejabat|kedai|sekolah']];
+const SU=[['Murid yang bersungguh-sungguh akan berjaya.','bersungguh-sungguh','gigih','malas|lambat|takut'],['Dia termenung memikirkan masalah itu.','termenung','mengelamun','tersenyum|menangis|berlari'],['Ketua kampung disegani penduduk.','disegani','dihormati','dimarahi|dilupai|dihina']];
+SN.concat(SU).forEach(([S0,w,a,d])=>{const ds=d.split('|');const lowOK=SN.some(x=>x[0]===S0);
+ const t='"'+S0+'" Sinonim bagi "'+w+'" dalam ayat itu ialah ___.';
+ if(lowOK)[['2.R1',2],['3.R1',2]].forEach(([id,sp])=>add(id,sp,t,a,ds));
+ [['4.R1',2],['5.R1',1],['6.R1',1]].forEach(([id,sp])=>add(id,sp,t,a,ds))});
+})();
+
+(function(){
+const byId=id=>UN.find(u=>u.id===id);
+const add=(id,sp,t,a,ds)=>{const u=byId(id);if(u)u.f.push([sp,t,a,ds.join('|')])};
+const oth=(arr,ans,n)=>shuf(arr.filter(x=>x!==ans)).slice(0,n);
+/* Simpulan bahasa dalam situasi */
+const SB=[
+['Aminah sentiasa membantu ibu tanpa disuruh. Dia seorang yang ___.','ringan tulang'],
+['Ali tidak mahu membantu ibu mengemas rumah. Dia seorang yang ___.','berat tulang'],
+['Barang kawan-kawan sering hilang kerana Ruslan suka mengambilnya tanpa izin. Ruslan ___.','panjang tangan'],
+['Walaupun dinasihati berkali-kali, Danial tetap tidak mahu mendengar kata. Dia ___.','kepala batu'],
+['Keluarga kami pergi ___ di Pulau Pangkor semasa cuti sekolah.','makan angin'],
+['Tulisan adik seperti ___ sehingga sukar dibaca.','cakar ayam'],
+['Dikejar anjing, Ali membuka ___ menuju ke rumah.','langkah seribu'],
+['Dia tidak berasa bersalah walaupun melakukan kesalahan. Dia memang ___.','muka tembok'],
+['Encik Hamid suka membantu orang miskin. Dia seorang yang ___.','murah hati'],
+['Rakan sekelas mengejek Amin kerana dia tidak pandai bersukan. Dia dikatakan ___.','kaki bangku'],
+['Ahmad berasa ___ kerana dia berjaya menduduki tempat pertama.','besar hati'],
+['Siti berasa ___ apabila kawannya tidak menjemputnya ke majlis itu.','kecil hati'],
+['Orang yang ___ jarang bercakap dan suka berdiam diri.','berat mulut'],
+['Pak Cik Salleh menjadi ___ keluarga kerana dia mencari rezeki untuk mereka.','tulang belakang'],
+['Ibu bapa mengambil anak ___ kerana mereka tidak mempunyai anak sendiri.','angkat'],
+['Dia berasa ___ untuk membantu kawan yang kaya itu kerana sikapnya yang sombong.','berat hati']];
+const SBA=SB.map(x=>x[1]).filter(a=>a!=='angkat'&&a!=='berat hati');
+SB.slice(0,14).forEach(([t,a])=>{
+ [['1.S1',0],['2.S1',0],['3.S1',0],['4.S1',0],['5.S1',0],['6.S1',0]].forEach(([id,sp])=>add(id,sp,t,a,oth(SBA,a,3)))});
+/* Perumpamaan dalam situasi */
+const PU=[
+['Penduduk dan ketua kampung saling memerlukan. Hubungan mereka ___.','bagai aur dengan tebing'],
+['Dua orang jiran itu sentiasa bertengkar. Mereka ___.','bagai anjing dengan kucing'],
+['Setelah berjaya, Ahmad tidak mengingati orang yang pernah membantunya. Dia ___.','bagai kacang lupakan kulit'],
+['Dua beradik kembar itu sangat serupa wajahnya. Mereka ___.','bagai pinang dibelah dua'],
+['Nyawa nelayan yang terkandas di tengah laut itu ___.','bagai telur di hujung tanduk'],
+['Sikap Ali dan Hafiz tidak sehaluan. Mereka ___.','bagai air dengan minyak'],
+['Persahabatan Siti dan Aina sangat rapat. Mereka ___.','bagai isi dengan kuku'],
+['Adik menurut sahaja arahan abangnya tanpa berfikir. Dia ___.','bagai kerbau dicucuk hidung']];
+const PUA=PU.map(x=>x[1]);
+PU.forEach(([t,a])=>[['2.S1',0],['3.S1',0],['4.S1',0],['5.S1',0],['6.S1',0]].forEach(([id,sp])=>add(id,sp,t,a,oth(PUA,a,3))));
+/* Peribahasa dalam situasi */
+const PB=[
+['Penduduk kampung bekerjasama membersihkan surau. Peribahasa yang sesuai ialah ___.','berat sama dipikul, ringan sama dijinjing'],
+['Semasa melawat nenek, Aminah sempat membeli buku di kedai berhampiran. Peribahasa yang sesuai ialah ___.','sambil menyelam minum air'],
+['Walaupun sukar, lama-kelamaan Siti menguasai tulisan jawi kerana sentiasa berlatih. Peribahasa yang sesuai ialah ___.','alah bisa tegal biasa'],
+['Setelah rumahnya dimasuki pencuri, barulah Pak Samad memasang jeriji besi. Peribahasa yang sesuai ialah ___.','sudah terhantuk baru tengadah'],
+['Ali bersopan santun apabila berpindah ke Sabah kerana mengikut adat setempat. Peribahasa yang sesuai ialah ___.','di mana bumi dipijak, di situ langit dijunjung'],
+['Murid itu menabung sedikit demi sedikit dan akhirnya dapat membeli basikal. Peribahasa yang sesuai ialah ___.','sedikit-sedikit, lama-lama menjadi bukit'],
+['Kata-kata yang menyakitkan hati kawan tidak boleh ditarik semula. Peribahasa yang sesuai ialah ___.','terlajak perahu boleh diundur, terlajak kata buruk padahnya'],
+['Rakyat bersatu hati menyelesaikan masalah banjir. Peribahasa yang sesuai ialah ___.','bulat air kerana pembetung, bulat manusia kerana muafakat'],
+['Amin berasa curiga kerana Ali tiba-tiba berbaik hati. Mungkin ada niat tersembunyi. Peribahasa yang sesuai ialah ___.','ada udang di sebalik batu'],
+['Murid yang rajin ke perpustakaan menjadi pandai. Peribahasa yang sesuai ialah ___.','rajin pangkal pandai'],
+['Walaupun badannya kecil, Ana sangat bijak dan berani. Peribahasa yang sesuai ialah ___.','kecil-kecil cili padi'],
+['Dia tidak mengulang kaji lalu gagal dalam ujian dan kini menyesal. Peribahasa yang sesuai ialah ___.','sesal dahulu pendapatan, sesal kemudian tiada berguna'],
+['Pasukan kami menang kerana semua ahli bersatu padu. Peribahasa yang sesuai ialah ___.','bersatu teguh, bercerai roboh'],
+['Ketua pengawas yang dipercayai mencuri wang tabung kelas. Peribahasa yang sesuai ialah ___.','harapkan pagar, pagar makan padi'],
+['Walaupun bergaduh, dua beradik itu berbaik semula. Peribahasa yang sesuai ialah ___.','air dicencang tidak akan putus'],
+['Walaupun terkenal, Dr. Aminah tetap merendah diri. Peribahasa yang sesuai ialah ___.','ikut resmi padi, semakin berisi semakin tunduk'],
+['Ibu bapa mendidik anak dengan nilai murni sejak kecil. Peribahasa yang sesuai ialah ___.','melentur buluh biarlah dari rebungnya'],
+['Walaupun sukar, Faiz tidak berputus asa menyiapkan projeknya. Peribahasa yang sesuai ialah ___.','genggam bara api, biar sampai jadi arang'],
+['Setelah berjaya menjadi kaya, Ahmad tidak lupa menderma kepada orang miskin di kampungnya. Peribahasa yang sesuai ialah ___.','ke hulu memotong, ke hilir menyampaikan']];
+const PBA=PB.map(x=>x[1]).filter(a=>!/ke hulu/.test(a));
+PB.slice(0,18).forEach(([t,a])=>[['4.S1',0],['5.S1',0],['6.S1',0]].forEach(([id,sp])=>add(id,sp,t,a,oth(PBA,a,3))));
+/* Pantun: maksud */
+const PT=[
+['Pisang emas dibawa belayar, / Masak sebiji di atas peti; / Hutang emas boleh dibayar, / Hutang budi dibawa mati.','budi yang diterima sukar dibalas sepenuhnya','emas lebih berharga daripada budi|pisang emas sangat mahal|hutang wang tidak perlu dibayar'],
+['Berakit-rakit ke hulu, / Berenang-renang ke tepian; / Bersakit-sakit dahulu, / Bersenang-senang kemudian.','berusaha bersungguh-sungguh dahulu, kemudian hidup senang','berehat dahulu kemudian bekerja|bersukan setiap hari|berenang di sungai'],
+['Buah cempedak di luar pagar, / Ambil galah tolong jolokkan; / Saya budak baru belajar, / Kalau salah tolong tunjukkan.','meminta orang menegur kesalahan kita','menyuruh orang mengambil buah|menunjukkan kita pandai|menolak teguran'],
+['Pulau Pandan jauh ke tengah, / Gunung Daik bercabang tiga; / Hancur badan dikandung tanah, / Budi baik dikenang juga.','budi baik sentiasa diingati','badan akan hancur dalam tanah sahaja|gunung Daik mempunyai tiga cabang|pulau itu sangat jauh']];
+PT.forEach(([p,a,d])=>[['1.S1',1],['2.S1',1],['3.S1',1],['4.S1',-1],['5.S1',-1],['6.S1',-1]].forEach(([id,sp])=>{
+ if(/^[1-3]/.test(id)&&!/Buah cempedak/.test(p)&&!/Berakit/.test(p))return;
+ add(id,sp,'Baca pantun ini. '+p+' Maksud pantun itu ialah ___.',a,d.split('|'))}));
+/* Seloka / sajak / syair / lagu : aplikasi */
+const SX=[
+['Murid membaca sajak di perhimpunan dengan penghayatan dan intonasi yang betul. Murid itu ___ sajak.','mendeklamasikan','menyanyikan|melukis|menyalin'],
+['Guru mengajar murid melagukan syair dengan irama yang sesuai. Murid itu ___ syair.','melagukan','mendeklamasikan|menyalin|menceritakan'],
+['Setiap rangkap syair mengandungi empat baris yang berakhir dengan bunyi yang sama. Syair itu berima ___.','a-a-a-a','a-b-a-b|a-a-b-b|a-b-c-d'],
+['Sajak "Anak Kecil Main Api" mengajar kita menjaga keselamatan. Sajak ialah puisi ___.','moden','lama|rakyat|asing'],
+['Seloka Pak Kaduk menyindir sikap orang yang tidak berfikir panjang. Seloka ialah puisi ___.','lama','moden|asing|bukan sastera']];
+const SXM=[[['3.S1',2],['4.S1',1],['5.S1',2],['6.S1',1]],[['3.S1',2],['5.S1',1]],[['3.S1',2],['5.S1',1]],[['3.S1',2],['4.S1',1],['5.S1',2]],[['6.S1',1]]];
+SX.forEach(([t,a,d],k)=>SXM[k].forEach(([id,sp])=>add(id,sp,t,a,d.split('|'))));
+})();
+
+/* Petikan pendek + soalan kefahaman (R1) */
+(function(){
+const byId=id=>UN.find(u=>u.id===id);
+const add=(id,sp,t,a,ds)=>{const u=byId(id);if(u)u.f.push([sp,t,a,ds.join('|')])};
+const L1=[
+['Pagi itu, Adam bangun awal. Dia mandi dan memakai baju sekolah. Ibu menyediakan sarapan. Adam makan nasi lemak.',[['Siapakah yang menyediakan sarapan?','Ibu','Adam|Ayah|Guru','s'],['Apakah yang Adam makan?','nasi lemak','roti|bubur|mi','s'],['Apakah yang Adam lakukan sebelum memakai baju sekolah?','mandi','makan|tidur|bermain','s']]],
+['Kucing Mak Cik Rosnah bernama Comot. Comot suka minum susu. Setiap petang, Comot tidur di atas kerusi.',[['Siapakah nama kucing itu?','Comot','Rosnah|Susu|Kerusi','s'],['Apakah yang Comot suka minum?','susu','air|teh|kopi','s'],['Bilakah Comot tidur di atas kerusi?','petang','pagi|malam|tengah hari','s']]],
+['Hari ini hari Sabtu. Siti dan adiknya pergi ke taman. Mereka bermain buaian. Siti sangat gembira.',[['Ke manakah Siti dan adiknya pergi?','taman','pasar|sekolah|kedai','s'],['Apakah yang mereka mainkan?','buaian','bola|layang-layang|basikal','s'],['Bagaimanakah perasaan Siti?','gembira','sedih|marah|takut','t']]],
+['Pak Samad ialah seorang petani. Dia menanam sayur di kebun. Hasil sayur dijual di pasar.',[['Apakah pekerjaan Pak Samad?','petani','nelayan|guru|doktor','s'],['Di manakah Pak Samad menanam sayur?','di kebun','di laut|di sekolah|di pasar','s'],['Di manakah sayur itu dijual?','di pasar','di kebun|di rumah|di sekolah','s']]]];
+const L2=[
+['Pada hari Ahad, keluarga Faiz pergi berkelah di tepi pantai. Ayah membawa tikar dan bakul makanan. Ibu menyediakan sandwic dan air sirap. Faiz dan adiknya mengutip kulit kerang di gigi air. Mereka pulang dengan hati yang riang.',[['Apakah yang ibu sediakan?','sandwic dan air sirap','tikar dan bakul|kulit kerang|nasi dan lauk','s'],['Apakah yang Faiz kutip di tepi pantai?','kulit kerang','sampah|batu|kayu','s'],['Bagaimanakah perasaan mereka ketika pulang?','riang','letih|marah|sedih','t']]],
+['Aina selalu membaca buku di perpustakaan selepas waktu sekolah. Dia meminjam dua buah buku setiap minggu. Kerana rajin membaca, Aina pandai mengarang. Guru sering memuji karangannya.',[['Berapakah buah buku yang Aina pinjam setiap minggu?','dua','satu|tiga|empat','s'],['Mengapakah Aina pandai mengarang?','kerana rajin membaca','kerana suka bermain|kerana dipuji ibu|kerana menonton televisyen','s'],['Apakah sifat Aina?','rajin','malas|sombong|pemarah','t']]],
+['Ketika hujan lebat, jalan di hadapan sekolah digenangi air. Murid-murid menunggu di bilik darjah. Pak Karim, pengawal keselamatan, membawa payung besar untuk mengiringi mereka ke pintu pagar. Ibu bapa memuji tindakannya.',[['Siapakah yang membawa payung besar?','Pak Karim','Ibu bapa|guru besar|murid','s'],['Mengapakah murid menunggu di bilik darjah?','kerana hujan lebat','kerana hari cuti|kerana sakit|kerana mahu bermain','s'],['Apakah sifat Pak Karim?','prihatin','sombong|malas|kedekut','t']]],
+['Nelayan di Kuah turun ke laut setiap subuh. Mereka membawa pukat dan bot kecil. Apabila pulang, ikan dijual di jeti. Hasil jualan digunakan untuk menyara keluarga.',[['Bilakah nelayan turun ke laut?','subuh','tengah hari|petang|malam','s'],['Di manakah ikan dijual?','di jeti','di sekolah|di pasar raya|di rumah','s'],['Mengapakah nelayan menjual ikan?','untuk menyara keluarga','untuk bermain|untuk melancong|untuk membuat bot','t']]],
+['Kampung Sungai Itau mengadakan gotong-royong pada hujung minggu. Orang lelaki memotong rumput. Orang perempuan menyediakan makanan. Kanak-kanak mengutip sampah. Kampung itu menjadi bersih.',[['Siapakah yang memotong rumput?','orang lelaki','orang perempuan|kanak-kanak|guru','s'],['Apakah yang dilakukan oleh kanak-kanak?','mengutip sampah','memotong rumput|menyediakan makanan|membina rumah','s'],['Apakah nilai murni dalam petikan itu?','bekerjasama','berjimat cermat|bersopan santun|bersikap jujur','t']]],
+['Amir terjumpa sebuah dompet di tepi jalan. Dia membuka dompet itu dan melihat kad pengenalan. Amir menyerahkan dompet itu kepada polis. Pemiliknya berterima kasih kepadanya.',[['Apakah yang Amir jumpa di tepi jalan?','dompet','telefon|beg|jam','s'],['Kepada siapakah Amir menyerahkan dompet itu?','polis','guru|ibu|kawan','s'],['Apakah sifat Amir?','jujur','tamak|malas|sombong','t']]]];
+const U=[
+['Sungai Kedah dahulu jernih dan menjadi tempat kanak-kanak mandi. Kini airnya keruh kerana sampah dan sisa kilang dibuang ke dalamnya. Penduduk kampung mengadakan kempen membersihkan sungai setiap bulan. Hasilnya, sungai kembali jernih dan ikan mula kelihatan.',[['Mengapakah air sungai itu menjadi keruh?','kerana sampah dan sisa kilang dibuang ke dalamnya','kerana hujan lebat|kerana banyak ikan|kerana kanak-kanak mandi','s'],['Maksud "keruh" dalam petikan itu ialah ___.','tidak jernih','sangat sejuk|sangat dalam|sangat deras','t'],['Apakah pengajaran petikan itu?','kerjasama dapat memulihkan alam sekitar','sungai tidak penting|kilang perlu ditutup|ikan sukar ditangkap','t']]],
+['Murid zaman kini boleh belajar melalui video dan aplikasi pendidikan. Namun, penggunaan telefon yang terlalu lama menjejaskan kesihatan mata dan mengurangkan masa bersama keluarga. Oleh itu, ibu bapa menetapkan waktu penggunaan telefon.',[['Apakah kesan penggunaan telefon yang terlalu lama?','menjejaskan kesihatan mata','menambah markah|menjimatkan masa|menguatkan badan','s'],['Mengapakah ibu bapa menetapkan waktu penggunaan telefon?','supaya penggunaan telefon terkawal','supaya telefon tidak rosak|supaya anak tidak belajar|supaya telefon dijual','t'],['Apakah idea utama petikan itu?','teknologi bermanfaat jika digunakan dengan terkawal','telefon tidak berguna|ibu bapa perlu membeli telefon|video menjejaskan kesihatan','t']]],
+['Hari Sukan sekolah kami berlangsung dengan meriah. Pasukan Merah memenangi acara lari berganti-ganti selepas Zaid menyerahkan baton dengan pantas. Walaupun Pasukan Biru tewas, mereka tidak berputus asa dan bertepuk tangan memberi sokongan.',[['Pasukan manakah yang menang acara lari berganti-ganti?','Pasukan Merah','Pasukan Biru|Pasukan Hijau|Pasukan Kuning','s'],['Apakah sikap Pasukan Biru setelah tewas?','menerima kekalahan dengan baik','menyalahkan pengadil|meninggalkan padang|berasa marah','t'],['Maksud "meriah" dalam petikan itu ialah ___.','penuh dengan keriangan','sunyi dan sepi|sangat panas|sangat lama','t']]],
+['Danial mempunyai sebuah tabung ayam di biliknya. Setiap hari dia memasukkan lima puluh sen. Setahun kemudian, wangnya cukup untuk membeli beg baharu tanpa meminta daripada ibu bapa.',[['Berapakah wang yang Danial masukkan setiap hari?','lima puluh sen','satu ringgit|lima ringgit|dua puluh sen','s'],['Apakah yang Danial beli dengan wang tabungnya?','beg baharu','basikal|telefon|kasut','s'],['Apakah yang dapat dipelajari daripada petikan itu?','menabung sedikit demi sedikit membawa hasil','wang tidak penting|membeli beg itu mudah|tabung ayam mahal','t']]],
+['Kantin sekolah kami menjual makanan yang sihat seperti buah-buahan dan sayur. Pengusaha kantin tidak menjual minuman bergas kerana tidak baik untuk kesihatan. Guru menggalakkan murid memilih makanan berkhasiat.',[['Mengapakah kantin tidak menjual minuman bergas?','kerana tidak baik untuk kesihatan','kerana mahal|kerana tidak laku|kerana tidak sedap','s'],['Maksud "berkhasiat" ialah ___.','mempunyai kebaikan untuk badan','sangat manis|sangat mahal|sangat pedas','t'],['Apakah tindakan guru dalam petikan itu?','menggalakkan murid memilih makanan sihat','melarang murid makan|menjual makanan|menutup kantin','t']]],
+['Hutan hujan menjadi tempat tinggal pelbagai haiwan dan sumber oksigen kepada manusia. Namun, pembalakan haram menyebabkan banyak pokok ditebang. Jika perkara ini berterusan, banjir dan kehilangan habitat haiwan akan berlaku.',[['Apakah yang menyebabkan banyak pokok ditebang?','pembalakan haram','hujan lebat|kemarau|kebakaran sahaja','s'],['Apakah yang akan berlaku jika pembalakan haram berterusan?','banjir dan kehilangan habitat haiwan','hutan bertambah luas|udara bertambah bersih|haiwan bertambah banyak','t'],['Apakah mesej utama petikan itu?','hutan perlu dipelihara','pokok perlu ditebang|haiwan perlu ditangkap|banjir tidak berbahaya','t']]],
+['Perpustakaan sekolah menyediakan pelbagai bahan bacaan seperti buku cerita, majalah dan ensiklopedia. Murid boleh meminjam dua buah buku selama dua minggu. Murid yang lewat memulangkan buku perlu membayar denda sepuluh sen sehari.',[['Berapakah buku yang boleh dipinjam oleh murid?','dua buah','satu buah|tiga buah|lima buah','s'],['Apakah yang perlu dibayar oleh murid yang lewat memulangkan buku?','denda','yuran|zakat|cukai','s'],['Mengapakah ada peraturan denda di perpustakaan?','supaya murid memulangkan buku tepat pada masanya','supaya perpustakaan mendapat banyak wang|supaya murid tidak membaca|supaya buku tidak dipinjam','t']]],
+['Cikgu Rahmah mengadakan pertandingan pidato di sekolah. Ramai murid takut berdiri di hadapan khalayak. Namun, Hakim berlatih setiap hari di hadapan cermin. Pada hari pertandingan, dia berucap dengan yakin dan memenangi tempat pertama.',[['Bagaimanakah Hakim berlatih?','berlatih setiap hari di hadapan cermin','membaca buku sahaja|bertanya kawan|menonton televisyen','s'],['Apakah yang menyebabkan Hakim menang?','latihan yang berterusan','nasib baik|pertolongan guru|ucapan yang pendek','t'],['Apakah sifat Hakim?','tekun','malas|sombong|pemarah','t']]]];
+L1.forEach(([p,qs])=>qs.forEach(([q,a,d,k])=>add('1.R1',1,p+' '+q,a,d.split('|'))));
+L2.forEach(([p,qs])=>qs.forEach(([q,a,d,k])=>{add('2.R1',k==='s'?1:2,p+' '+q,a,d.split('|'));add('3.R1',k==='s'?1:2,p+' '+q,a,d.split('|'))}));
+U.forEach(([p,qs])=>qs.forEach(([q,a,d,k])=>{const ds=d.split('|');add('4.R1',k==='s'?0:2,p+' '+q,a,ds);add('5.R1',0,p+' '+q,a,ds);add('6.R1',0,p+' '+q,a,ds)}));
+L2.forEach(([p,qs])=>qs.forEach(([q,a,d,k])=>add('4.R1',k==='s'?0:2,p+' '+q,a,d.split('|'))));
+})();
+
+(function(){
+const u=UN.find(x=>x.id==='1.M1');if(!u)return;
+const A=(sp,t,a,d)=>u.f.push([sp,t,a,d]);
+A(1,'Apabila bertemu guru pada waktu pagi, kita berkata "Selamat ___."','pagi','malam|tinggal|jalan');
+A(1,'Sebelum makan, Ali membaca ___.','Bismillah','Alhamdulillah|Assalamualaikum|Terima kasih');
+A(1,'Selepas makan, Siti berkata ___.','Alhamdulillah','Bismillah|Maaf|Selamat pagi');
+A(1,'Apabila ibu memberi hadiah, adik berkata ___.','terima kasih','maaf|tolong|selamat tinggal');
+A(1,'Ali terlanggar kawannya lalu berkata ___.','maaf','terima kasih|selamat pagi|tahniah');
+A(1,'Aminah mahu meminjam pensel. Dia berkata, "___ pinjamkan pensel awak."','Tolong','Maaf|Terima kasih|Tahniah');
+A(1,'Kawan saya mendapat nombor satu dalam kelas. Saya berkata ___.','tahniah','maaf|tolong|selamat malam');
+A(1,'Apabila tiba di rumah, Ali memberi ___ kepada ibu.','salam','tahniah|maaf|hadiah');
+A(1,'Apabila hendak pulang, kita berkata kepada guru, "Selamat ___, cikgu."','tinggal','pagi|datang|makan');
+A(0,'Adik menyebut perkataan "bola" dengan jelas. Perkataan bola mempunyai ___ suku kata.','dua','satu|tiga|empat');
+A(0,'Kakak membaca perkataan "kereta" dengan betul. Perkataan kereta mempunyai ___ suku kata.','tiga','satu|dua|empat');
+A(0,'Ali menyebut perkataan "sekolah" dengan lantang. Perkataan sekolah mempunyai ___ suku kata.','tiga','satu|dua|empat');
+A(0,'Siti menyebut perkataan "ibu" dengan sopan. Perkataan ibu mempunyai ___ suku kata.','dua','satu|tiga|empat');
+A(0,'Guru bertanya, "Siapakah nama awak?" Ayat itu disebut dengan nada ___.','naik','turun|marah|sedih');
+A(0,'Ali berkata, "Saya suka makan nasi." Ayat itu disebut dengan nada ___.','turun','naik|marah|sedih');
+A(0,'Murid menyebut perkataan "kucing" dengan jelas. Suku kata pertama perkataan kucing ialah ___.','ku','cing|kuc|ing');
+A(0,'Murid menyebut perkataan "meja" dengan jelas. Suku kata kedua perkataan meja ialah ___.','ja','me|mej|eja');
+})();
+
+/* SOALAN TERUS (gaya UASA/UPSA): ayat dengan tempat kosong dan 3 pilihan */
+(function(){
+const byId=id=>UN.find(u=>u.id===id);
+const add=(id,sp,t,a,ds)=>{const u=byId(id);if(u)u.f.push([sp,t,a,ds.join('|')])};
+const MAP={
+ nama:[['1.T1',0],['2.T1',0],['3.T1',0],['4.T1',0],['5.T1',0],['6.T1',0]],
+ kerja:[['1.T2',0],['2.T1',1],['3.T1',1],['4.T1',1],['5.T1',1],['6.T1',1]],
+ adj:[['1.T2',1],['2.T2',0],['3.T1',2],['4.T1',2],['5.T1',2],['6.T1',2]],
+ hubung:[['2.T2',1],['3.T1',3],['4.T1',3],['6.T1',3]],
+ sendi:[['1.T3',0],['2.T2',1],['4.T1',3],['6.T1',3]],
+ nafi:[['2.T2',1],['4.T1',3],['6.T1',3]],
+ pemeri:[['5.T1',3],['6.T1',3]],
+ imbuh:[['1.T3',2],['2.T3',0],['3.T1',4],['4.T2',0],['5.T2',0],['6.T2',0]],
+ ganda:[['2.T3',2],['3.T1',6],['4.T2',2],['5.T2',2],['6.T2',2]],
+ majmuk:[['1.T3',3],['2.T3',1],['3.T1',5],['4.T2',1],['5.T2',1],['6.T2',1]],
+ penjodoh:[['2.T1',0],['4.T1',0],['5.T1',0],['6.T1',0]],
+ khas:[['1.T1',0],['2.T1',0],['4.T1',0],['5.T1',0],['6.T1',0]],
+ ganti:[['1.T1',0],['2.T1',0],['4.T1',0],['5.T1',0],['6.T1',0]]};
+const put=(k,t,a,ds)=>(MAP[k]||[]).forEach(([id,sp])=>add(id,sp,t,a,ds));
+/* bingkai: ayat + senarai jawapan sah; pengganggu daripada golongan lain */
+const DN=['meja','kasut','sekolah','bunga','pasar','kerusi','lampu'];
+const DV=['berlari','membaca','menulis','makan','tidur','menyanyi'];
+const DA=['cantik','besar','rajin','sejuk','tinggi','manis'];
+const DT=['kerana','dan','di','tetapi','ke'];
+const pk=(arr,n,ex)=>shuf(arr.filter(x=>!ex.includes(x))).slice(0,n);
+const FN=[['Ali membaca ___ di perpustakaan.',['buku','majalah','komik','novel']],['Ibu memasak ___ di dapur.',['nasi','sayur','ikan','sup']],['Adik minum ___ sebelum tidur.',['susu','air']],['Ayah membeli ___ di kedai.',['roti','gula','garam','beras']],['Nelayan menangkap ___ di laut.',['ikan','udang','ketam','sotong']],['Murid menyapu ___ selepas waktu persekolahan.',['lantai','halaman']],['Datuk menunggang ___ ke kebun.',['basikal','motosikal','kuda']],['Siti memakai ___ ke sekolah.',['kasut','tudung','baju']],['Kami menanam ___ di belakang rumah.',['pokok','sayur','bunga']],['Kakak memotong ___ dengan pisau.',['roti','kek','buah']],['Petani menjual ___ di pasar tani.',['sayur','buah','telur']],['Guru memberi ___ kepada murid yang rajin.',['hadiah','pujian','buku']]];
+FN.forEach(([f,ws])=>ws.forEach(w=>{const ds=[pk(DV,1,[w])[0],pk(DA,1,[w])[0],pk(DT,1,[w])[0]];put('nama',f,w,ds)}));
+const FV=[['Ibu ___ nasi di dapur.',['memasak','menanak']],['Adik ___ buku cerita.',['membaca','membawa','menyimpan']],['Kami ___ lagu kebangsaan di perhimpunan.',['menyanyikan','melagukan']],['Nelayan itu ___ ikan di laut.',['menangkap','menjala']],['Ayah ___ kereta ke pejabat.',['memandu','menaiki']],['Murid itu ___ soalan guru dengan betul.',['menjawab','memahami']],['Kakak ___ baju di ampaian.',['menyidai','menjemur']],['Burung itu ___ di atas pokok.',['terbang','berkicau','bertenggek']],['Bayi itu ___ kerana lapar.',['menangis']],['Pasukan kami ___ di padang setiap petang.',['berlatih','bermain']],['Nenek ___ sayur di kebun.',['menanam','menyiram','memetik']],['Pak Cik itu ___ rumput di tepi jalan.',['memotong','menyabit']]];
+FV.forEach(([f,ws])=>ws.forEach(w=>{const ds=[pk(DN,1,[w])[0],pk(DA,1,[w])[0],pk(DT,1,[w])[0]];put('kerja',f,w,ds)}));
+const FA=[['Gajah itu sangat ___.',['besar','kuat','gemuk','berat']],['Air sungai itu ___.',['jernih','dalam','deras','sejuk']],['Pemandangan di sini sungguh ___.',['indah','cantik','permai']],['Buku itu ___ sekali.',['tebal','menarik','mahal']],['Cuaca hari ini sangat ___.',['panas','sejuk','cerah']],['Ali ialah murid yang ___.',['rajin','pandai','bijak','jujur']],['Kek itu lembut dan ___.',['manis','sedap','enak']],['Lantai bilik itu sangat ___.',['bersih','licin','kotor']],['Anak kucing itu ___ sekali.',['comel','kecil','manja']]];
+FA.forEach(([f,ws])=>ws.forEach(w=>{const ds=[...pk(DN,2,[w]),pk(DT,1,[w])[0]];put('adj',f,w,ds)}));
+/* soalan terus ditulis tangan */
+const D=(k,t,a,d)=>put(k,t,a,d.split('|'));
+D('hubung','Ali suka makan nasi ___ mi.','atau','di|ke|supaya');
+D('hubung','Hari hujan ___ kami tetap ke sekolah.','tetapi','dan|di|supaya');
+D('hubung','Kami belajar dengan rajin ___ lulus peperiksaan.','supaya','di|ke|atau');
+D('hubung','Dia tidak hadir ___ demam.','kerana','kepada|dari|atau');
+D('hubung','Ibu membeli ikan ___ sayur di pasar.','dan','kerana|di|supaya');
+D('hubung','Kami akan berkelah ___ hari tidak hujan.','jika','kepada|dan|di');
+D('sendi','Ibu pergi ___ pasar membeli sayur.','ke','dan|atau|kerana');
+D('sendi','Buku itu ada ___ atas meja.','di','ke|dan|atau');
+D('sendi','Surat itu dihantar ___ nenek di kampung.','kepada','kerana|tetapi|dan');
+D('sendi','Hadiah itu ___ ayah untuk saya.','daripada','kepada|tetapi|dan');
+D('sendi','Ibu menyimpan beras ___ dalam tin.','di','dan|tetapi|kerana');
+D('sendi','Adik berlari ___ pagar sekolah.','hingga','dan|atau|tetapi');
+D('sendi','Hadiah ini ___ murid yang rajin.','untuk','atau|dan|tetapi');
+D('nafi','Ali ___ hadir ke sekolah kerana demam.','tidak','bukan|jangan|ialah');
+D('nafi','Itu ___ buku saya.','bukan','tidak|jangan|telah');
+D('nafi','Dia ___ makan nasi kerana kenyang.','tidak','bukan|ialah|telah');
+D('pemeri','Ayah saya ___ seorang petani.','ialah','telah|sedang|akan');
+D('pemeri','Pemandangan di sini ___ indah.','sungguh','sedang|akan|ialah');
+D('pemeri','Soalan itu ___ sukar.','amat','telah|ialah|akan');
+D('pemeri','Adik ___ makan.','sedang','ialah|sangat|bukan');
+D('pemeri','Kami ___ pergi ke Langkawi minggu depan.','akan','telah|sudah|pernah');
+D('pemeri','Ibu ___ memasak nasi tadi.','telah','akan|sedang|mahu');
+D('pemeri','Dia ___ berenang.','boleh','ialah|sungguh|bukan');
+D('khas','Kami menaiki feri ke ___.','Pulau Langkawi','pulau langkawi|Pulau langkawi|pulau Langkawi');
+D('khas','___ mengajar Bahasa Melayu di kelas kami.','Cikgu Rahmah','cikgu Rahmah|Cikgu rahmah|cikgu rahmah');
+D('khas','Rombongan itu tiba pada hari ___.','Jumaat','jumaat|JUMAAT|jumAat');
+D('khas','Sungai ___ mengalir ke laut.','Kedah','kedah|KEDAH|kEdah');
+D('ganti','Siti ke pasar. ___ membeli sayur.','Dia','Mereka|Kami|Awak');
+D('ganti','Ali dan Amir bermain bola. ___ bermain di padang.','Mereka','Dia|Kami|Awak');
+D('ganti','Saya dan Ali pergi ke sekolah. ___ berjalan kaki.','Kami','Mereka|Dia|Awak');
+D('ganti','Cikgu bertanya, "___ sudah makan?"','Awak','Dia|Mereka|Kami');
+D('penjodoh','Ayah membeli dua ___ ikan.','ekor','buah|batang|helai');
+D('penjodoh','Ibu memotong tiga ___ roti.','keping','ekor|helai|batang');
+D('penjodoh','Ada tiga ___ kereta di halaman rumah.','buah','ekor|helai|batang');
+D('penjodoh','Kakak menyidai sehelai ___.','baju','ekor|batang|buah');
+D('penjodoh','Nenek menanam lima ___ pokok pisang.','batang','ekor|helai|buah');
+D('penjodoh','Ali mempunyai sepasang ___.','kasut','ekor|batang|helai');
+D('ganda','___ sesak di jalan raya.','kereta-kereta','keretapi|rama-rama|kereta api');
+D('ganda','___ bermain di taman.','Kanak-kanak','Kanakkanak|Kanak kanak|Kanak');
+D('ganda','___ di kampung itu sangat cantik.','Rumah-rumah','Rumahrumah|Rumah rumah|Rumah');
+D('ganda','___ itu disusun di atas rak.','Buku-buku','Bukubuku|Buku buku|Buku');
+D('ganda','___ segar dijual di pasar.','Sayur-mayur','Sayursayur|Sayur mayur|Sayurmayur');
+D('ganda','Ibu memasak ___ untuk majlis kenduri.','lauk-pauk','lauk lauk|laukpauk|lauk');
+D('ganda','___ berbaris di padang sekolah.','Murid-murid','Muridmurid|Murid murid|Murid');
+D('majmuk','Kami menaiki ___ ke Kuala Lumpur.','kereta api','keretapi|kereta-api|kereta-kereta');
+D('majmuk','Ayah membaca ___ setiap pagi.','surat khabar','suratkhabar|surat-khabar|surat-surat');
+D('majmuk','Ahli ___ bermesyuarat pada pukul tiga.','jawatankuasa','jawatan kuasa|jawatan-kuasa|jawatan-jawatan');
+D('majmuk','Dia menurunkan ___ di atas borang.','tandatangan','tanda tangan|tanda-tangan|tanda-tanda');
+D('majmuk','Kami bermain ___ di padang.','bola sepak','bolasepak|bola-sepak|bola-bola');
+D('majmuk','Datuk memerlukan ___ untuk bergerak.','kerusi roda','kerusiroda|kerusi-roda|kerusi-kerusi');
+D('majmuk','Kami melihat ___ terbang di langit.','kapal terbang','kapalterbang|kapal-terbang|kapal-kapal');
+D('imbuh','Ali sedang ___ buku cerita.','membaca','baca|bacaan|pembaca');
+D('imbuh','___ yang menang akan mendapat hadiah.','Pemain','Main|Bermain|Permainan');
+D('imbuh','Murid-murid ___ di padang sekolah.','bermain','pemain|permainan|main');
+D('imbuh','___ sekolah perlu dijaga.','Kebersihan','Bersihkan|Membersihkan|Pembersih');
+D('imbuh','Ibu menyediakan ___ untuk kami.','makanan','memakan|dimakan|pemakan');
+D('imbuh','Kami ___ sampah di tepi pantai.','mengutip','kutipan|pengutip|dikutip');
+D('imbuh','Pintu itu ___ oleh guru.','ditutup','menutup|tutup|penutup');
+D('imbuh','Rumah itu ___ oleh pekerja kampung.','dibina','membina|bina|pembina');
+D('imbuh','___ itu sangat menarik.','Pertandingan','Bertanding|Tanding|Penanding');
+})();
+
+/* MUNSYI BAHASA: nota tatabahasa mengikut DSKP (ditulis semula dengan bahasa mudah) */
+const MUN=[
+{id:'nama',t:'Kata Nama',yrs:[1,2,3,4,5,6],
+ sp:{1:'SP 5.1.1',2:'SP 5.1.1',3:'SP 5.1.1',4:'SP 5.1.1',5:'SP 5.1.1',6:'SP 5.1.1'},
+ thp:{1:'Tahun 1: kata nama am, kata nama khas dan kata ganti nama.',2:'Tahun 2: tambah penjodoh bilangan.',3:'Tahun 3: fokus kata nama am.',4:'Tahun 4: kata nama am, khas, ganti nama dan penjodoh bilangan.',5:'Tahun 5: tambah nama panggilan atau gelaran dan kata ganti nama diri tanya.',6:'Tahun 6: gunakan semua jenis kata nama dalam ayat dan perenggan.'},
+ isi:['**Kata nama** ialah perkataan yang menamakan orang, haiwan, benda, tempat atau perkara.','**Kata nama am**: nama umum. Ditulis dengan huruf kecil. Contoh: guru, kucing, meja, sekolah, sungai.','@1,2,4-6|**Kata nama khas**: nama tertentu. Huruf pertama ditulis dengan huruf besar. Contoh: Ali, Langkawi, Sungai Kedah, Jumaat, Cikgu Rahmah.','@1,2,4-6|**Kata ganti nama diri** menggantikan nama orang. Pertama: saya, aku, kami, kita. Kedua: awak, kamu, anda. Ketiga: dia, ia, beliau, mereka.','@5,6|**Kata ganti nama diri tanya**: siapa, apa, mana. Contoh: Siapakah nama awak?','@2,4-6|**Penjodoh bilangan** ialah kata yang hadir selepas angka dan sebelum kata nama. Pilihan bergantung pada jenis benda: ekor (haiwan), buah (benda besar/rumah/buku), batang (benda panjang/pokok), helai (benda nipis seperti kertas, baju), biji (benda kecil dan bulat), orang (manusia).'],
+ contoh:['@2,4-6|**Ali** membeli dua **ekor** ikan di **pasar**.','@1,3|Ali membeli **ikan** di **pasar**.','@1,2,4-6|**Kami** melawat **Pulau Langkawi** pada hari **Ahad**.','Ibu menyidai **baju** di **ampaian**.'],
+ salah:['@1,2,4-6|Menulis nama khas dengan huruf kecil, contohnya "sungai kedah". Yang betul: Sungai Kedah.','@2,4-6|Salah memilih penjodoh bilangan, contohnya "dua buah kucing". Yang betul: dua ekor kucing.'],
+ tip:'Tanya diri: "Adakah ini nama?" Jika nama umum, tulis huruf kecil. Jika nama tertentu, mulakan dengan huruf besar.',
+ uji:[['Ayah membeli tiga ___ ikan.',['ekor','buah','helai'],0,[2,4,5,6]],['Kami melawat ___.',['pulau langkawi','Pulau Langkawi','pulau Langkawi'],1,[1,2,4,5,6]],['Ibu menyapu ___ dengan penyapu.',['lantai','menari','segar'],0,[3]]]},
+{id:'kerja',t:'Kata Kerja',yrs:[1,2,3,4,5,6],
+ sp:{1:'SP 5.1.2',2:'SP 5.1.2',3:'SP 5.1.2',4:'SP 5.1.2',5:'SP 5.1.2',6:'SP 5.1.2'},
+ thp:{1:'Tahun 1: kata kerja aktif transitif dan kata kerja pasif.',2:'Tahun 2: kata kerja aktif transitif dan pasif.',3:'Tahun 3: kata kerja aktif transitif dan tak transitif.',4:'Tahun 4: aktif transitif, aktif tak transitif dan pasif.',5:'Tahun 5: transitif dan tak transitif, serta pasif dalam ayat.',6:'Tahun 6: gunakan pelbagai kata kerja dengan betul dalam teks.'},
+ isi:['**Kata kerja** ialah perkataan yang menyatakan perbuatan atau tindakan.','**Kata kerja aktif transitif** memerlukan objek atau penerima perbuatan. Contoh: Ali **membaca** buku. (buku ialah objek)','@3-6|**Kata kerja aktif tak transitif** tidak memerlukan objek. Contoh: Adik **berlari**. Kakak **menangis**.','@1,2,4-6|**Kata kerja pasif** menekankan benda yang dikenai perbuatan. Biasanya menggunakan di-. Contoh: Buku **dibaca** oleh Ali.','@4-6|Cara menukar aktif kepada pasif: pindahkan objek ke depan, tukar meN- kepada di-, dan letak pelaku selepas oleh.'],
+ contoh:['Ibu **memasak** nasi. (aktif transitif)','@3-6|Burung **terbang** di langit. (aktif tak transitif)','@1,2,4-6|Nasi **dimasak** oleh ibu. (pasif)'],
+ salah:['@1,2,4-6|Menggunakan kata kerja pasif tanpa di-, contohnya "Surat itu menulis oleh Siti". Yang betul: Surat itu ditulis oleh Siti.'],
+ tip:'Selepas kata kerja, tanya "apa?". Jika ada jawapan (buku, nasi), ia transitif. Jika tiada, ia tak transitif.',
+ uji:[['Surat itu ___ oleh Siti.',['ditulis','menulis','tulis'],0,[1,2,4,5,6]],['Adik ___ di padang.',['berlari','dilari','lari-lari'],0,[3,4,5,6]],['Ibu ___ nasi di dapur.',['memasak','dimasak','masak'],0,[1,2,3]]]},
+{id:'adj',t:'Kata Adjektif',yrs:[1,2,3,4,5,6],
+ sp:{1:'SP 5.1.3',2:'SP 5.1.3',3:'SP 5.1.3',4:'SP 5.1.3',5:'SP 5.1.3',6:'SP 5.1.3'},
+ thp:{1:'Tahun 1: kenal dan gunakan kata adjektif.',2:'Tahun 2: sifat, warna, ukuran, bentuk dan waktu.',3:'Tahun 3: termasuk kata adjektif jarak.',4:'Tahun 4: cara, perasaan, pancaindera dan waktu.',5:'Tahun 5: pelbagai kata adjektif.',6:'Tahun 6: pelbagai kata adjektif dalam teks.'},
+ isi:['**Kata adjektif** ialah perkataan yang menerangkan sifat atau keadaan kata nama.','@1,2,5,6|Sifat: rajin, jujur, pandai. Warna: merah, hijau, biru. Ukuran: besar, kecil, panjang, tinggi. Bentuk: bulat, segi empat.','@2,4-6|Waktu: pagi, petang, malam, lewat, awal.','@3,5,6|Jarak: jauh, dekat.','@4-6|Perasaan: gembira, sedih, marah, takut.','@4-6|Pancaindera: manis, pahit, harum, kasar, bising, terang.','@4-6|Cara: laju, perlahan, cermat, dengan teliti.','Adjektif boleh didahului kata penguat seperti **sangat**, **amat**, **sungguh**.'],
+ contoh:['Gajah itu **besar**.','Kek itu **manis** dan **lembut**.','Pemandangan di sini **sungguh indah**.'],
+ salah:['Mengelirukan adjektif dengan kata kerja. Ingat: adjektif menerangkan kata nama, kata kerja menyatakan perbuatan.'],
+ tip:'Cuba letak "sangat" di depan perkataan itu. Jika sesuai (sangat besar, sangat manis), ia kata adjektif.',
+ uji:[['Air sungai itu sangat ___.',['jernih','menulis','kerana'],0],['Kek itu ___ dan manis.',['lembut','meja','di'],0]]},
+{id:'hubung',t:'Kata Hubung',yrs:[2,3,4,5,6],
+ sp:{2:'SP 5.1.4',3:'SP 5.1.4',4:'SP 5.1.4',5:'SP 5.1.4',6:'SP 5.1.4'},
+ thp:{2:'Tahun 2: kata hubung sebagai salah satu kata tugas.',3:'Tahun 3: kata hubung.',4:'Tahun 4: kata hubung, sendi nama dan nafi.',5:'Tahun 5: gunakan kata hubung untuk menggabungkan ayat.',6:'Tahun 6: pelbagai kata hubung.'},
+ isi:['**Kata hubung** menghubungkan perkataan, frasa atau ayat.','**dan** (tambahan): Ali dan Amir bermain bola.','**atau** (pilihan): Awak mahu teh atau kopi?','**tetapi** (pertentangan): Hari hujan tetapi kami tetap ke sekolah.','**kerana** (sebab): Dia tidak hadir kerana demam.','**supaya** (tujuan): Kami belajar rajin supaya lulus.','@4-6|**jika** / **kalau** (syarat): Kami berkelah jika tidak hujan.','@5,6|**apabila**, **semasa**, **selepas**, **sebelum** (masa).'],
+ contoh:['Ibu membeli ikan **dan** sayur.','Dia gembira **kerana** mendapat hadiah.'],
+ salah:['Menggunakan "tetapi" untuk perkara yang tidak bertentangan.'],
+ tip:'Tanya diri: perkataan ini menambah, memilih, menyatakan sebab, atau pertentangan?',
+ uji:[['Ali tidak hadir ___ demam.',['kerana','dan','atau'],0],['Hari hujan ___ kami tetap ke sekolah.',['tetapi','dan','supaya'],0]]},
+{id:'sendi',t:'Kata Sendi Nama',yrs:[1,2,4,6],
+ sp:{1:'SP 5.1.4',2:'SP 5.1.4',3:'SP 5.1.4',4:'SP 5.1.4',5:'SP 5.1.4',6:'SP 5.1.4'},
+ thp:{1:'Tahun 1: kata sendi nama termasuk kata tugas.',2:'Tahun 2: kata sendi nama, arah, tanya, perintah, seru.',3:'Tahun 3: gunakan dalam ayat.',4:'Tahun 4: kata sendi nama dalam ayat.',5:'Tahun 5: gunakan dengan tepat.',6:'Tahun 6: gunakan dengan tepat dalam teks.'},
+ isi:['**Kata sendi nama** hadir di depan kata nama untuk menunjukkan tempat, arah, masa atau penerima.','**di** (tempat): Buku itu di atas meja. Ditulis berasingan.','**ke** (arah): Ibu pergi ke pasar.','**dari** (tempat/asal): Dia datang dari Kedah.','**daripada** (orang/sumber): Hadiah daripada ayah.','**kepada** (penerima): Surat dihantar kepada nenek.','**pada** (waktu/orang): Kami bertolak pada hari Ahad.','@4-6|**untuk**, **bagi**, **dengan**, **hingga**, **sejak**.','Awalan **di-** pada kata kerja ditulis rapat: dibeli, ditulis. Kata sendi **di** ditulis berasingan: di rumah.'],
+ contoh:['Ibu pergi **ke** pasar.','Hadiah itu **daripada** ayah **untuk** saya.','Adik tidur **di** bilik.'],
+ salah:['Menulis "dirumah" untuk tempat. Yang betul: di rumah.','Menggunakan "dari" untuk orang. Yang betul: daripada ayah.'],
+ tip:'Jika selepasnya tempat, guna di (di mana), ke (hendak ke mana), dari (asal tempat).',
+ uji:[['Surat itu dihantar ___ nenek.',['kepada','kerana','tetapi'],0],['Buku itu ada ___ atas meja.',['di','ke','dan'],0]]},
+{id:'tugas2',t:'Kata Arah, Tanya, Perintah dan Seru',yrs:[1,2],
+ sp:{1:'SP 5.1.4',2:'SP 5.1.4',3:'SP 5.1.4'},
+ thp:{1:'Tahun 1: kata perintah, sendi nama, arah dan tanya.',2:'Tahun 2: tambah kata seru.',3:'Tahun 3: gunakan dalam ayat.'},
+ isi:['**Kata arah**: atas, bawah, depan, belakang, kiri, kanan, tengah.','**Kata tanya**: apa, siapa, bila, mana, mengapa, bagaimana, berapa.','**Kata perintah**: tolong, sila, jangan, minta, harap.','@2,3|**Kata seru**: wah, aduh, amboi, alamak, eh, syabas.'],
+ contoh:['Kucing itu tidur di **bawah** meja.','**Siapakah** nama kawan awak?','**Tolong** tutup pintu itu.','@2,3|**Wah**, cantiknya bunga itu!'],
+ salah:['Lupa tanda soal pada akhir ayat tanya.'],
+ tip:'Kata seru biasanya diikuti koma, dan ayatnya berakhir dengan tanda seru.',
+ uji:[['___, indahnya pemandangan di sini!',['Wah','Siapa','Tolong'],0,[2,3]],['___ nama awak?',['Siapakah','Wah','Jangan'],0]]},
+{id:'nafi',t:'Kata Nafi',yrs:[4,6],
+ sp:{4:'SP 5.1.4',5:'SP 5.1.4',6:'SP 5.1.4'},
+ thp:{4:'Tahun 4: kata nafi dalam kata tugas.',5:'Tahun 5: gunakan dengan tepat.',6:'Tahun 6: gunakan dalam pelbagai ayat.'},
+ isi:['**Kata nafi** menidakkan sesuatu. Dua yang utama: **tidak** dan **bukan**.','**tidak** menafikan kata kerja dan kata adjektif. Contoh: Ali tidak hadir. Air itu tidak sejuk.','**bukan** menafikan kata nama. Contoh: Itu bukan buku saya.','@5,6|**jangan** digunakan untuk larangan dalam ayat perintah. Contoh: Jangan buang sampah di sini.'],
+ contoh:['Dia **tidak** makan nasi.','Ini **bukan** pensel saya.'],
+ salah:['Menulis "Dia bukan hadir". Yang betul: Dia tidak hadir.'],
+ tip:'Kata kerja atau adjektif selepasnya? Guna tidak. Kata nama selepasnya? Guna bukan.',
+ uji:[['Ali ___ hadir ke sekolah.',['tidak','bukan','jangan'],0],['Itu ___ buku saya.',['bukan','tidak','jangan'],0]]},
+{id:'pemeri',t:'Kata Pemeri, Penguat dan Bantu',yrs:[5,6],
+ sp:{5:'SP 5.1.4',6:'SP 5.1.4'},
+ thp:{5:'Tahun 5: kata pemeri, kata penguat dan kata bantu.',6:'Tahun 6: termasuk kata penegas.'},
+ isi:['**Kata pemeri**: ialah, adalah. Menghubungkan subjek dengan kata nama. Contoh: Ayah saya ialah seorang petani.','**Kata penguat**: sangat, amat, sungguh, terlalu, agak. Menguatkan kata adjektif. Contoh: Soalan itu amat sukar.','**Kata bantu**: sedang, telah, sudah, akan, boleh, mesti, mahu. Hadir sebelum kata kerja. Contoh: Adik sedang makan. Kami akan pergi.','@6|**Kata penegas** (Tahun 6): -lah, -kah, -tah, pun. Contoh: Dialah juara. Awakkah itu?'],
+ contoh:['Ayah saya **ialah** seorang petani.','Pemandangan itu **sungguh** indah.','Ibu **telah** memasak nasi.'],
+ salah:['Menggunakan "adalah" sebelum kata kerja. Yang betul: Dia sedang makan.'],
+ tip:'Telah/sudah untuk masa lalu, sedang untuk sekarang, akan untuk masa depan.',
+ uji:[['Kami ___ pergi ke Langkawi minggu depan.',['akan','telah','ialah'],0],['Soalan itu ___ sukar.',['amat','sedang','akan'],0]]},
+{id:'imbuhan',t:'Kata Dasar dan Imbuhan',yrs:[1,2,3,4,5,6],
+ sp:{1:'SP 5.2.1',2:'SP 5.2.1',3:'SP 5.2.1',4:'SP 5.2.1',5:'SP 5.2.1',6:'SP 5.2.1'},
+ thp:{1:'Tahun 1: awalan dan akhiran.',2:'Tahun 2: kata dasar, kata tunggal, awalan dan akhiran.',3:'Tahun 3: kata dasar, awalan dan akhiran.',4:'Tahun 4: awalan, akhiran dan apitan.',5:'Tahun 5: tambah sisipan dan apitan mempeR-...-kan.',6:'Tahun 6: pelbagai kata berimbuhan.'},
+ isi:['**Kata dasar** ialah kata asal sebelum diberi imbuhan. Contoh: baca, tulis, lari.','**Imbuhan** ialah huruf atau suku kata yang ditambah pada kata dasar.','**Awalan** di depan: ber- (berlari), me- (membaca), di- (dibaca), pe- (pemain), ter- (terjatuh).','**Akhiran** di belakang: -an (makanan), -kan (tuliskan), -i (hampiri).','@4-6|**Apitan** di depan dan belakang serentak: ke-an (kejayaan), pe-an (pembersihan), per-an (perpustakaan), meN-kan (membersihkan).','@5,6|**Sisipan** di tengah: -el- (telunjuk), -er- (gerigi), -em- (gemetar). Tahun 5 dan 6.','Untuk mencari kata dasar: buang imbuhan. Contoh: kebersihan, buang ke-an, dapat bersih.'],
+ contoh:['Murid **membaca** buku. (kata dasar: baca)','@4-6|**Kejayaan** Aminah membanggakan guru. (kata dasar: jaya, apitan ke-an)','**Makanan** itu sedap. (kata dasar: makan, akhiran -an)'],
+ salah:['@4-6|Menyangka "perpustakaan" berasal daripada "pustaka" ialah awalan. Ia apitan per-an.'],
+ tip:'Tutup bahagian depan dan belakang perkataan sehingga tinggal kata yang boleh berdiri sendiri.',
+ uji:[['___ yang menang akan mendapat hadiah.',['Pemain','Main','Bermain'],0],['Ibu menyediakan ___ untuk kami.',['makanan','memakan','dimakan'],0]]},
+{id:'majmuk',t:'Kata Majmuk',yrs:[1,2,3,4,5,6],
+ sp:{1:'SP 5.2.2',2:'SP 5.2.2',3:'SP 5.2.2',4:'SP 5.2.2',5:'SP 5.2.2',6:'SP 5.2.2'},
+ thp:{1:'Tahun 1: kata majmuk (rangkai kata bebas).',2:'Tahun 2: kata majmuk.',3:'Tahun 3: kata majmuk.',4:'Tahun 4: kata majmuk bebas dan mantap.',5:'Tahun 5: kata majmuk bebas dan mantap.',6:'Tahun 6: pelbagai kata majmuk.'},
+ isi:['**Kata majmuk** ialah gabungan dua kata atau lebih yang membawa satu makna.','**Kata majmuk bebas**: ditulis **berasingan**. Contoh: kereta api, buku teks, rumah sakit, bola sepak, kapal terbang, surat khabar, lampu isyarat.','@4-6|**Kata majmuk mantap**: ditulis **bercantum** sebagai satu perkataan. Contoh: jawatankuasa, tandatangan, kerjasama, suruhanjaya, setiausaha, matahari, warganegara.','Jangan menulis kata majmuk dengan sempang, contohnya "kereta-api".'],
+ contoh:['Ayah menaiki **kereta api** ke Kuala Lumpur.','@4-6|Ahli **jawatankuasa** bermesyuarat di bilik guru.'],
+ salah:['Menulis "keretapi" atau "kereta-api". Yang betul: kereta api.','@4-6|Menulis "tanda tangan". Yang betul: tandatangan.'],
+ tip:'Hafal senarai kata majmuk mantap kerana jumlahnya terhad. Selain itu, tulis berasingan.',
+ uji:[['Ahli ___ bermesyuarat pada pukul tiga.',['jawatankuasa','jawatan kuasa','jawatan-kuasa'],0,[4,5,6]],['Kami menaiki ___ ke Kuala Lumpur.',['kereta api','keretapi','kereta-api'],0]]},
+{id:'ganda',t:'Kata Ganda',yrs:[2,3,4,5,6],
+ sp:{2:'SP 5.2.3',3:'SP 5.2.3',4:'SP 5.2.3',5:'SP 5.2.3',6:'SP 5.2.3'},
+ thp:{2:'Tahun 2: kata ganda.',3:'Tahun 3: kata ganda penuh, separa dan berentak.',4:'Tahun 4: kata ganda penuh dan separa.',5:'Tahun 5: penuh, separa dan berentak.',6:'Tahun 6: pelbagai jenis kata ganda.'},
+ isi:['**Kata ganda** ialah perkataan yang diulang. Ditulis dengan sempang.','**Kata ganda penuh**: seluruh kata diulang. Contoh: murid-murid, buku-buku, kereta-kereta, cepat-cepat. Biasanya menunjukkan banyak.','@3-6|**Kata ganda separa**: sebahagian kata diulang. Contoh: pepohon, tetamu, sesekali.','@3,5,6|**Kata ganda berentak** (berima): diulang dengan bunyi serupa tetapi tidak sama. Contoh: sayur-mayur, kuih-muih, lauk-pauk, gunung-ganang.','Kata ganda tidak ditulis bercantum atau tanpa sempang: bukan "bukubuku" atau "buku buku".'],
+ contoh:['**Kereta-kereta** sesak di jalan raya.','@3,5,6|**Sayur-mayur** segar dijual di pasar.'],
+ salah:['Menulis "murid murid". Yang betul: murid-murid.','Menggunakan "banyak murid-murid". Cukup: murid-murid.'],
+ tip:'Jika bunyi perkataan kedua hampir sama tetapi berbeza sedikit (sayur-mayur), ia berentak.',
+ uji:[['___ sesak di jalan raya.',['kereta-kereta','keretapi','rama-rama'],0],['___ segar dijual di pasar.',['Sayur-mayur','Sayursayur','Sayur mayur'],0,[3,5,6]],['___ berbaris di padang.',['Murid-murid','Muridmurid','Murid murid'],0,[2,4]]]},
+{id:'ayatjenis',t:'Jenis Ayat',yrs:[1,2,3,4,5,6],
+ sp:{1:'SP 5.3.1',2:'SP 5.3.1',3:'SP 5.3.1',4:'SP 5.3.2',5:'SP 5.3.2',6:'SP 5.3.2'},
+ thp:{1:'Tahun 1: penyata, tanya, perintah dan seruan.',2:'Tahun 2: pola ayat, penyata, tanya dan perintah.',3:'Tahun 3: ayat seruan.',4:'Tahun 4: ayat penyata dan ayat tanya.',5:'Tahun 5: ayat seruan dan ayat perintah.',6:'Tahun 6: semua jenis ayat.'},
+ isi:['@1,2,4,6|**Ayat penyata** memberi maklumat. Berakhir dengan noktah (.). Contoh: Adik membaca buku.','@1,2,4,6|**Ayat tanya** meminta jawapan. Menggunakan kata tanya dan berakhir dengan tanda soal (?). Contoh: Siapakah nama awak?','@1,2,5,6|**Ayat perintah** menyuruh atau melarang. Berakhir dengan noktah atau tanda seru. Contoh: Tolong tutup pintu. Jangan membuat bising.','@1,3,5,6|**Ayat seruan** menyatakan perasaan. Bermula dengan kata seru dan berakhir dengan tanda seru (!). Contoh: Wah, cantiknya bunga itu!','@2|**Pola ayat** (Tahun 2): subjek + predikat, contohnya Ali (subjek) + membaca buku (predikat).'],
+ contoh:['@1,2,4,6|Ibu memasak nasi. (penyata)','@1,2,4,6|Di manakah buku saya? (tanya)','@1,2,5,6|Duduk dengan senyap. (perintah)','@1,3,5,6|Amboi, besarnya rumah itu! (seruan)'],
+ salah:['@1,2,4,6|Tidak meletak tanda soal pada ayat tanya.','@1,3,5,6|Menggunakan noktah pada ayat seruan.'],
+ tip:'Lihat perkataan pertama dan tanda baca di hujung. Dua petunjuk itu biasanya cukup.',
+ uji:[['"Wah, cantiknya bunga itu!" ialah ayat ...',['seruan','tanya','penyata'],0,[1,3,5,6]],['"Siapakah nama awak?" ialah ayat ...',['tanya','perintah','seruan'],0,[1,2,4,6]],['"Tolong tutup pintu." ialah ayat ...',['perintah','tanya','penyata'],0,[2,5]]]},
+{id:'ayattm',t:'Ayat Tunggal dan Ayat Majmuk',yrs:[1,2,3,4,5,6],
+ sp:{1:'SP 5.3.2',2:'SP 5.3.2',3:'SP 5.3.2',4:'SP 5.3.1',5:'SP 5.3.1',6:'SP 5.3.1'},
+ thp:{1:'Tahun 1: kenal ayat tunggal dan majmuk.',2:'Tahun 2: ayat dasar, ayat tunggal dan ayat majmuk.',3:'Tahun 3: ayat tunggal.',4:'Tahun 4: ayat tunggal dan majmuk.',5:'Tahun 5: ayat tunggal dan majmuk dengan peluasan subjek dan predikat.',6:'Tahun 6: ayat tunggal dan majmuk dengan peluasan.'},
+ isi:['**Ayat tunggal** mempunyai satu idea, satu subjek dan satu predikat. Contoh: Adik membaca buku.','@1,2,4-6|**Ayat majmuk** terbentuk daripada dua ayat atau lebih yang dihubungkan oleh kata hubung. Contoh: Adik membaca buku dan kakak menulis surat.','@1,2,4-6|Kata hubung biasa: dan, atau, tetapi, kerana, supaya, jika, apabila.','@5,6|**Peluasan** (Tahun 5–6): subjek atau predikat dipanjangkan dengan keterangan. Contoh: Murid Tahun 5 itu membaca buku cerita di perpustakaan sekolah.','@2|**Ayat dasar** (Tahun 2) ialah ayat penyata yang ringkas.'],
+ contoh:['Ibu memasak nasi. (tunggal)','@1,2,4-6|Ibu memasak nasi dan ayah menyiram pokok. (majmuk)'],
+ salah:['Menyangka ayat yang panjang pasti majmuk. Ayat tunggal boleh panjang jika hanya ada satu idea.'],
+ tip:'Cari kata hubung. Jika menghubungkan dua ayat lengkap, ia majmuk.',
+ uji:[['"Adik membaca buku." ialah ayat ...',['tunggal','majmuk','tanya'],0],['"Ali membaca dan Siti menulis." ialah ayat ...',['majmuk','tunggal','seruan'],0,[1,2,4,5,6]],['"Ayam itu makan jagung di halaman." ialah ayat ...',['tunggal','majmuk','tanya'],0,[3]]]},
+{id:'aktifpasif',t:'Ayat Aktif dan Ayat Pasif',yrs:[4,5,6],
+ sp:{4:'SP 5.3.3',5:'SP 5.3.3',6:'SP 5.3.3'},
+ thp:{1:'Tahun 1: kata kerja aktif dan pasif.',2:'Tahun 2: kata kerja aktif dan pasif.',3:'Tahun 3: kata kerja aktif transitif dan tak transitif.',4:'Tahun 4: ayat aktif.',5:'Tahun 5: ayat aktif dan ayat pasif.',6:'Tahun 6: ayat aktif dan ayat pasif.'},
+ isi:['**Ayat aktif**: subjek melakukan perbuatan. Kata kerja menggunakan meN- atau ber-. Contoh: Ibu memasak nasi.','@5,6|**Ayat pasif**: subjek dikenai perbuatan. Kata kerja menggunakan di-. Contoh: Nasi dimasak oleh ibu.','@5,6|Langkah menukar: 1) pindahkan objek (nasi) ke depan, 2) tukar memasak kepada dimasak, 3) tambah oleh, 4) letak pelaku (ibu).','@5,6|Ayat aktif menekankan pelaku. Ayat pasif menekankan benda yang dikenai perbuatan.'],
+ contoh:['Siti menulis surat. (aktif)','@5,6|Surat itu ditulis oleh Siti. (pasif)'],
+ salah:['@5,6|Menulis "Surat ditulis Siti" tanpa oleh dalam ayat rasmi. Gunakan: ditulis oleh Siti.'],
+ tip:'Ayat aktif: pelaku di depan, kata kerja bermula meN- atau ber-. Pasif: nampak di- dan oleh sebelum pelaku.',
+ uji:[['Pintu itu ___ oleh guru.',['ditutup','menutup','tutup'],0,[5,6]],['Ayat pasif ialah ...',['Buku dibaca oleh Ali.','Ali membaca buku.','Ali berlari.'],0,[5,6]],['Ayat aktif ialah ...',['Ali membaca buku.','Buku dibaca oleh Ali.','Siapakah Ali?'],0,[4]]]},
+{id:'songsang',t:'Ayat Susunan Biasa dan Songsang',yrs:[4,5,6],
+ sp:{4:'SP 5.3.4',5:'SP 5.3.4',6:'SP 5.3.4'},
+ thp:{4:'Tahun 4: kenal susunan biasa dan songsang.',5:'Tahun 5: tukar susunan ayat.',6:'Tahun 6: gunakan dalam penulisan.'},
+ isi:['**Susunan biasa**: subjek di depan, predikat di belakang. Contoh: Pemandangan itu sungguh indah.','**Susunan songsang**: predikat di depan, subjek di belakang. Contoh: Sungguh indah pemandangan itu.','Susunan songsang digunakan untuk memberi penekanan pada predikat.','Cara menyongsangkan: pindahkan predikat ke depan.'],
+ contoh:['Murid itu rajin sungguh. (biasa)','Rajin sungguh murid itu. (songsang)'],
+ salah:['Menukar susunan perkataan sehingga maknanya berubah.'],
+ tip:'Tanya "siapa/apa yang diterangkan?". Itu subjek. Jika ia di belakang, ayat itu songsang.',
+ uji:[['Ayat songsang ialah ...',['Indah sungguh pemandangan itu.','Pemandangan itu sungguh indah.','Murid itu membaca buku.'],0],['"Rajin sungguh murid itu." ialah susunan ...',['songsang','biasa','tanya'],0]]}
+];
+
+/* PETIKAN Tahun 1-3. Sintaks: [[aras:jawapan|salah1|salah2]] ; aras 1=Mudah (mengingat dalam petikan), 2=Sederhana (memahami/mengaplikasi), 3=Tinggi (menganalisis/menilai/inferens) */
+P('1.M1','Ali di Sekolah',`Ali ialah murid Tahun 1. Pagi ini guru menyebut perkataan "bola". Ali [[1:mendengar|menyanyi|berlari]] dengan teliti. Perkataan "bola" mempunyai [[2:dua|satu|tiga]] suku kata, iaitu bo dan la. Huruf vokal dalam perkataan "bola" ialah [[2:o dan a|b dan l|b dan a]]. Ali menyebut perkataan itu dengan [[1:jelas|perlahan sekali|kuat sekali]]. Guru memuji Ali kerana sebutannya betul. Ini menunjukkan bahawa mendengar dengan [[3:teliti membantu kita menyebut dengan betul|cepat membuat kita terlupa|kuat membuat kita bising]].`);
+P('1.M1','Siti Memperkenalkan Diri',`Nama saya Siti. Saya murid Tahun 1 di SK Langkawi. Apabila bertemu guru pada waktu pagi, saya berkata "[[1:selamat pagi|selamat malam|selamat tinggal]]". Apabila guru memberi buku, saya mengucapkan "[[2:terima kasih|maaf|tolong]]". Apabila hendak keluar kelas, saya berkata "[[2:boleh saya keluar|saya hendak keluar sekarang|jangan halang saya]]". Saya bercakap dengan sopan kerana [[3:ia menunjukkan saya menghormati orang lain|ia membuat orang takut|ia tidak penting]]. Nama saya ialah [[1:Siti|Sara|Salmah]].`);
+P('1.R1','Kucing Comot',`Ali ada seekor kucing. Nama kucing itu Comot. Comot berwarna [[1:putih|hitam|merah]]. Setiap pagi, Ali memberi [[1:susu|batu|kasut]] kepada Comot. Suku kata ku + cing membentuk perkataan [[2:kucing|kuning|kunci]]. Perkataan "makan" mempunyai [[2:dua|satu|empat]] suku kata. Comot sentiasa menunggu Ali di depan pintu. Hal ini menunjukkan Comot [[3:sayang dan mengenali Ali|takut kepada Ali|tidak suka makan]].`);
+P('1.R1','Pergi ke Pasar',`Ibu pergi ke pasar bersama adik. Ibu membeli ikan, sayur dan [[1:buah|kasut|beg]]. Adik membawa [[1:bakul|payung|buku]] ibu. Perkataan "pasar" bermula dengan huruf [[2:p|a|r]]. Ayat "Ibu membeli ikan." diakhiri dengan tanda [[2:noktah|soal|seru]]. Selepas membeli barang, mereka pulang dengan [[1:gembira|marah|takut]]. Ibu membeli ikan dan sayur kerana [[3:ia mahu memasak untuk keluarga|ia mahu membuangnya|ia mahu menyimpannya di sekolah]].`);
+P('1.W1','Nama Saya',`Nama saya Aminah. Saya ada seorang adik. Nama [[1:adik|ayah|kucing]] saya Amin. Huruf pertama nama orang ditulis dengan huruf [[2:besar|kecil|angka]]. Ayat "Saya suka membaca" mesti diakhiri dengan [[2:noktah|koma|tanda soal]]. Ayat yang betul ialah "[[2:Amin makan nasi.|amin makan nasi|Amin Makan Nasi]]". Apabila menulis, saya menulis dengan kemas supaya [[3:orang lain dapat membacanya dengan jelas|tulisan menjadi comot|cikgu tidak dapat membaca]].`);
+P('1.W1','Hari Sukan',`Hari ini ialah hari sukan sekolah kami. Ramai murid berlari di [[1:padang|dapur|bilik]]. Ali menang dalam acara lari. Ali ialah nama [[2:orang|tempat|haiwan]], jadi huruf pertamanya ditulis dengan huruf besar. Ejaan yang betul bagi perkataan ini ialah "[[2:padang|padag|pandang sahaja]]". Ayat "Siapa yang menang" mesti diakhiri dengan tanda [[2:soal|noktah|seru]]. Semua murid bersorak gembira. Sorakan itu menunjukkan mereka [[3:menghargai usaha Ali|tidak suka sukan|ingin pulang awal]].`);
+P('1.S1','Pantun Budi',`Pantun ialah puisi lama Melayu. Pantun dua kerat ada dua baris. Baris pertama ialah [[1:pembayang|maksud|tajuk]] dan baris kedua ialah maksud. Contoh: "Pisang emas dibawa belayar, masak sebiji di atas peti." Perkataan "buah hati" ialah simpulan bahasa yang bermaksud orang yang [[2:disayangi|dibenci|dilupakan]]. Perkataan "kaki ayam" bermaksud tidak memakai [[2:kasut|baju|topi]]. Lagu "Tepuk Amai-amai" dinyanyikan sambil [[1:bertepuk tangan|tidur|membaca]]. Simpulan bahasa tidak boleh difahami dengan makna [[3:asal setiap perkataan|nasihat guru|gambar sahaja]].`);
+P('1.T1','Di Taman Permainan',`Ali dan Siti bermain di taman. Ali ialah kata nama [[1:khas|am|kerja]] kerana ia nama orang tertentu. Kata nama am pula ialah nama umum seperti [[1:kucing|Siti|Langkawi]]. Perkataan "[[2:Langkawi|pulau|taman]]" ialah kata nama khas kerana ia nama tempat tertentu. Untuk menggantikan nama diri sendiri, kita guna perkataan [[2:saya|dia|mereka]]. Ali membawa [[2:dua ekor|dua buah|dua batang]] kucing. Kata ganti nama "mereka" digunakan untuk [[3:orang ramai selain kita|diri kita sendiri|orang yang kita ajak bercakap]].`);
+P('1.T1','Pasar Tani',`Kakak pergi ke pasar tani di Kuah. Kakak membeli buku dan seekor ikan. Perkataan "buku" ialah kata nama [[1:am|khas|kerja]]. Kuah ialah nama [[1:tempat|haiwan|benda]] yang khas. Untuk menggantikan kakak, kita boleh guna perkataan [[2:dia|saya|kamu]]. Perkataan "ikan" ialah kata nama [[2:am|khas|kerja]] kerana ia nama umum. Kakak menggunakan huruf besar pada perkataan Kuah kerana ia [[3:nama tempat khas|nama haiwan umum|nama benda umum]].`);
+P('1.T2','Adik Bermain Bola',`Adik menendang bola di padang. Perkataan "menendang" ialah kata [[1:kerja|nama|adjektif]]. Bola itu [[1:besar|menendang|padang]]. Perkataan "besar" ialah kata [[2:adjektif|kerja|nama]]. Dalam ayat "Bola ditendang oleh adik", kata kerja pasif ialah [[2:ditendang|adik|bola]]. Perkataan "cantik" ialah kata [[2:adjektif|kerja|nama]]. Kata kerja pasif bermula dengan awalan [[3:di-|ber-|me-]] seperti ditendang.`);
+P('1.T2','Ibu Memasak',`Ibu memasak nasi di dapur. Ibu ialah orang yang [[1:rajin|malas|nakal]]. Perkataan "rajin" ialah kata [[1:adjektif|kerja|nama]]. Perkataan "memasak" ialah kata [[2:kerja|nama|adjektif]]. Bentuk pasif bagi ayat "Ibu memasak nasi" ialah "Nasi [[2:dimasak|memasak|masakan]] oleh ibu". Kata kerja pasif bermula dengan awalan [[2:di-|ber-|me-]]. Dalam ayat "Ayah membaca akhbar", kata kerja aktif transitif ialah "membaca" kerana ia [[3:diikuti oleh objek akhbar|tidak mempunyai objek|menerangkan sifat]].`);
+P('1.T3','Tolong Kemas Bilik',`Ibu berkata, "Sila kemaskan bilik kamu." Ayat itu ialah ayat [[1:perintah|tanya|seruan]]. Ali menjawab, "Baik, ibu." Kemudian Ali bertanya, "[[1:Di mana|Bagaimana|Mengapa]] letak buku ini?" Ayat itu ialah ayat [[2:tanya|penyata|perintah]]. Ali menyimpan buku ke dalam beg dan menyapu lantai. Perkataan "berjalan" mempunyai awalan [[2:ber-|me-|di-]]. Kata majmuk "kereta api" terbentuk daripada kata kereta dan [[2:api|air|angin]]. Ayat "Ali menyapu lantai dan Siti mengelap meja" ialah ayat [[3:majmuk|tunggal|tanya]] kerana ia mengandungi dua ayat yang dihubungkan.`);
+P('1.T3','Hujan Turun',`Hujan turun dengan lebat. Ali membuka payung dan berjalan ke sekolah. Ibu berkata, "Jangan lupa membawa payung." Perkataan "jangan" ialah kata [[1:perintah|tanya|hubung]]. Ali pergi [[1:ke|di|dan]] sekolah dengan basikal. Buku itu ada [[2:di|ke|dan]] atas meja. Perkataan "makanan" mengandungi akhiran [[2:-an|-kan|-i]]. Ayat "Wah, lebatnya hujan!" ialah ayat [[2:seruan|penyata|tanya]]. Dalam ayat "Adik tidur.", ayat itu ialah ayat tunggal kerana [[3:ia hanya mempunyai satu ayat inti|ia sangat panjang|ia mempunyai dua ayat]].`);
+P('2.M1','Meminta Izin',`Murid Tahun 2 sedang belajar di dalam kelas. Siti ingin ke tandas. Dia mengangkat tangan dan berkata, "Cikgu, [[1:boleh saya|saya mahu|beri saya]] ke tandas?" Cikgu membenarkannya. Selepas itu Siti mengucapkan "[[1:terima kasih|maaf|tolong]]". Apabila hendak lalu di hadapan orang, kita mengucapkan "[[2:tumpang lalu|selamat pagi|tahniah]]". Apabila tidak faham, kita [[2:bertanya dengan sopan|menjerit|berdiam diri]]. Cara Siti meminta izin menunjukkan bahawa dia [[3:menghormati guru dan peraturan kelas|tidak mahu belajar|mahu bermain]].`);
+P('2.M1','Berkawan dengan Jiran',`Aminah bertemu jirannya, Pak Cik Samad, di hadapan rumah. Aminah memberi [[1:salam|batu|kasut]] dan Pak Cik Samad menjawabnya. Aminah memanggilnya "pak cik" sebagai panggilan [[1:hormat|kasar|biasa sahaja]]. Pak Cik Samad menyuruh Aminah menyampaikan pesanan kepada ibunya. Aminah perlu [[2:menyampaikan pesanan dengan betul|melupakan pesanan|mengubah pesanan]]. Apabila mendapat kejayaan, kita mengucapkan "[[2:tahniah|maaf|tolong]]". Apabila kita bercakap dengan orang tua menggunakan bahasa yang santun, hal ini [[3:mengeratkan hubungan kejiranan|menyebabkan pergaduhan|menunjukkan kita tidak peduli]].`);
+P('2.R1','Hari Ahad di Perpustakaan',`Pada hari Ahad, Ali dan kakaknya pergi ke perpustakaan. Mereka meminjam tiga buah [[1:buku|bola|payung]]. Ali memilih buku haiwan manakala kakak memilih buku [[1:cerita|masakan|pakaian]]. Antonim bagi perkataan "tebal" ialah [[2:nipis|besar|lebar]]. Sinonim bagi perkataan "pandai" ialah [[2:bijak|malas|nakal]]. Perpustakaan ialah tempat yang [[1:sunyi|bising|panas]], jadi mereka membaca dengan senyap. Ali memulangkan buku tepat pada masanya. Tindakan ini menunjukkan Ali seorang yang [[3:bertanggungjawab|pelupa|pemalas]].`);
+P('2.R1','Kancil dan Buaya',`Pada suatu hari, Sang Kancil ingin menyeberangi sungai. Sungai itu penuh dengan [[1:buaya|ikan emas|itik]]. Kancil berkata, "Aku akan mengira bilangan kamu semua." Buaya-buaya itu berbaris dan Kancil melompat di atas [[1:belakang|perut|ekor sahaja]] mereka. Akhirnya, Kancil sampai di seberang sungai. Perkataan "cerdik" bersinonim dengan [[2:bijak|bodoh|malas]]. Antonim bagi "berani" ialah [[2:takut|kuat|besar]]. Kancil berjaya kerana dia menggunakan [[3:akal fikirannya|kekuatan badannya|wang]]. Pengajaran cerita ini ialah kita harus [[3:berfikir apabila menghadapi masalah|menipu orang lain|tidak percaya kepada sesiapa]].`);
+P('2.W1','Hari Keluarga',`Sekolah kami mengadakan Hari Keluarga pada hari Sabtu. Ramai ibu bapa datang bersama anak mereka. Setiap ayat dalam perenggan mesti berkait dengan [[1:idea|warna|bunyi]] yang sama. Dalam ayat "Murid bermain bola.", subjek ialah [[2:Murid|bermain|bola]]. Predikatnya ialah [[2:bermain bola|Murid|bola sahaja]]. Nama orang, tempat dan hari bermula dengan huruf [[1:besar|kecil|angka]]. Ayat "Mereka pulang dengan gembira." mesti diakhiri dengan [[2:noktah|tanda soal|koma]]. Perenggan yang baik mempunyai ayat topik dan ayat [[3:penyokong yang memberi huraian|tidak berkaitan|kosong]].`);
+P('2.W1','Menulis tentang Haiwan Kesayangan',`Saya memelihara seekor kucing bernama Comot. Comot suka tidur di atas [[1:kerusi|bumbung|pokok]]. Setiap pagi, saya memberinya [[1:susu|batu|kasut]]. Dalam ayat "Saya memelihara kucing.", subjek ialah [[2:Saya|memelihara|kucing]]. Ejaan yang betul ialah "[[2:kucing|kuciing|kucin]]". Selepas menulis perenggan, saya membaca semula karangan saya untuk [[3:memperbaiki kesalahan ejaan dan tanda baca|menambah gambar sahaja|membuang semua ayat]].`);
+P('2.S1','Pantun Nasihat',`Pantun ialah puisi lama Melayu. Pantun empat kerat mempunyai [[1:empat|dua|enam]] baris. Baris pertama dan kedua ialah [[1:pembayang|maksud|tajuk]]. Baris ketiga dan keempat ialah [[2:maksud|pembayang|rima]]. Sajak pula ialah puisi [[2:moden|lama sahaja|asing sahaja]] yang tidak terikat dengan rima tetap. Simpulan bahasa "buah tangan" bermaksud [[2:hadiah yang dibawa pulang|buah yang manis|tangan yang kotor]]. Sang Kancil ialah contoh cerita haiwan, manakala Pak Pandir ialah contoh cerita [[2:jenaka|sejarah|sains]]. Perumpamaan seperti "bagai aur dengan tebing" mengandungi [[3:pengajaran tentang kehidupan|nama tempat|bilangan sahaja]].`);
+P('2.S1','Lagu Rakyat',`Lagu "Rasa Sayang" ialah lagu [[1:rakyat|asing|iklan]]. Lagu kanak-kanak mempunyai lirik yang [[1:mudah|sukar|panjang sekali]]. Semasa menyanyi, kita perlu menyebut lirik dengan [[2:sebutan yang betul|suara yang perlahan sekali|mulut tertutup]]. Simpulan bahasa "kaki ayam" bermaksud [[2:tidak memakai kasut|memakai kasut baharu|kaki yang sakit]]. Bandingan semacam menggunakan kata seperti, bagai, macam atau [[2:umpama|tetapi|kerana]]. Apabila kita menyanyikan lagu rakyat, kita turut [[3:memelihara warisan budaya kita|melupakan budaya kita|mengubah semua lirik]].`);
+P('2.T1','Di Kedai Buku',`Ayah membeli sebuah buku di kedai. Perkataan "buku" ialah kata [[1:nama|kerja|adjektif]]. Perkataan "membeli" ialah kata [[1:kerja|nama|adjektif]]. Penjodoh bilangan bagi "kereta" ialah [[2:buah|ekor|batang]]. Kata ganti nama diri pertama ialah [[2:saya|kamu|dia]]. Ayah menanam [[2:sebatang|seekor|sebuah]] pokok di halaman. Kata nama khas seperti "Langkawi" ditulis dengan huruf besar kerana ia [[3:nama tempat tertentu|nama benda umum|perkataan yang panjang]].`);
+P('2.T1','Kebun Datuk',`Datuk mempunyai sebuah kebun. Datuk menanam pokok pisang dan [[1:menyiram|menyanyi|membaca]] pokok itu setiap petang. Perkataan "menyiram" ialah kata [[1:kerja|nama|adjektif]]. Kata ganti nama diri ketiga ialah [[2:dia|saya|kamu]]. Datuk membawa [[2:dua ekor|dua batang|dua helai]] ayam ke kebun. Perkataan "pokok" ialah kata nama [[2:am|khas|kerja]]. Dalam ayat "Datuk menyiram pokok", kata kerja transitif ialah "menyiram" kerana ia [[3:memerlukan objek pokok|tidak memerlukan objek|menerangkan benda]].`);
+P('2.T2','Hari yang Cerah',`Pagi ini cuaca sungguh cerah. Langit berwarna [[1:biru|merah|hitam]] dan angin bertiup [[1:lembut|kasar|berat]]. Perkataan "cerah" ialah kata [[2:adjektif|kerja|nama]]. Perkataan "pendek" ialah adjektif [[2:ukuran|warna|bentuk]]. Kami pergi ke taman [[2:dengan|dan|tetapi]] gembira. Kata sendi nama "di" digunakan untuk menunjukkan [[2:tempat|masa sahaja|bilangan]]. Kata tanya "bila" digunakan untuk bertanya tentang [[3:masa|orang|tempat]] kerana ia memerlukan jawapan waktu.`);
+P('2.T2','Pergi ke Sekolah',`Setiap pagi, Siti pergi ke sekolah dengan berjalan kaki. Dia ke sekolah [[1:pada|kerana|supaya]] pukul tujuh. Siti pergi [[1:ke|di|dan]] sekolah. Beg Siti [[2:berat|menyanyi|membaca]] kerana banyak buku. Perkataan "merah jambu" ialah adjektif [[2:warna|ukuran|bentuk]]. Kata tanya "siapa" digunakan untuk bertanya tentang [[2:orang|tempat|masa]]. Kata hubung "kerana" digunakan untuk menyatakan [[3:sebab|tempat|bilangan]]. Siti tidak lewat ke sekolah kerana dia [[3:bangun awal|tidur lewat|bermain dahulu]].`);
+P('2.T3','Rumah Kami',`Kami tinggal di sebuah rumah di kampung. Kata dasar bagi "bacaan" ialah [[1:baca|bacaan|bacar]]. Awalan ber- pada kata dasar "lari" membentuk [[1:berlari|melari|larian]]. Akhiran -an pada kata dasar "tulis" membentuk [[2:tulisan|menulis|ditulis]]. Kata ganda bagi "rumah" ialah [[2:rumah-rumah|rumah rumah|rumahan]]. Gabungan "kereta" dan "api" membentuk kata majmuk [[2:kereta api|kerata api|api kereta]]. Ayat "Adik membaca buku" mempunyai subjek "Adik" dan predikat [[3:membaca buku|adik membaca|buku sahaja]].`);
+P('2.T3','Pak Samad di Pasar',`Pak Samad pergi ke pasar membeli sayur-sayuran. Kata dasar bagi "membeli" ialah [[1:beli|membel|belian]]. Awalan di- membentuk kata kerja [[1:pasif|aktif|nama]] seperti "dibeli". Kata ganda penuh bagi "kawan" ialah [[2:kawan-kawan|kawankawan|kawan kawan]]. Gabungan "buku" dan "teks" membentuk kata majmuk [[2:buku teks|teks buku|bukuteks]]. Dalam ayat "Pak Samad membeli sayur", predikat ialah [[3:membeli sayur|Pak Samad|sayur]] kerana ia menerangkan perbuatan subjek.`);
+P('3.M1','Bertanya dengan Sopan',`Murid Tahun 3 belajar bersoal jawab. Soalan "Mengapakah kamu lewat?" bertanya tentang [[1:sebab|orang|tempat]]. Soalan "Siapakah yang mengajar kamu?" bertanya tentang [[1:orang|masa|sebab]]. Soalan "Apakah warna bendera Malaysia?" ialah soalan [[2:bertumpu|bercapah|bertulis]] kerana jawapannya hanya satu. Soalan "Apakah yang boleh kita lakukan untuk menjaga kebersihan?" ialah soalan [[2:bercapah|bertumpu|salah]] kerana jawapannya pelbagai. Soalan bercapah sesuai digunakan apabila [[3:kita mahu murid berfikir dan memberi pelbagai idea|kita mahu jawapan satu perkataan|kita tidak mahu murid menjawab]].`);
+P('3.M1','Bercerita di Hadapan Kelas',`Hari ini giliran Aminah bercerita di hadapan kelas. Dia bercerita dengan sebutan yang [[1:jelas|perlahan sekali|kabur]]. Dia memandang [[1:rakan-rakannya|siling|lantai sahaja]] semasa bercerita. Apabila hendak lalu di hadapan orang, kita berkata "[[2:tumpang lalu|selamat petang|tahniah]]". Ayat penyata biasanya disebut dengan nada [[2:turun|naik sangat|menjerit]] di hujung ayat. Rakan-rakan Aminah memberi perhatian kerana [[3:cerita itu menarik dan disampaikan dengan intonasi yang baik|cerita itu sangat panjang|mereka mahu pulang]].`);
+P('3.R1','Menjaga Kebersihan Sekolah',`Sekolah kami sentiasa bersih. Setiap pagi, murid bergotong-royong membersihkan [[1:kelas|kedai|bengkel kereta]]. Pengawas mengingatkan murid supaya membuang sampah ke dalam [[1:tong sampah|beg|laci]]. Sinonim bagi perkataan "bersih" ialah [[2:suci|kotor|comot]]. Antonim bagi perkataan "kotor" ialah [[2:bersih|comot|busuk]]. Label pada papan tanda "Jagalah kebersihan" memberi [[2:peringatan|hukuman|hadiah]] kepada murid. Kebersihan sekolah penting kerana [[3:persekitaran bersih menjadikan kita sihat dan selesa|sekolah kelihatan kecil|guru mudah marah]]. Daripada petikan ini, kita belajar bahawa kebersihan ialah [[3:tanggungjawab bersama|tugas guru sahaja|tugas tukang sapu sahaja]].`);
+P('3.R1','Pulau Langkawi',`Langkawi ialah sebuah pulau di negeri Kedah. Ramai pelancong datang ke Langkawi untuk melihat [[1:pantai|gunung berapi|salji]]. Terdapat juga kereta kabel yang membawa pelancong ke atas [[1:Gunung Mat Cincang|Gunung Tahan|Gunung Jerai]]. Sinonim bagi perkataan "indah" ialah [[2:cantik|buruk|kotor]]. Antonim bagi perkataan "ramai" ialah [[2:sedikit|banyak|sesak]]. Pelancong memberikan pendapatan kepada penduduk setempat. Hal ini menunjukkan pelancongan [[3:membantu ekonomi penduduk|menyusahkan penduduk|tidak berguna]]. Jika kita membuang sampah di pantai, kesannya ialah [[3:pantai menjadi kotor dan pelancong berkurang|pantai menjadi bersih|ikan bertambah]].`);
+P('3.W1','Karangan Hari Guru',`Hari Guru disambut pada [[1:16 Mei|31 Ogos|25 Disember]] setiap tahun. Murid membawa hadiah dan kad ucapan untuk guru. Dalam karangan, ayat pertama sesuatu perenggan dinamakan ayat [[1:topik|penyokong|noktah]]. Perkataan "di" dalam "di sekolah" ditulis [[2:berasingan|rapat|tersambung]]. Perkataan "di" dalam "dibaca" ditulis [[2:rapat|berasingan|dengan sempang]]. Ayat penyokong memberi [[2:huraian|tajuk|nama]] kepada ayat topik. Kad ucapan ditulis dengan bahasa yang [[3:santun dan ikhlas|kasar dan marah|pendek tanpa makna]] kerana ia menghargai jasa guru.`);
+P('3.W1','Hari Sukan Sekolah',`Sekolah kami mengadakan hari sukan pada bulan Mac. Ramai murid [[1:berlari|tidur|memasak]] di padang. Setiap karangan mesti mempunyai permulaan, [[1:perkembangan|nyanyian|gambar]] dan penutup. Ejaan yang betul ialah "[[2:kejohanan|kejohonan|kejohanan sahaja]]". Ayat "Siapakah yang menang" diakhiri dengan tanda [[2:soal|noktah|seru]]. Perkataan "di" dalam "di padang" ditulis [[2:berasingan|rapat|dengan huruf besar]]. Apabila menulis karangan, kita perlu menyemak semula supaya [[3:kesalahan dapat diperbaiki|karangan menjadi pendek|tulisan menjadi comot]].`);
+P('3.S1','Syair dan Pantun',`Pantun ialah puisi lama yang terdiri daripada pembayang dan [[1:maksud|tajuk|bait]]. Syair pula mempunyai empat baris dalam satu rangkap dan biasanya [[1:dilagukan|dilukis|dimasak]]. Sajak ialah puisi moden yang tidak terikat dengan [[2:rima tetap|tajuk|huruf besar]]. Simpulan bahasa "cakar ayam" bermaksud tulisan yang [[2:buruk|cantik|kemas]]. Bandingan semacam seperti "putih seperti kapas" menggunakan kata [[2:seperti|dan|atau]]. Lagu rakyat seperti "Rasa Sayang" diwarisi sejak [[1:zaman dahulu|semalam|tahun lepas]]. Syair sering digunakan untuk [[3:menyampaikan cerita atau nasihat|menghitung wang|membeli barang]].`);
+P('3.S1','Simpulan Bahasa dalam Cerita',`Ali ialah anak emas keluarganya. Dia sangat disayangi. Kakaknya pula "kaki bangku" kerana [[1:tidak pandai bersukan|pandai bersukan|suka makan]]. Apabila ibu memberi hadiah, ibu berkata, "Ini buah tangan untuk kamu." Buah tangan bermaksud [[2:hadiah yang dibawa pulang|buah yang manis|tangan yang kotor]]. Perumpamaan "bagai aur dengan tebing" bermaksud saling [[2:bergantung|bergaduh|melupakan]]. Ali tidak mahu menjadi [[2:berat tulang|rajin|ringan tulang]] kerana berat tulang bermaksud malas. Sikap rajin lebih baik kerana [[3:orang rajin akan berjaya|orang malas disayangi|kerja boleh ditinggalkan]].`);
+P('3.T1','Bandar Kuah',`Kuah ialah bandar utama di Langkawi. Perkataan "Kuah" ialah kata nama [[1:khas|am|kerja]]. Kata kerja transitif ialah kata kerja yang [[1:memerlukan objek|tidak memerlukan objek|menerangkan benda]]. Dalam ayat "Murid menulis karangan", kata kerja ialah [[2:menulis|murid|karangan]]. Perkataan "tinggi" ialah kata adjektif [[2:ukuran|warna|rasa]]. Kata ganda "anak-anak" ialah kata ganda [[2:penuh|berima|berentak]]. Kata ganda "sayur-mayur" ialah kata ganda [[3:berima|penuh|separa]] kerana bunyi akhirnya hampir sama.`);
+P('3.T1','Di Tepi Pantai',`Kanak-kanak bermain di tepi pantai. Perkataan "bermain" mengandungi awalan [[1:ber-|me-|di-]]. Kata dasar bagi "bermain" ialah [[1:main|ber|bermai]]. Kata majmuk "kapal terbang" ialah gabungan kapal dan [[2:terbang|laut|layar]]. Perkataan "pemandu" mengandungi awalan [[2:pe-|me-|ber-]]. Kata ganda "burung-burung" menunjukkan [[2:banyak burung|satu burung|tiada burung]]. Kata dasar bagi "pemandu" ialah [[3:pandu|mandu|pemand]] kerana awalan pe- dibuang.`);
+P('3.T2','Pagi di Sekolah',`Pagi ini murid berbaris di perhimpunan. Ayat "Wah, ramainya murid di sini!" ialah ayat [[1:seruan|tunggal|tanya]]. Ayat "Aduhai, cantiknya pemandangan itu!" ialah ayat [[1:seruan|tunggal|majmuk]]. Dalam ayat tunggal "Murid berbaris di perhimpunan.", subjek ialah [[2:Murid|berbaris|perhimpunan]]. Predikat bagi ayat itu ialah [[2:berbaris di perhimpunan|Murid|perhimpunan]]. Ayat seruan biasanya diakhiri dengan tanda [[2:seru|soal|noktah]]. Ayat tunggal mempunyai [[3:satu subjek dan satu predikat|dua subjek|tiga predikat]] sahaja.`);
+P('3.T2','Pasar Malam',`Ibu pergi ke pasar malam. Subjek dalam ayat "Ibu membeli ikan." ialah [[1:Ibu|membeli|ikan]]. Predikat ialah [[1:membeli ikan|Ibu|ikan sahaja]]. Ayat "Amboi, murahnya harga ikan itu!" ialah ayat [[2:seruan|tunggal|majmuk]]. Ayat "Ibu membeli ikan." ialah ayat [[2:tunggal|seruan|majmuk]]. Ayat "Wah, segarnya ikan ini!" mesti diakhiri dengan tanda [[2:seru|soal|noktah]]. Perkataan "wah" dan "amboi" dalam ayat seruan digunakan untuk [[3:menyatakan perasaan|menyatakan pertanyaan|menyatakan perintah]].`);
+
+/* PETIKAN Tahun 4-6 */
+P('4.M1','Bercerita Tentang Cuti Sekolah',`Semasa cuti sekolah, Amir pergi ke rumah datuknya di Kuah. Dia menceritakan pengalamannya di hadapan kelas. Amir memulakan ceritanya dengan salam dan [[1:mengucapkan terima kasih|menjerit kuat|berdiam diri]] kepada guru. Dia bercerita dengan nada yang [[1:jelas|kabur|perlahan sekali]]. Apabila ditanya, "Bagaimanakah kamu pergi ke sana?", Amir menjawab dengan sopan. Ayat itu ialah ayat [[2:tanya|penyata|perintah]]. Situasi berucap di perhimpunan ialah situasi [[2:formal|tidak formal|santai]]. Rakan-rakan Amir ketawa kerana cerita itu [[3:disampaikan dengan intonasi dan gaya yang menarik|sangat sedih|terlalu panjang]].`);
+P('4.M1','Menyampaikan Pesanan',`Ibu meminta Aminah menyampaikan pesanan kepada Pak Cik Hamid. Aminah mendengar pesanan itu dengan [[1:teliti|cuai|sambil bermain]]. Dia kemudian berjalan ke rumah Pak Cik Hamid. Aminah memberi salam dan menyampaikan pesanan dengan [[1:sopan|kasar|tergesa-gesa]]. Apabila hendak lalu di hadapan orang tua, dia berkata "[[2:tumpang lalu|selamat petang|tahniah]]". Bercakap dengan kawan di rumah ialah situasi [[2:tidak formal|formal|rasmi]]. Pak Cik Hamid memuji Aminah. Pujian ini menunjukkan bahawa [[3:menyampaikan pesanan dengan tepat ialah tanggungjawab|pesanan tidak penting|orang tua suka marah]].`);
+P('4.R1','Gotong-royong di Kampung',`Setiap hujung bulan, penduduk Kampung Padang Matsirat mengadakan gotong-royong. Mereka membersihkan [[1:parit|bilik darjah|pasar raya]] dan memotong rumput di tepi jalan. Ketua kampung menyediakan [[1:minuman|buku|kasut]] untuk semua orang. Perkataan "gotong-royong" bermaksud bekerja secara [[2:beramai-ramai|bersendirian|bergilir sahaja]]. Antonim bagi perkataan "bersih" ialah [[2:kotor|cantik|harum]]. Sinonim bagi perkataan "ramai" ialah [[2:banyak|sedikit|kosong]]. Akibat gotong-royong, kampung menjadi bersih dan [[3:penduduk lebih sihat serta bersatu padu|nyamuk bertambah|penduduk berpindah]]. Mesej utama petikan ini ialah [[3:kerjasama membawa kebaikan bersama|kerja tidak perlu dilakukan|kebersihan tidak penting]].`);
+P('4.R1','Sang Kancil dan Harimau',`Pada suatu hari, Sang Kancil terserempak dengan seekor harimau yang lapar. Harimau itu mahu memakan Kancil. Kancil berkata, "Aku sedang menjaga [[1:raja|labu|batu]] ini." Harimau terkejut dan melarikan diri. Perkataan "cerdik" bersinonim dengan [[2:bijak|bodoh|malas]]. Perkataan "lapar" berantonim dengan [[2:kenyang|haus|letih]]. Dalam cerita ini, Kancil digambarkan sebagai watak yang [[3:bijak menyelamatkan diri|jahat dan kejam|lemah dan takut]]. Nilai murni yang dipelajari ialah [[3:berfikir dengan tenang ketika menghadapi bahaya|sombong dengan kepandaian|menipu orang untuk keuntungan]].`);
+P('4.W1','Karangan: Hari Kantin',`Sekolah kami mengadakan Hari Kantin pada hari Jumaat. Murid membawa [[1:wang|buku latihan|kasut]] untuk membeli makanan. Sebuah karangan yang baik mempunyai permulaan, [[1:perkembangan|nyanyian|lukisan]] dan penutup. Perkataan "di" dalam "dibeli" ditulis [[2:rapat|berasingan|dengan sempang]]. Perkataan "di" dalam "di kantin" ditulis [[2:berasingan|rapat|dengan huruf besar]]. Ayat "Mereka membeli nasi lemak" diakhiri dengan tanda [[2:noktah|soal|seru]]. Dalam penulisan imaginatif, kita boleh menggunakan peribahasa untuk [[3:menjadikan karangan lebih menarik|memanjangkan karangan sahaja|mengurangkan isi]].`);
+P('4.W1','Menulis Perenggan tentang Sungai',`Sungai di kampung kami semakin kotor. Penduduk membuang sampah ke dalam sungai. Ayat topik ialah ayat yang mengandungi [[1:idea utama|ayat penyokong|tajuk karangan sahaja]]. Ayat penyokong memberi [[1:huraian|nama|bilangan]] kepada ayat topik. Perkataan "pencemaran" mengandungi apitan [[2:pen-an|ber-an|me-kan]]. Ejaan yang betul ialah "[[2:sungai|sunggai|sungay]]". Penulis menyimpulkan bahawa sungai yang kotor [[3:merbahayakan kesihatan penduduk|menarik lebih banyak ikan|menjadikan air bersih]]. Penutup karangan hendaklah [[3:merumuskan isi dan memberi nasihat|mengulang semua ayat|memperkenalkan idea baharu sahaja]].`);
+P('4.S1','Peribahasa dan Sajak',`Peribahasa "alah bisa tegal biasa" bermaksud sesuatu yang [[1:sukar menjadi mudah apabila sudah biasa|mudah menjadi sukar|tidak boleh dilakukan]]. Peribahasa "sehari selembar benang, lama-lama menjadi kain" bermaksud usaha [[1:sedikit demi sedikit akhirnya berjaya|besar terus berjaya|tidak berguna]]. Sajak ialah puisi [[2:moden|lama sahaja|asing sahaja]] yang tidak terikat dengan rima tetap. Lagu kebangsaan dinyanyikan dengan penuh [[2:semangat patriotik|gurauan|kebosanan]]. Dalam tulisan jawi, huruf ب disebut [[2:ba|alif|nun]]. Orang yang berpegang kepada peribahasa "bersatu teguh, bercerai roboh" akan [[3:mengutamakan perpaduan|mengutamakan diri sendiri|menjauhi orang lain]].`);
+P('4.S1','Seni Tulisan Jawi',`Tulisan jawi ditulis dari [[1:kanan ke kiri|kiri ke kanan|atas ke bawah]]. Huruf jawi tunggal ialah huruf yang ditulis [[1:berasingan|bersambung sahaja|terbalik]]. Huruf ا disebut [[2:alif|ba|jim]]. Simpulan bahasa "ringan tulang" bermaksud [[2:rajin|malas|sakit]]. Lagu "Tepuk Amai-amai" ialah lagu [[2:kanak-kanak|asing|iklan]]. Memahami peribahasa penting kerana ia [[3:menyampaikan nasihat dengan bahasa yang indah|menambah bilangan perkataan sahaja|menyusahkan murid]].`);
+P('4.T1','Pasar Tani',`Mak Cik Minah berniaga di pasar tani. Perkataan "pasar" ialah kata nama [[1:am|khas|kerja]]. Mak Cik Minah menjual [[1:sepuluh ekor|sepuluh buah|sepuluh helai]] ayam. Perkataan "ekor" ialah penjodoh bilangan bagi [[2:haiwan|buku|rumah]]. Perkataan "dia" ialah kata ganti nama diri [[2:ketiga|pertama|kedua]]. Perkataan "gembira" ialah kata adjektif [[2:perasaan|waktu|warna]]. Dalam ayat "Dia tidak hadir kerana demam", perkataan "tidak" ialah kata [[3:nafi|hubung|sendi nama]] dan "kerana" ialah kata [[3:hubung|nafi|tanya]].`);
+P('4.T1','Hari Pertandingan',`Ali dan Aminah menyertai pertandingan bercerita. Ali membaca teks itu dengan lancar. Perkataan "membaca" ialah kata [[1:kerja|nama|adjektif]]. Aminah ialah kata nama [[1:khas|am|kerja]]. Dalam ayat "Teks dibaca oleh Ali", kata kerja pasif ialah [[2:dibaca|Ali|teks]]. Perkataan "manis" yang menerangkan rasa ialah kata adjektif [[2:pancaindera|waktu|cara]]. Perkataan "dan" ialah kata [[2:hubung|nafi|kerja]]. Pemenang pertandingan memberitahu bahawa kejayaan diperoleh [[3:melalui usaha dan latihan|tanpa berlatih|dengan kebetulan sahaja]]. Kata hubung "supaya" menyatakan [[3:tujuan|sebab|pertentangan]].`);
+P('4.T2','Pembersihan Kampung',`Penduduk kampung mengadakan pembersihan di kawasan sekitar. Kata dasar bagi "pembersihan" ialah [[1:bersih|pembersih|bersihan]]. Perkataan "terbuka" menggunakan awalan [[1:ter-|me-|ber-]]. Perkataan "berdatangan" menggunakan imbuhan [[2:ber-an|ke-an|pe-an]]. Kata majmuk "kereta api" ialah kata majmuk [[2:bebas|mantap|kiasan]]. Kata ganda "buku-buku" ialah kata ganda [[2:penuh|separa|berima]]. Kata ganda "tetamu" ialah kata ganda [[3:separa|penuh|berima]] kerana hanya sebahagian kata dasar diulang. Perkataan "jawatankuasa" ialah kata majmuk mantap kerana ia ditulis [[3:rapat|berasingan|dengan sempang]].`);
+P('4.T2','Sukan di Sekolah',`Murid-murid menyertai acara sukan pada hari Sabtu. Kata dasar bagi "pemain" ialah [[1:main|pemai|mainan]]. Kata dasar bagi "bacaan" ialah [[1:baca|bacaan|bacar]]. Perkataan "kejayaan" menggunakan apitan [[2:ke-an|pe-an|ber-an]]. Kata ganda "murid-murid" menunjukkan [[2:banyak murid|satu murid|tiada murid]]. Perkataan "pepohon" ialah kata ganda [[2:separa|penuh|berima]]. Gabungan "buku" dan "teks" membentuk kata majmuk [[3:buku teks|teks buku|bukuteks]], yang bermaksud buku rujukan pelajaran.`);
+P('4.T3','Di Kantin',`Ali membeli nasi lemak di kantin. Ayat "Ali membeli nasi lemak." ialah ayat [[1:penyata|tanya|seruan]]. Ayat "Berapakah harganya?" ialah ayat [[1:tanya|penyata|perintah]]. Ayat tanya diakhiri dengan tanda [[2:soal|noktah|seru]]. Dalam ayat aktif "Ibu memasak nasi", subjek ialah [[2:Ibu|memasak|nasi]]. Ayat "Ali makan nasi lemak" ialah ayat [[2:aktif|songsang|tanya]]. Ayat aktif digunakan apabila kita mahu menekankan [[3:pelaku perbuatan|benda yang dikenai perbuatan|tempat sahaja]].`);
+P('4.T3','Kebersihan Kelas',`Murid membersihkan kelas setiap hari. Ayat "Murid menyapu lantai." ialah ayat [[1:penyata|tanya|seruan]]. Ayat "Mengapakah kelas ini kotor?" ialah ayat [[1:tanya|penyata|seruan]]. Dalam ayat "Murid menyapu lantai", predikat ialah [[2:menyapu lantai|Murid|lantai]]. Ayat "Di halaman bermain murid-murid." ialah ayat susunan [[2:songsang|biasa|tanya]]. Ayat "Murid menyapu lantai" ialah ayat susunan [[2:biasa|songsang|tanya]]. Ayat penyata diakhiri dengan tanda [[3:noktah|soal|seru]] kerana ia memberi maklumat.`);
+P('5.M1','Berucap di Perhimpunan',`Pengerusi Kelab Bahasa berucap di hadapan semua murid pada pagi Isnin. Dia memulakan ucapan dengan [[1:salam dan ucapan penghormatan|jeritan|lawak sahaja]]. Dia bercakap dengan [[1:lantang dan jelas|perlahan sekali|laju sekali]]. Situasi berucap di perhimpunan ialah situasi [[2:formal|tidak formal|santai]]. Ayat "Bagaimanakah kita dapat menjaga kebersihan?" biasanya disebut dengan nada [[2:naik|turun|menjerit]]. Apabila tidak bersetuju dengan pendapat orang, kita menyatakannya dengan [[3:sopan dan memberi alasan|kasar dan marah|diam sahaja]] supaya hubungan terpelihara.`);
+P('5.M1','Bercerita Pengalaman',`Siti menceritakan pengalamannya melawat Pulau Dayang Bunting. Dia bercerita mengikut [[1:urutan peristiwa|kehendak hati sahaja|gambar sahaja]]. Dia menggunakan gaya bahasa yang [[1:menarik|mendatar|kasar]]. Ayat "Wah, indahnya pemandangan di sana!" biasanya disebut dengan nada [[2:menunjukkan perasaan|turun|tegas sahaja]]. Apabila menyampaikan pesanan, kita perlu [[2:menyampaikan dengan tepat|mengubah maksud|melupakan sebahagian]]. Rakan-rakan Siti mendengar dengan penuh minat kerana [[3:ceritanya disampaikan dengan intonasi dan ekspresi yang sesuai|ceritanya pendek sahaja|dia menjerit]].`);
+P('5.R1','Membuat Rumusan: Menjaga Alam Sekitar',`Alam sekitar yang bersih penting untuk kesihatan manusia. Orang ramai digalakkan menanam pokok dan tidak [[1:membakar sampah|menyiram pokok|mengutip sampah]] secara terbuka. Pembakaran terbuka menyebabkan jerebu yang [[1:membahayakan|menyihatkan|menyenangkan]] pernafasan. Antonim bagi perkataan "bersih" ialah [[2:kotor|jernih|suci]]. Ayat rumusan hendaklah [[2:ringkas dan mengandungi isi penting|panjang dan berulang|mengandungi semua contoh]]. Rumusan petikan ini ialah [[3:menjaga alam sekitar ialah tanggungjawab semua orang|pokok tidak perlu ditanam|jerebu tidak berbahaya]]. Isi yang paling penting dalam petikan ialah [[3:kesan pembakaran terbuka kepada kesihatan|nama pokok|warna langit]].`);
+P('5.R1','Bahan Multimedia',`Murid zaman kini mencari maklumat melalui pelbagai bahan multimedia seperti video, animasi dan [[1:laman web|pantun|syair]]. Bahan ini membantu murid memahami pelajaran dengan [[1:lebih mudah|lebih sukar|tanpa usaha]]. Perkataan "pelbagai" bersinonim dengan [[2:berbagai-bagai|sedikit|sama]]. Murid perlu memilih maklumat daripada laman web yang [[2:sahih|palsu|tidak dikenali]]. Fakta ialah maklumat yang [[3:benar dan boleh dibuktikan|berdasarkan perasaan|tidak boleh disemak]] manakala pendapat ialah [[3:pandangan seseorang|bukti sains|angka sahaja]].`);
+P('5.W1','Surat Kiriman Tidak Rasmi',`Surat tidak rasmi ditulis kepada [[1:rakan atau keluarga|pengetua sahaja|syarikat]]. Surat itu bermula dengan [[1:alamat penulis dan tarikh|alamat syarikat|nama pengetua]]. Salam pembuka dalam surat tidak rasmi ialah "[[2:Salam sejahtera Ali,|Tuan yang dihormati,|Kepada Pengarah,]]". Perkataan "di" dalam "di Langkawi" ditulis [[2:berasingan|rapat|dengan sempang]]. Surat rasmi pula ditulis kepada [[2:pihak berkuasa atau syarikat|rakan karib|adik sahaja]]. Penutup surat tidak rasmi seperti "Yang benar, Aminah" menunjukkan [[3:penulis mengakhiri surat dengan sopan|penulis marah|penulis lupa isi]]. Bahasa surat rasmi lebih [[3:formal|santai|kasar]] daripada surat tidak rasmi.`);
+P('5.W1','Karangan Menjaga Kesihatan',`Kesihatan ialah harta yang tidak ternilai. Kita perlu makan makanan yang [[1:berkhasiat|manis sahaja|berminyak]] dan bersenam setiap hari. Ayat topik terdapat pada awal [[1:perenggan|surat|tajuk]]. Perkataan "kesihatan" mengandungi apitan [[2:ke-an|pe-an|ber-an]]. Ejaan yang betul ialah "[[2:peperiksaan|pepereksaan|pepiriksaan]]". Kata penghubung "kerana" digunakan untuk menyatakan [[2:sebab|tempat|masa]]. Peribahasa "mencegah lebih baik daripada mengubati" sesuai digunakan dalam penutup kerana ia [[3:menasihati kita menjaga kesihatan lebih awal|mengajar kita membeli ubat|menyuruh kita berhenti makan]].`);
+P('5.S1','Syair dan Peribahasa',`Syair ialah puisi lama yang mempunyai [[1:empat baris|dua baris|tiga baris]] dalam satu rangkap dan rima a-a-a-a. Syair biasanya [[1:dilagukan|dimasak|dilukis]]. Peribahasa "yang bulat tidak datang bergolek, yang pipih tidak datang melayang" bermaksud hasil perlu [[2:diusahakan|ditunggu sahaja|dibuang]]. Peribahasa "sambil menyelam minum air" bermaksud membuat [[2:dua kerja serentak|satu kerja sahaja|kerja yang sia-sia]]. Huruf jawi tunggal dalam perumpamaan "bagai aur dengan tebing" ditulis [[2:berasingan|bersambung sahaja|terbalik]]. Syair sering mengandungi [[3:nasihat dan cerita|angka sahaja|gambar sahaja]] untuk mendidik pendengar.`);
+P('5.S1','Sajak Alam',`Sajak ialah puisi [[1:moden|lama|rakyat]] yang tidak terikat dengan rima tetap. Penyajak biasanya menggunakan bahasa yang [[1:indah|kasar|mudah sahaja]] untuk menyampaikan perasaan. Rangkap sajak terdiri daripada beberapa [[2:baris|nombor|huruf besar]]. Peribahasa "ada gula ada semut" bermaksud tempat yang [[2:menguntungkan didatangi ramai orang|tiada orang datang|gula selalu habis]]. Peribahasa "masuk kandang kambing mengembik" bermaksud [[2:menyesuaikan diri|mengubah orang lain|marah-marah]]. Apabila mendeklamasikan sajak, kita perlu [[3:menghayati makna dan menggunakan intonasi|membaca laju tanpa jeda|menyanyikannya]].`);
+P('5.T1','Ibu Bapa Kita',`Ibu saya ialah seorang jururawat. Perkataan "ialah" ialah kata [[1:pemeri|penguat|bantu]]. Dia sangat penyayang. Perkataan "sangat" ialah kata [[1:penguat|nafi|hubung]]. Ibu boleh memasak pelbagai masakan. Perkataan "boleh" ialah kata [[2:bantu|pemeri|hubung]]. Perkataan "bukan" ialah kata [[2:nafi|bantu|penguat]]. Kata kerja "tidur" ialah kata kerja [[2:tak transitif|transitif|pasif]]. Dalam ayat "Rumah itu adalah besar", perkataan "adalah" ialah kata pemeri yang digunakan sebelum [[3:kata adjektif|kata nama sahaja|kata sendi]].`);
+P('5.T1','Kebun Sayur',`Pak Samad menanam sayur di kebunnya. Perkataan "menanam" ialah kata [[1:kerja|nama|adjektif]]. Perkataan "sayur" ialah kata nama [[1:am|khas|ganti]]. Dalam ayat "Bayi menangis", kata kerja ialah kata kerja [[2:tak transitif|transitif|pasif]]. Perkataan "telah" ialah kata [[2:bantu|penguat|nafi]]. Penjodoh bilangan bagi "pokok" ialah [[2:batang|ekor|buah]]. Kata penguat "amat" dalam "amat rajin" menguatkan [[3:kata adjektif rajin|kata kerja sahaja|kata nama kebun]].`);
+P('5.T2','Kejohanan Sukan',`Kejohanan sukan sekolah diadakan setiap tahun. Kata dasar bagi "kejohanan" ialah [[1:juara|johan|kejuara]]. Perkataan "pemandu" mengandungi awalan [[1:pe-|me-|ber-]]. Perkataan "gerigi" terbentuk daripada kata dasar "gigi" dengan sisipan [[2:-er-|-el-|-em-]]. Perkataan "kejayaan" mempunyai apitan [[2:ke-an|pe-an|ber-an]]. Kata ganda "sayur-mayur" ialah kata ganda [[2:berima|penuh|separa]]. Kata majmuk mantap seperti "tandatangan" ditulis [[3:rapat|berasingan|dengan sempang]] kerana ia sudah menjadi satu perkataan.`);
+P('5.T2','Pulau Langkawi',`Langkawi terkenal sebagai pusat pelancongan. Perkataan "pelancong" mengandungi awalan [[1:pe-|me-|di-]]. Kata dasar bagi "pelancongan" ialah [[1:lancong|pelancong|lancongan]]. Perkataan "telunjuk" terbentuk daripada kata dasar "tunjuk" dengan sisipan [[2:-el-|-er-|-em-]]. Kata ganda "pepohon" ialah kata ganda [[2:separa|penuh|berima]]. Kata majmuk "jawatankuasa" ialah kata majmuk [[2:mantap|bebas|kiasan]]. Perkataan "kemakmuran" mempunyai apitan [[3:ke-an|pe-an|per-an]] dan kata dasar "makmur".`);
+P('5.T3','Pagi Hari Sukan',`Pagi ini cuaca cerah. Ayat "Cuaca cerah." ialah ayat [[1:tunggal|majmuk|tanya]]. Ayat "Murid-murid berbaris dan guru memberi arahan." ialah ayat [[1:majmuk|tunggal|seruan]]. Ayat "Nasi itu dimasak oleh ibu." ialah ayat [[2:pasif|aktif|tanya]]. Ayat "Tolong ambilkan pensel saya." ialah ayat [[2:perintah|penyata|seruan]]. Ayat "Aduh, sakitnya kaki saya!" ialah ayat [[2:seruan|tanya|penyata]]. Ayat majmuk terbentuk daripada dua ayat yang dihubungkan dengan kata [[3:hubung|nafi|tanya]] seperti dan, tetapi atau kerana.`);
+P('5.T3','Bergotong-royong',`Murid bergotong-royong membersihkan padang. Ayat "Murid menyapu sampah." ialah ayat [[1:aktif|pasif|tanya]]. Ayat "Sampah disapu oleh murid." ialah ayat [[1:pasif|aktif|perintah]]. Ayat "Jaga kebersihan kelas." ialah ayat [[2:perintah|penyata|tanya]]. Ayat "Mereka letih tetapi gembira." ialah ayat [[2:majmuk|tunggal|seruan]]. Ayat "Siapakah yang menyapu padang?" diakhiri dengan tanda [[2:soal|noktah|seru]]. Dalam ayat pasif, perkataan yang dikenai perbuatan menjadi [[3:subjek|predikat sahaja|kata hubung]].`);
+P('6.M1','Berhujah dalam Perbahasan',`Pasukan kami membahaskan topik "Teknologi Membantu Pembelajaran". Pengerusi memulakan perbahasan dengan [[1:salam penghormatan|nyanyian|jeritan]]. Setiap pembahas perlu menyatakan [[1:hujah dan bukti|nama kawan sahaja|lawak]]. Hujah yang baik disokong oleh [[2:fakta atau contoh|perasaan semata-mata|tekaan]]. Ayat "Apakah kesan penggunaan telefon pintar?" biasanya disebut dengan nada [[2:naik|turun|menjerit]]. Apabila tidak bersetuju dengan pihak lawan, kita [[3:menyanggah dengan sopan dan memberi bukti|memarahi mereka|menyampuk setiap masa]].`);
+P('6.M1','Bercakap dengan Yakin',`Aminah dipilih menjadi pengacara majlis sekolah. Dia berlatih menyebut kata dengan [[1:betul dan jelas|laju sekali|bisikan]]. Dia memandang [[1:hadirin|lantai sahaja|siling]] semasa bercakap. Majlis rasmi ialah situasi [[2:formal|tidak formal|santai]]. Ayat "Wah, ramainya tetamu hari ini!" biasanya disebut dengan nada [[2:menunjukkan perasaan|turun|tegas]]. Pengacara yang baik perlu [[3:menyesuaikan bahasa dan intonasi dengan situasi|bercakap sama dengan kawan|menggunakan bahasa kasar]] supaya hadirin selesa.`);
+P('6.R1','Merujuk Kamus dan Sumber',`Murid Tahun 6 digalakkan merujuk kamus apabila bertemu perkataan yang sukar. Kamus menyusun perkataan mengikut [[1:abjad|warna|bilangan suku kata]]. Selain kamus, murid boleh merujuk [[1:ensiklopedia|kad ucapan|iklan]] untuk mendapatkan maklumat lengkap. Antonim bagi perkataan "jujur" ialah [[2:curang|amanah|benar]]. Sinonim bagi perkataan "sedih" ialah [[2:pilu|riang|gembira]]. Maklumat yang diperoleh daripada internet perlu [[3:disahkan kebenarannya|diterima tanpa semakan|disebarkan segera]]. Sikap ini penting kerana [[3:maklumat palsu boleh mengelirukan|semua laman web betul|kamus tidak berguna]].`);
+P('6.R1','Pelestarian Hutan',`Hutan ialah rumah kepada pelbagai haiwan. Pembalakan haram menyebabkan hutan [[1:musnah|subur|bertambah]]. Pihak berkuasa menjalankan [[1:rondaan|pertandingan|jualan]] untuk mencegah pembalakan haram. Perkataan "pelestarian" bermaksud usaha [[2:memelihara|memusnahkan|menjual]]. Antonim bagi perkataan "musnah" ialah [[2:kekal|rosak|hancur]]. Kesan pembalakan haram termasuk banjir dan [[3:kehilangan habitat haiwan|pertambahan haiwan|udara bertambah bersih]]. Penulis ingin menyampaikan bahawa [[3:hutan perlu dipelihara demi generasi akan datang|hutan tidak penting|pembalakan perlu digalakkan]].`);
+P('6.W1','Surat Rasmi kepada Pengetua',`Aminah menulis surat rasmi kepada pengetua untuk memohon kebenaran mengadakan gotong-royong. Surat rasmi ditulis kepada [[1:pihak berkuasa atau pengetua|rakan karib|adik sahaja]]. Salam pembuka surat rasmi ialah "[[1:Tuan,|Ali sayang,|Salam rakan,]]". Surat rasmi mengandungi perkara iaitu [[2:tajuk surat|gambar|lukisan]]. Perkataan "di" dalam "di sekolah" ditulis [[2:berasingan|rapat|dengan sempang]]. Penutup surat rasmi ialah "[[2:Sekian, terima kasih.|Sampai jumpa lagi.|Yang sayang,]]". Bahasa surat rasmi mestilah [[3:formal dan santun|santai dan gurauan|kasar]] kerana ia ditujukan kepada orang yang dihormati.`);
+P('6.W1','Karangan Teknologi dan Remaja',`Teknologi memberi banyak manfaat kepada remaja. Pertama, remaja dapat mencari [[1:maklumat|mainan|kasut]] dengan cepat. Kedua, mereka dapat berkomunikasi dengan [[1:rakan jauh|rakan di sebelah sahaja|sesiapa pun tidak]]. Kata penghubung "walaupun" menyatakan [[2:pertentangan|tujuan|masa]]. Kata penghubung "kerana" menyatakan [[2:sebab|tempat|bilangan]]. Ejaan yang betul ialah "[[2:perdagangan|perdaggangan|pordagangan]]". Dalam penutup karangan, penulis mengajak pembaca menggunakan teknologi [[3:dengan bijak dan bertanggungjawab|tanpa batas|sepanjang hari]].`);
+P('6.S1','Seloka dan Puisi',`Seloka ialah puisi lama yang mengandungi [[1:sindiran dan jenaka|nama tempat sahaja|angka sahaja]]. Contoh seloka ialah Seloka Pak Kaduk dan Seloka [[1:Emak Si Randang|Si Tanggang|Si Kancil]]. Sajak ialah puisi [[2:moden|lama sahaja|asing sahaja]]. Peribahasa "kecil tapak tangan, nyiru ditadahkan" bermaksud berterima kasih yang [[2:tidak terhingga|sedikit|tidak ikhlas]]. Huruf jawi tunggal ialah huruf yang ditulis [[2:berasingan|bersambung sahaja|terbalik]]. Seloka sering digunakan untuk [[3:menyindir tingkah laku buruk dengan cara yang menghiburkan|memuji sahaja|menghitung barang]].`);
+P('6.S1','Kata-kata Hikmat',`Kata-kata hikmat mengandungi [[1:nasihat|pertanyaan|bilangan]] yang berguna. Contohnya, "Kejujuran ialah mahkota diri." Peribahasa "sudah terhantuk baru tengadah" bermaksud [[1:insaf selepas ditimpa kesusahan|rajin berusaha|suka bergurau]]. Peribahasa "ada udang di sebalik batu" bermaksud ada niat yang [[2:tersembunyi|jelas|baik sahaja]]. Seloka dan sajak dibaca dengan [[2:intonasi yang sesuai|suara perlahan sekali|laju tanpa jeda]]. Murid yang menghayati kata-kata hikmat akan [[3:membentuk akhlak yang baik|menjadi sombong|mengabaikan nasihat]].`);
+P('6.T1','Hari Pertandingan Bahas',`Amir menyertai pertandingan bahas. Dia berlatih bersungguh-sungguh. Perkataan "bersungguh-sungguh" ialah kata ganda [[1:penuh|berima|separa]]. Perkataan "Amir" ialah kata nama [[1:khas|am|kerja]]. Perkataan "boleh" ialah kata [[2:bantu|penguat|nafi]]. Perkataan "sungguh" dalam "sungguh cantik" ialah kata [[2:penguat|nafi|hubung]]. Kata penegas -lah dalam "Dialah juara" menegaskan [[3:dia sebagai juara|kata kerja|tempat]]. Perkataan "di" ialah kata [[3:sendi nama|hubung|nafi]] kerana ia menunjukkan tempat.`);
+P('6.T1','Di Kedai Buku',`Kakak membeli sebuah kamus di kedai buku. Perkataan "kamus" ialah kata nama [[1:am|khas|ganti]]. Perkataan "membeli" ialah kata [[1:kerja|nama|adjektif]]. Penjodoh bilangan bagi "kamus" ialah [[2:buah|ekor|batang]]. Dalam ayat "Kakak membeli kamus", kata kerja ialah kata kerja [[2:transitif|tak transitif|pasif]]. Perkataan "perlahan" ialah kata [[2:adjektif|nama|hubung]]. Kata penegas -pun dalam "Dia pun hadir" menegaskan [[3:bahagian yang dimaksudkan|kata hubung sahaja|tempat]].`);
+P('6.T2','Perayaan di Sekolah',`Sekolah kami menyambut perayaan dengan meriah. Kata dasar bagi "perayaan" ialah [[1:raya|rayaan|perayaan]]. Kata dasar bagi "keberanian" ialah [[1:berani|beran|keberan]]. Perkataan "pepohon" ialah kata ganda [[2:separa|penuh|berima]]. Perkataan "mengemas" mengandungi awalan [[2:meng-|me-|di-]]. Perkataan "jawatankuasa" ialah kata majmuk [[2:mantap|bebas|istilah khusus sahaja]]. Perkataan "kuda-kuda" menunjukkan [[3:banyak kuda|satu kuda|kuda yang kecil]] kerana ia kata ganda penuh.`);
+P('6.T2','Menjaga Persekitaran',`Murid-murid menjaga persekitaran sekolah. Perkataan "persekitaran" mempunyai apitan [[1:per-an|ber-an|pe-an]]. Kata dasar bagi "pemandu" ialah [[1:pandu|pemandu|mandu]]. Perkataan "gemetar" terbentuk daripada kata dasar "getar" dengan sisipan [[2:-em-|-er-|-el-]]. Perkataan "tandatangan" ialah kata majmuk [[2:mantap|bebas|kiasan]]. Kata ganda "sayur-mayur" ialah kata ganda [[2:berima|penuh|separa]]. Kata dasar penting untuk kita ketahui kerana ia membantu kita [[3:memahami pembentukan dan maksud perkataan|menghafal ayat panjang|menulis tanpa tanda baca]].`);
+P('6.T3','Pelbagai Jenis Ayat',`Guru berkata, "Murid-murid, sila duduk." Ayat itu ialah ayat [[1:perintah|tanya|seruan]]. Guru bertanya, "Siapakah yang belum menyiapkan kerja?" Ayat itu ialah ayat [[1:tanya|penyata|perintah]]. Ayat "Padi itu ditanam oleh petani." ialah ayat [[2:pasif|aktif|tanya]]. Ayat "Pemandangan di pantai itu cantik." ialah ayat susunan [[2:biasa|songsang|tanya]]. Ayat "Cantik sungguh pemandangan itu!" ialah ayat susunan [[3:songsang|biasa|tanya]] kerana predikat mendahului subjek.`);
+P('6.T3','Mesyuarat Pengawas',`Pengawas mengadakan mesyuarat di bilik guru. Ayat "Mereka berbincang tentang kebersihan." ialah ayat [[1:penyata|tanya|seruan]]. Ayat "Berapakah bilangan ahli yang hadir?" ialah ayat [[1:tanya|penyata|perintah]]. Ayat "Ketua pengawas membaca laporan." ialah ayat [[2:aktif|pasif|tanya]]. Ayat "Laporan dibaca oleh ketua pengawas." ialah ayat [[2:pasif|aktif|seruan]]. Ayat "Amboi, rajinnya mereka!" ialah ayat [[2:seruan|tanya|penyata]]. Ayat susunan songsang digunakan untuk [[3:memberi penekanan kepada bahagian predikat|menukar subjek|memendekkan ayat]].`);
+
 
 const BIDANG={M:'Mendengar dan Bertutur',R:'Membaca',W:'Menulis',S:'Aspek Seni Bahasa',T:'Aspek Tatabahasa'};
 function unitsOf(y){return UN.filter(u=>u.y===y)}
 function note(u,i){return u.n.length?u.n[i%u.n.length]:''}
+const TH=/^(Perkataan|Kata |Antonim|Sinonim|Lawan|Peribahasa|Simpulan|Bandingan|Perumpamaan|Suku kata|Huruf|Penjodoh|Pantun|Syair|Sajak|Seloka|Nama |Contoh|Ucapan|Tanda|Rumusan|Memahami|Lagu|Ayat (yang|penyata|tanya|seruan|perintah|aktif|pasif|majmuk|tunggal|susunan|dasar)|Tulisan|Jawi)/;
+const ctx=t=>/["\u201c][^"\u201d]{12,}["\u201d]/.test(t)||!TH.test(t);
+// peraturan skop DSKP: [nama, regex ujian, tahun dibenarkan]
+const SCOPE=(s)=>{const o=[];const t=s.t,A=s.a;const T_=/\.T/.test(s.u||'.T'),S_=/\.S/.test(s.u||'.S');
+ const has=r=>r.test(t+' || '+A);
+ const kk=/kata kerja/i.test(t+A);
+ if(T_&&/\bseruan\b/i.test(t+' '+A)&&!/kata seru/i.test(t))o.push(['seruan',[1,3,5,6]]);
+ if(T_&&/\bperintah\b/i.test(t+' '+A))o.push(['perintah',[1,2,5,6]]);
+ if(T_&&/\bpenyata\b/i.test(t+' '+A))o.push(['penyata',[1,2,4,6]]);
+ if(T_&&/ayat/i.test(t)&&(/\btanya\b/i.test(A)||/ayat tanya/i.test(t)))o.push(['ayat tanya',[1,2,4,6]]);
+ if(T_&&/\bpasif\b/i.test(t+' '+A)){o.push(/ayat/i.test(t)&&!kk?['ayat pasif',[5,6]]:['kk pasif',[1,2,4,5,6]])}
+ if(T_&&/\baktif\b/i.test(t+' '+A)&&!kk)o.push(['ayat aktif',[4,5,6]]);
+ if(T_&&/songsang|susunan biasa/i.test(t+' '+A))o.push(['songsang',[4,5,6]]);
+ if(T_&&/ayat/i.test(t)&&/majmuk/i.test(t+' '+A)&&!/kata majmuk/i.test(t+A))o.push(['ayat majmuk',[1,2,4,5,6]]);
+ if(T_&&/mantap/i.test(t+' '+A))o.push(['mantap',[4,5,6]]);
+ if(T_&&/apitan/i.test(t+' '+A))o.push(['apitan',[4,5,6]]);
+ if(T_&&/sisipan/i.test(t+' '+A))o.push(['sisipan',[5,6]]);
+ if(T_&&/separa/i.test(t+' '+A))o.push(['ganda separa',[3,4,5,6]]);
+ if(T_&&/berentak|ganda\W+berima|berima\W+ganda/i.test(t+' '+A))o.push(['ganda berentak',[3,5,6]]);
+ if(T_&&/penguat|kata bantu|pemeri/i.test(t+' '+A))o.push(['penguat/bantu/pemeri',[5,6]]);
+ if(T_&&/penegas/i.test(t+' '+A))o.push(['penegas',[6]]);
+ if(T_&&/kata nafi/i.test(t+' '+A))o.push(['nafi',[4,6]]);
+ if(T_&&/kata hubung/i.test(t+' '+A))o.push(['hubung',[2,3,4,5,6]]);
+ if(T_&&/kata sendi/i.test(t+' '+A))o.push(['sendi',[1,2,4,6]]);
+ if(T_&&/kata arah|kata seru|\bkata tanya\b/i.test(t+' '+A))o.push(['arah/seru/tanya',[1,2]]);
+ if(T_&&/penjodoh/i.test(t+' '+A))o.push(['penjodoh',[2,4,5,6]]);
+ if(T_&&/kata nama khas/i.test(t+' '+A))o.push(['nama khas',[1,2,4,5,6]]);
+ if(T_&&/kata ganti nama/i.test(t+' '+A))o.push(['ganti nama',[1,2,4,5,6]]);
+ if(T_&&/tak transitif/i.test(t+' '+A))o.push(['tak transitif',[3,4,5,6]]);
+ if(S_&&/pantun/i.test(t))o.push(['pantun',[1,2,3]]);
+ if(S_&&/syair/i.test(t))o.push(['syair',[3,5]]);
+ if(S_&&/seloka/i.test(t))o.push(['seloka',[6]]);
+ if(S_&&/simpulan bahasa/i.test(t))o.push(['simpulan',[1,2,3,4]]);
+ if(S_&&/bandingan semacam/i.test(t+' '+A))o.push(['bandingan',[2,3]]);
+ if(/antonim|sinonim|lawan bagi/i.test(t))o.push(['antonim/sinonim',[2,3,4,5,6]]);
+ return o};
+
+function inScope(u,t,a){return SCOPE({t:t,a:a||'',u:u.id}).every(r=>r[1].includes(u.y))}
 function mkPool(us,kuiz){
  const pool=[];
  us.forEach(u=>{
   const allAns=uniq(u.f.map(x=>x[2]));
-  const mkOpts=(ans,ds)=>{ds=uniq((ds||'').split('|').map(s=>s.trim()).filter(s=>s&&s!==ans));
+  const mkOpts=(ans,ds,tx)=>{ds=uniq((ds||'').split('|').map(s=>s.trim()).filter(s=>s&&s!==ans));if(tx){const k=ds.filter(d=>inScope(u,tx,d));if(k.length>=2)ds=k}
    let more=allAns.filter(a=>a!==ans&&!ds.includes(a));
    while(ds.length<3&&more.length){ds.push(more.splice(rnd(more.length),1)[0])}
    return shuf([ans,...shuf(ds).slice(0,3)])};
-  u.f.forEach((x,i)=>{const [sp,text,ans,d]=x;
-   pool.push({t:'mcq',u,sp,text,opts:mkOpts(ans,d),ans,ex:note(u,i)});
+  u.f.forEach((x,i)=>{const [sp,text,ans,d]=x;if(x[4]!==3&&!ctx(text))return;if(!inScope(u,text,ans))return;
+   pool.push({t:'mcq',u,sp,text,opts:mkOpts(ans,d,text),ans,ex:note(u,i),ar:x[4]});
    if(text.includes('___')&&ans.length<=16&&!u.f.some(z=>z[1]===text&&z[2]!==ans))pool.push({t:'fill',u,sp,text,ans,ex:note(u,i)});
    const ds=uniq((d||'').split('|').filter(Boolean));
    if(text.includes('___')&&ds.length){
-    const truth=rnd(2)===0;const fake=ds[rnd(ds.length)];
+    const truth=rnd(2)===0;let fk=ds.filter(z=>inScope(u,text,z));if(!fk.length)return;const fake=fk[rnd(fk.length)];
     pool.push({t:'tf',u,sp,text:'Betul atau salah? '+text.replace('___',truth?ans:fake),opts:['Betul','Salah'],ans:truth?'Betul':'Salah',ex:'Ayat yang betul: '+text.replace('___',ans)+' '+note(u,i)})}
   });
-  u.p.forEach((x,i)=>{const [sp,key,text,ans,d]=x;
+  u.p.forEach((x,i)=>{const [sp,key,text,ans,d]=x;if(!inScope(u,text,ans))return;
    pool.push({t:'mcq',u,sp,art:key,text,opts:mkOpts(ans,d),ans,ex:note(u,i)})});
-  if(u.pr.length>=3){
-   for(let r=0;r<2;r++){const ps=shuf(u.pr).slice(0,Math.min(4,u.pr.length));
+  const PR=u.pr.filter(p=>inScope(u,p[1],p[2]));if(PR.length>=3){
+   for(let r=0;r<2;r++){const ps=shuf(PR).slice(0,Math.min(4,u.pr.length));
     pool.push({t:'match',u,sp:ps[0][0],text:'Padankan setiap istilah dengan maksud yang betul.',pairs:ps.map(p=>[p[1],p[2]]),ex:'Ulang kaji nota: '+note(u,r)})}}
-  if(!kuiz)u.k.forEach(x=>pool.push({t:'open',u,sp:x[0],text:x[1],sample:x[2],ex:note(u,0)}));
+  if(!kuiz)u.k.filter(x=>inScope(u,x[1],x[2])).forEach(x=>pool.push({t:'open',u,sp:x[0],text:x[1],sample:x[2],ex:note(u,0)}));
  });
+ pool.forEach(q=>{q.ar=q.ar||(q.t==='open'?3:(q.t==='fill'||q.t==='match'||(q.t==='mcq'&&q.text.length>70))?2:1)});
  return pool;
 }
 function picQs(us){const out=[];if(S.tahun>2||!us.length)return out;
  shuf(ART_KEYS).slice(0,4).forEach(k=>{const ds=shuf(ART_KEYS.filter(x=>x!==k)).slice(0,3);
   out.push({t:'mcq',u:us[0],sp:-1,art:k,text:'Apakah nama gambar ini?',opts:shuf([k,...ds]),ans:k,ex:'Perkataan ini ialah '+k+'.'})});return out}
-function pickQs(us,n,kuiz){let pool=mkPool(us,kuiz).concat(picQs(us));
- pool=shuf(pool);const seen=new Set(),out=[];
- for(const q of pool){const key=q.t+q.text+(q.ans||'')+(q.pairs?q.pairs[0][0]:'')+(q.art||'');if(seen.has(key))continue;seen.add(key);out.push(q);if(out.length>=n)break}
- return out}
+function pickQs(us,n,kuiz,ar){let pool=mkPool(us,kuiz).concat(picQs(us).map(q=>Object.assign(q,{ar:1})));if(ar){const f=pool.filter(q=>q.ar===ar);if(f.length>=Math.min(n,10))pool=f}
+ pool=shuf(pool);const seen=new Set(),all=[];
+ for(const q of pool){const key=q.t+q.text+(q.ans||'')+(q.pairs?q.pairs[0][0]:'')+(q.art||'');if(seen.has(key))continue;seen.add(key);all.push(q)}
+ if(ar)return all.slice(0,n);
+ const b={1:all.filter(q=>q.ar===1),2:all.filter(q=>q.ar===2),3:all.filter(q=>q.ar===3)};
+ const want={1:Math.round(n*.5),2:Math.round(n*.3)};want[3]=n-want[1]-want[2];
+ let out=[];[3,2,1].forEach(a=>{out=out.concat(b[a].slice(0,want[a]))});
+ if(out.length<n){const have=new Set(out);out=out.concat(all.filter(q=>!have.has(q)).slice(0,n-out.length))}
+ return shuf(out).slice(0,n)}
 function rec(u,ok,sp){S.a++;if(sp!=null&&sp>=0){const k=u.id+'#'+sp;const r=(S.sps||(S.sps={}))[k]||(S.sps[k]=[0,0]);r[0]++;if(ok)r[1]++}if(ok){S.c++;S.streak++;if(S.streak>S.best)S.best=S.streak}else S.streak=0;
  const r=S.units[u.id]||(S.units[u.id]=[0,0]);r[0]++;if(ok)r[1]++;S.last=Date.now()}
 function level(){const b=S.bintang;return b>=300?'Pakar Bahasa':b>=150?'Pelajar Emas':b>=60?'Pelajar Perak':b>=15?'Pelajar Gangsa':'Pelajar Baharu'}
@@ -1646,9 +2198,9 @@ function pct(){return S.a?Math.round(100*S.c/S.a):0}
 function drawBar(){const b=$('#bar');
  b.innerHTML='<span class="pill">'+esc(S.nama||'Tetamu')+' · Tahun '+S.tahun+'</span><span class="pill">★ <b>'+S.bintang+'</b></span><span class="pill">Tepat <b>'+pct()+'%</b></span><span class="pill">Siri <b>'+S.streak+'</b></span><span class="pill">'+level()+'</span><span class="pill"><span class="dot"></span> <b>'+Math.max(PEERS.length,1)+'</b> dalam talian</span><button class="linkbtn" id="bProf">Tukar profil</button><button class="linkbtn" id="bDl">Muat turun keputusan</button><button class="linkbtn" id="bTh">Tema</button>';
  $('#bProf').onclick=openGate;$('#bDl').onclick=()=>dlMenu();$('#bTh').onclick=themeMenu;
- const t=$('#tabs');const T=[['latihan','Latihan'],['kuiz','Kuiz'],['main','Permainan']];
+ const t=$('#tabs');const T=[['latihan','Latihan'],['munsyi','Munsyi Bahasa'],['petikan','Petikan'],['uasa','UASA / UPSA'],['kuiz','Kuiz'],['main','Permainan']];
  t.innerHTML=T.map(x=>'<button role="tab" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('');
- t.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{tab=bt.dataset.t;run=null;clearT();render()});
+ t.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{tab=bt.dataset.t;run=null;pet=null;ua=null;clearT();render()});
 }
 function setPresence(){if(CAP.room){try{CAP.room.presence({tahun:S.tahun})}catch(e){}}}
 const PALS=[['1','Merah Kuning Kejut','#e10600 0 50%,#ffe500 50% 100%'],['2','Laut Neon','#0b3fd1 0 34%,#00a6ff 34% 67%,#00e0c6 67% 100%'],['3','Hutan Funky','#0a7a3c 0 34%,#39c453 34% 67%,#ffb21f 67% 100%'],['4','Gula-gula','#e0357f 0 34%,#b36bff 34% 67%,#4fe3c1 67% 100%'],['5','Senja Retro','#7a1030 0 34%,#e8452c 34% 67%,#ffb400 67% 100%'],['6','Ungu Limau Kejut','#5a00d6 0 50%,#c6ff00 50% 100%'],['7','Biru Oren Kejut','#0033ff 0 50%,#ff8a00 50% 100%'],['8','Pink Hijau Kejut','#ff0090 0 50%,#00e676 50% 100%'],['9','Hitam Kuning Kejut','#111111 0 50%,#ffe500 50% 100%']];
@@ -1668,15 +2220,18 @@ function openGate(){const g=$('#gate');g.classList.remove('hide');
  '<div class="row" style="margin-top:14px"><button class="btn" id="gGo">Mula belajar</button></div><p class="small muted" id="gErr"></p></div>';
  let y=S.tahun;g.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{y=+b.dataset.y;g.querySelectorAll('[data-y]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('#gGo').onclick=()=>{const n=$('#gN').value.trim();if(n.length<2){$('#gErr').textContent='Sila masukkan nama (sekurang-kurangnya 2 huruf).';return}
-  S.nama=n;S.sekolah=$('#gS').value.trim()||'-';S.tahun=y;sel={};run=null;save();g.classList.add('hide');setPresence();render()};
+  S.nama=n;S.sekolah=$('#gS').value.trim()||'-';S.tahun=y;sel={};run=null;pet=null;ua=null;save();g.classList.add('hide');setPresence();render()};
  setTimeout(()=>{const i=$('#gN');if(i)i.focus()},50)}
 /* ---------- views ---------- */
 function render(){clearT();drawBar();setPresence();const v=$('#view');
  if(tab==='latihan'||tab==='kuiz'){return run?runView(v):pickerView(v)}
+ if(tab==='munsyi')return munsyiView(v);
+ if(tab==='petikan')return petikanView(v);
+ if(tab==='uasa')return uasaView(v);
  if(tab==='main')return gamesView(v);
  return gamesView(v)}
 function pickerView(v){const kz=tab==='kuiz';const us=unitsOf(S.tahun);const ch=sel[tab]||(sel[tab]=new Set(us.map(u=>u.id)));
- let h='<div class="card"><h2>'+(kz?'Kuiz Bermasa':'Latihan')+' · Tahun '+S.tahun+'</h2><p class="muted small">'+(kz?'Jawab 15 soalan. Setiap soalan ada 25 saat. Jawapan tepat ditunjukkan di akhir.':'Anda boleh cuba semula dan membaca penerangan.')+'</p>'+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pN">Bilangan soalan</label><select id="pN">'+[10,15,20,25,30,35,40,45,50].map(n=>'<option value="'+n+'"'+((sel.n||10)===n?' selected':'')+'>'+n+' soalan</option>').join('')+'</select></div>')+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pS">Soalan dipaparkan sekali gus</label><select id="pS">'+[5,6,7,8,9,10].map(n=>'<option value="'+n+'"'+((sel.ps||5)===n?' selected':'')+'>'+n+' soalan</option>').join('')+'</select></div>')+'<p class="muted small">Pilih topik:</p>';
+ let h='<div class="card"><h2>'+(kz?'Kuiz Bermasa':'Latihan')+' · Tahun '+S.tahun+'</h2><p class="muted small">'+(kz?'Jawab 15 soalan. Setiap soalan ada 25 saat. Jawapan tepat ditunjukkan di akhir.':'Anda boleh cuba semula dan membaca penerangan.')+'</p>'+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pN">Bilangan soalan</label><select id="pN">'+[10,15,20,25,30,35,40,45,50].map(n=>'<option value="'+n+'"'+((sel.n||10)===n?' selected':'')+'>'+n+' soalan</option>').join('')+'</select></div>')+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pS">Soalan dipaparkan sekali gus</label><select id="pS">'+[5,6,7,8,9,10].map(n=>'<option value="'+n+'"'+((sel.ps||5)===n?' selected':'')+'>'+n+' soalan</option>').join('')+'</select></div>')+''+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pA">Aras soalan</label><select id="pA">'+[[0,'Campuran (Mudah, Sederhana, Tinggi)'],[1,'Aras 1 - Mudah'],[2,'Aras 2 - Sederhana'],[3,'Aras 3 - Tinggi']].map(a=>'<option value="'+a[0]+'"'+((sel.ar||0)===a[0]?' selected':'')+'>'+a[1]+'</option>').join('')+'</select></div>')+'<p class="muted small">Pilih topik:</p>';
  h+='<div class="row"><button class="btn sm alt" id="pAll">Pilih semua</button><button class="btn sm alt" id="pNone">Kosongkan</button></div><div class="units">';
  const lastB={};us.forEach(u=>{if(lastB[u.b]!==1){lastB[u.b]=1;h+='<strong class="small" style="margin-top:6px">'+esc(u.b)+'</strong>'}
   const r=S.units[u.id]||[0,0];const p=r[0]?Math.round(100*r[1]/r[0]):0;
@@ -1686,12 +2241,12 @@ function pickerView(v){const kz=tab==='kuiz';const us=unitsOf(S.tahun);const ch=
  v.querySelectorAll('[data-u]').forEach(c=>c.onchange=()=>{c.checked?ch.add(c.dataset.u):ch.delete(c.dataset.u)});
  $('#pAll').onclick=()=>{us.forEach(u=>ch.add(u.id));pickerView(v)};$('#pNone').onclick=()=>{ch.clear();pickerView(v)};
  $('#pGo').onclick=()=>{const chosen=us.filter(u=>ch.has(u.id));if(!chosen.length){$('#pHint').textContent='Pilih sekurang-kurangnya satu topik.';return}
-  if(!kz){sel.n=+$('#pN').value;sel.ps=+$('#pS').value}const N=kz?15:(sel.n||10);const qs=pickQs(chosen,N,kz);run={kz,n:N,page:kz?0:(sel.ps||5),qs,i:0,score:0,log:[],tries:0,done:false,locked:false};render()}}
+  if(!kz){sel.n=+$('#pN').value;sel.ps=+$('#pS').value;sel.ar=+$('#pA').value}const N=kz?15:(sel.n||10);const qs=pickQs(chosen,N,kz,kz?0:sel.ar);run={kz,n:N,page:kz?0:(sel.ps||5),qs,i:0,score:0,log:[],tries:0,done:false,locked:false};render()}}
 
 function pageView(v){const start=run.i,end=Math.min(start+run.page,run.qs.length);run.answered=0;const cnt=end-start;
  let h='<div class="card"><div class="row" style="justify-content:space-between"><b>Soalan '+(start+1)+'–'+end+' / '+run.qs.length+'</b><span class="small muted" id="pgst">Dijawab 0 / '+cnt+'</span></div><div class="prog" aria-hidden="true"><i style="width:'+Math.round(100*start/run.qs.length)+'%"></i></div></div>';
  for(let i=start;i<end;i++){const q=run.qs[i];
-  h+='<div class="card qc" data-i="'+i+'"><div class="row" style="justify-content:space-between"><b>'+(i+1)+'.</b><span class="small muted">'+esc(q.u.t)+'</span></div>';
+  h+='<div class="card qc" data-i="'+i+'"><div class="row" style="justify-content:space-between"><b>'+(i+1)+'.</b><span class="small muted">'+ARAS[q.ar||1]+' · '+esc(q.u.t)+'</span></div>';
   if(q.art)h+='<div class="art">'+artSvg(q.art,'Gambar',100)+'</div>';
   h+='<div class="q">'+esc(q.text)+'</div>';
   if(q.t==='mcq'||q.t==='tf')h+='<div class="opts">'+q.opts.map((o,k)=>'<button class="opt" data-o="'+k+'">'+esc(o)+'</button>').join('')+'</div>';
@@ -1720,7 +2275,7 @@ function pageView(v){const start=run.i,end=Math.min(start+run.page,run.qs.length
    fb.innerHTML='<div class="fb info"><b>Jawapan contoh:</b> '+esc(q.sample)+'</div><div class="row" style="margin-top:8px"><span class="small">Adakah jawapan anda hampir sama?</span><button class="btn sm oy">Ya</button><button class="btn sm alt on">Belum</button></div>';
    fb.querySelector('.oy').onclick=()=>{fin(true,true);fb.querySelector('.row').remove()};fb.querySelector('.on').onclick=()=>{fin(false,true);fb.querySelector('.row').remove()}}}
  })}
-function qHead(){const q=run.qs[run.i];return '<div class="row" style="justify-content:space-between"><b>Soalan '+(run.i+1)+' / '+run.qs.length+'</b><span class="small muted">'+esc(q.u.t)+'</span></div><div class="prog" aria-hidden="true"><i style="width:'+Math.round(100*run.i/run.qs.length)+'%"></i></div>'+(run.kz?'<div class="prog" aria-label="Masa" style="height:6px"><i id="tm" style="width:100%;background:var(--gold)"></i></div>':'')}
+function qHead(){const q=run.qs[run.i];return '<div class="row" style="justify-content:space-between"><b>Soalan '+(run.i+1)+' / '+run.qs.length+'</b><span class="small muted">'+ARAS[q.ar||1]+' · '+esc(q.u.t)+'</span></div><div class="prog" aria-hidden="true"><i style="width:'+Math.round(100*run.i/run.qs.length)+'%"></i></div>'+(run.kz?'<div class="prog" aria-label="Masa" style="height:6px"><i id="tm" style="width:100%;background:var(--gold)"></i></div>':'')}
 function runView(v){if(run.done)return resultView(v);if(!run.kz&&run.page)return pageView(v);const q=run.qs[run.i];run.tries=0;run.locked=false;
  let h='<div class="card">'+qHead();
  if(q.art)h+='<div class="art">'+artSvg(q.art,'Gambar',120)+'</div>';
@@ -1781,7 +2336,7 @@ function resultView(v){const n=run.qs.length,fo=run.log.filter(x=>x.firstOk).len
  if(bad.length){h+='<h3 style="margin-top:14px">Soalan yang perlu disemak ('+bad.length+')</h3>'+bad.map((x,i)=>{const q=x.q;const sp=spText(q);return '<div class="fb no" style="margin-bottom:8px"><div class="small"><b>'+esc(q.u.t)+'</b>'+(sp?' · '+esc(sp):'')+'</div><div style="margin:4px 0"><b>'+(i+1)+'. '+esc(q.text)+'</b></div>'+(x.my?'<div>Jawapan anda: '+esc(x.my)+'</div>':'')+'<div>Jawapan betul: '+esc(ansText(q))+'</div>'+(x.ok?'<div class="small">(Akhirnya betul selepas cuba semula.)</div>':'')+(q.ex?'<div class="small" style="margin-top:4px"><b>Ingat:</b> '+esc(q.ex)+'</div>':'')+'</div>'}).join('')}
  h+='<div class="row" style="margin-top:12px"><button class="btn" id="rAgain">Cuba lagi</button><button class="btn alt" id="rPick">Pilih topik lain</button><button class="btn alt" id="rDl">Muat turun keputusan</button></div></div>';
  v.innerHTML=h;
- $('#rAgain').onclick=()=>{const us=unitsOf(S.tahun).filter(u=>(sel[tab]||new Set()).has(u.id));run={kz:run.kz,n:run.n,page:run.page,qs:pickQs(us.length?us:unitsOf(S.tahun),run.n||(run.kz?15:10),run.kz),i:0,score:0,log:[],tries:0,done:false,locked:false};render()};
+ $('#rAgain').onclick=()=>{const us=unitsOf(S.tahun).filter(u=>(sel[tab]||new Set()).has(u.id));run={kz:run.kz,n:run.n,page:run.page,qs:pickQs(us.length?us:unitsOf(S.tahun),run.n||(run.kz?15:10),run.kz,run.kz?0:sel.ar),i:0,score:0,log:[],tries:0,done:false,locked:false};render()};
  $('#rPick').onclick=()=>{run=null;render()};$('#rDl').onclick=()=>dlMenu()}
 /* ---------- games ---------- */
 function gamePool(){const us=unitsOf(S.tahun);return us}
@@ -1900,6 +2455,103 @@ function dlMenu(){const g=$('#gate');g.classList.remove('hide');
  $('#dX').onclick=()=>g.classList.add('hide');
  $('#dH').onclick=async()=>{const ok=await saveBlob('keputusan_bm_tahun'+S.tahun+'.html',new Blob([reportHtml({title:'Keputusan Pembelajaran Kendiri Bahasa Melayu',cols,rows:myRows()},head)],{type:'text/html'}));$('#dM').textContent=ok?'Fail dihantar.':'Gagal memuat turun.'};
  $('#dP').onclick=async()=>{try{await pdfOut('keputusan_bm_tahun'+S.tahun+'.pdf','Keputusan Pembelajaran Kendiri Bahasa Melayu',head,cols,myRows());$('#dM').textContent='Fail dihantar.'}catch(e){$('#dM').textContent='PDF tidak dapat dijana sekarang. Cuba HTML.'}}}
+/* ---------- Petikan ---------- */
+function unitOf(id){return UN.find(u=>u.id===id)||{id,t:'',b:'',sp:[]}}
+function petOf(y){return PET.filter(p=>+p.id.split('.')[0]===y)}
+function petBlanks(p){return p.segs.filter(s=>typeof s!=='string')}
+function petHtml(p,opts,dis,pre){let n=0;return p.segs.map(s=>{if(typeof s==='string')return esc(s);const k=n++;return '<select class="'+pre+'" data-k="'+k+'" aria-label="Tempat kosong '+(k+1)+'"'+(dis?' disabled':'')+'><option value="">('+(k+1)+')</option>'+opts[k].map(o=>'<option>'+esc(o)+'</option>').join('')+'</select>'}).join('')}
+function petikanView(v){
+ if(!pet){const ps=petOf(S.tahun);const pt=S.pt||(S.pt={});
+  let h='<div class="card"><h2>Petikan · Tahun '+S.tahun+'</h2><p class="muted small">Baca petikan dan pilih jawapan yang betul untuk setiap tempat kosong. Setiap petikan mempunyai soalan Aras 1 (Mudah), Aras 2 (Sederhana) dan Aras 3 (Tinggi). Petikan dikaitkan dengan topik DSKP.</p>';
+  if(!ps.length)h+='<p>Belum ada petikan untuk tahun ini.</p>';
+  let lastU='';ps.forEach((p,i)=>{const u=unitOf(p.id);if(u.id!==lastU){lastU=u.id;h+='<strong class="small" style="display:block;margin-top:10px">'+esc(u.b)+': '+esc(u.t)+'</strong>'}
+   const b=pt[p.id+'|'+p.t];h+='<div class="row" style="margin:4px 0"><button class="btn sm" data-p="'+i+'">'+esc(p.t)+'</button><span class="small muted">'+petBlanks(p).length+' soalan'+(b!=null?' · terbaik '+b+'%':'')+'</span></div>'});
+  v.innerHTML=h+'</div>';v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pet={p:ps[+b.dataset.p],ps};render();window.scrollTo(0,0)});return}
+ const p=pet.p,bl=petBlanks(p);pet.opts=pet.opts||bl.map(b=>shuf([b.ans,...b.ds]));
+ v.innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><b>'+esc(p.t)+'</b><span class="small muted">'+esc(unitOf(p.id).t)+'</span></div><div class="q" style="line-height:2.4;font-weight:400">'+petHtml(p,pet.opts,false,'pb')+'</div><div class="row" style="margin-top:10px"><button class="btn" id="pkGo">Semak</button><button class="btn alt" id="pkBack">Senarai petikan</button></div><div id="pkFb"></div></div>';
+ $('#pkBack').onclick=()=>{pet=null;render()};
+ $('#pkGo').onclick=()=>{const sels=[...v.querySelectorAll('.pb')];const fb=$('#pkFb');if(sels.some(s=>!s.value)){fb.innerHTML='<div class="fb no">Sila jawab semua tempat kosong dahulu.</div>';return}
+  const u=unitOf(p.id);const ar={1:[0,0],2:[0,0],3:[0,0]};let ok=0;const bad=[];
+  sels.forEach((s,k)=>{const b=bl[k],r=s.value===b.ans;ar[b.a][0]++;if(r){ar[b.a][1]++;ok++}else bad.push([k,b]);s.disabled=true;s.style.borderColor=r?'var(--good)':'var(--bad)';rec(u,r,-1);if(r)S.bintang++});
+  const pc=Math.round(100*ok/bl.length);const pt=S.pt||(S.pt={}),key=p.id+'|'+p.t;if(pt[key]==null||pc>pt[key])pt[key]=pc;save();drawBar();$('#pkGo').disabled=true;
+  fb.innerHTML='<div class="fb '+(pc>=70?'ok':'info')+'"><b>Skor: '+ok+' / '+bl.length+' ('+pc+'%)</b> '+'★'.repeat(stars(pc))+'☆'.repeat(3-stars(pc))+'</div><div class="tw"><table><thead><tr><th>Aras</th><th>Betul</th></tr></thead><tbody>'+[1,2,3].filter(a=>ar[a][0]).map(a=>'<tr><td>'+ARAS[a]+'</td><td>'+ar[a][1]+' / '+ar[a][0]+'</td></tr>').join('')+'</tbody></table></div>'+(bad.length?'<h3 style="margin-top:10px">Semak jawapan</h3>'+bad.map(x=>'<div class="fb no" style="margin-bottom:6px">('+(x[0]+1)+') '+ARAS[x[1].a]+' · Jawapan betul: <b>'+esc(x[1].ans)+'</b></div>').join(''):'<div class="fb ok">Semua betul. Cemerlang!</div>')+'<div class="row" style="margin-top:10px"><button class="btn" id="pkNext">Petikan lain</button><button class="btn alt" id="pkAgain">Cuba semula</button></div>';
+  $('#pkNext').onclick=()=>{pet=null;render()};$('#pkAgain').onclick=()=>{pet={p,ps:pet.ps};render()}};
+}
+/* ---------- UASA / UPSA ---------- */
+const WR={
+4:{C:[['Tulis satu perenggan tentang kebersihan kelas anda. Gunakan lima hingga tujuh ayat.','Ayat topik, dua atau tiga ayat huraian, ayat penutup.'],['Tulis satu perenggan tentang kegiatan anda pada hari Sabtu.','Bila, di mana, dengan siapa, apa yang dibuat, perasaan anda.'],['Tulis satu perenggan tentang haiwan kesayangan anda.','Nama, rupa, sifat, cara menjaganya.']],D:[['Tulis sebuah karangan tentang "Hari Sukan di Sekolah Saya". Tulis sekurang-kurangnya 80 patah perkataan.','Pendahuluan, tiga isi (persiapan, acara, perasaan), penutup.'],['Tulis sebuah karangan tentang "Gotong-royong di Kampung Saya".','Pendahuluan, isi (persediaan, kerja, hasil), penutup dengan nilai murni.'],['Tulis sebuah karangan tentang "Pengalaman Saya Melawat Tempat Menarik".','Tempat, perjalanan, aktiviti, pengajaran.']]},
+5:{C:[['Tulis satu perenggan tentang cara menjaga kesihatan. Gunakan sekurang-kurangnya enam ayat.','Ayat topik, tiga isi (makanan, senaman, rehat), penutup.'],['Tulis satu perenggan tentang kepentingan membaca buku.','Ayat topik, dua manfaat, contoh, penutup.'],['Tulis satu perenggan tentang cara menjaga alam sekitar.','Ayat topik, tindakan, kesan, penutup.']],D:[['Tulis sebuah karangan tentang "Kepentingan Menjaga Alam Sekitar".','Pendahuluan, tiga isi dengan contoh, penutup dengan nasihat.'],['Tulis sebuah karangan tentang "Peristiwa yang Tidak Dapat Saya Lupakan".','Pendahuluan, peristiwa, perasaan, pengajaran.'],['Tulis sebuah karangan tentang "Kelebihan dan Kekurangan Teknologi Maklumat".','Pendahuluan, kelebihan, kekurangan, penutup.']]},
+6:{C:[['Tulis satu perenggan tentang peranan murid Tahun 6 sebagai contoh kepada adik-adik. Gunakan sekurang-kurangnya tujuh ayat.','Ayat topik, tiga huraian dengan contoh, ayat penutup.'],['Tulis satu perenggan tentang manfaat bersukan.','Ayat topik, manfaat fizikal dan mental, contoh, penutup.'],['Tulis satu perenggan tentang cara menggunakan internet dengan selamat.','Ayat topik, langkah-langkah, kesan, penutup.']],D:[['Tulis sebuah karangan tentang "Teknologi Membantu Kehidupan Remaja".','Pendahuluan, isi (maklumat, komunikasi, hiburan), kesan buruk, penutup.'],['Tulis sebuah karangan tentang "Cita-cita Saya dan Usaha untuk Mencapainya".','Cita-cita, sebab, usaha, harapan.'],['Tulis sebuah karangan tentang "Peranan Murid dalam Memelihara Kebersihan Sekolah".','Pendahuluan, isi, cadangan, penutup.']]},
+1:{C:[['Tulis tiga ayat tentang keluarga anda.','Siapa ahli keluarga anda? Apa yang mereka suka lakukan?'],['Tulis tiga ayat tentang sekolah anda.','Nama sekolah, kelas, kawan.'],['Tulis tiga ayat tentang makanan kegemaran anda.','Nama makanan, rasa, siapa yang memasak.']]},
+2:{C:[['Tulis satu perenggan pendek tentang hari anda di sekolah. Gunakan empat ayat.','Pagi, belajar, rehat, pulang.'],['Tulis satu perenggan pendek tentang haiwan kesayangan anda.','Nama, rupa, apa yang dimakan.'],['Tulis satu perenggan pendek tentang cuti sekolah anda.','Ke mana, dengan siapa, apa yang dilakukan.']]},
+3:{C:[['Tulis satu perenggan tentang kegiatan anda semasa cuti sekolah. Gunakan lima ayat.','Ayat topik, dua huraian, perasaan, penutup.'],['Tulis satu perenggan tentang sahabat baik anda.','Nama, sifat baik, kegiatan bersama.'],['Tulis satu perenggan tentang cara menjaga kebersihan diri.','Ayat topik, langkah, kesan, penutup.']]}};
+const RUB={C:[['Isi yang tepat dengan tajuk',4],['Ayat lengkap dan tersusun',3],['Ejaan dan tanda baca',3]],D:[['Isi dan huraian',8],['Bahasa dan ayat',6],['Ejaan dan tanda baca',3],['Pendahuluan dan penutup',3]]};
+const UAFMT={4:'1 jam 15 minit · 50 markah',5:'1 jam 15 minit · 50 markah',6:'1 jam 15 minit · 50 markah',1:'Model latihan · 40 minit',2:'Model latihan · 45 minit',3:'Model latihan · 50 minit'};
+function uaSetup(v){const y=S.tahun;const hi=y>=4;const hist=(S.uh||[]).filter(x=>x.y===y).slice(-5).reverse();
+ v.innerHTML='<div class="card"><h2>UASA / UPSA · Tahun '+y+'</h2><p class="muted small">Latih jawab soalan mengikut format penilaian sekolah rendah supaya anda biasa dengan kertas sebenar. Soalan dipilih daripada topik DSKP Tahun '+y+'. Ini kertas model latihan, bukan kertas rasmi.</p>'+
+ '<div class="fb info"><b>Format ('+UAFMT[y]+')</b><br>Bahagian A: soalan aneka pilihan.<br>Bahagian B: betul/salah, padanan, isi tempat kosong dengan bank perkataan dan petikan.<br>Bahagian C: '+(hi?'menulis perenggan (10 markah) dan Bahagian D: karangan (20 markah).':'menulis ayat atau perenggan pendek.')+'</div>'+
+ '<div class="row" style="margin-top:12px"><button class="btn" data-j="UPSA">Mula model UPSA</button><button class="btn alt" data-j="UASA">Mula model UASA</button></div><p class="small muted">UPSA: separuh pertama sesi (tanpa unit tatabahasa terakhir). UASA: semua topik. Sesuaikan dengan RPT sekolah anda.</p>'+
+ (hist.length?'<h3 style="margin-top:12px">Keputusan terdahulu</h3><ul>'+hist.map(x=>'<li>'+esc(x.j)+' · '+esc(x.d)+' · objektif '+x.a+' / '+x.b+'</li>').join('')+'</ul>':'')+'</div>';
+ v.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{ua=uaBuild(b.dataset.j);render();window.scrollTo(0,0)})}
+function uaBuild(j){const y=S.tahun;let us=unitsOf(y);if(j==='UPSA'){const f=us.filter(u=>!/T3$/.test(u.id));if(f.length>=4)us=f}
+ const pool=shuf(mkPool(us,true));const seen=new Set();const take=(f,n)=>{const o=[];for(const q of pool){if(o.length>=n)break;if(!f(q))continue;const k=q.t+q.text+q.ans;if(seen.has(k))continue;seen.add(k);o.push(q)}return o};
+ const A=take(q=>q.t==='mcq'&&!q.art&&q.text.length>=28,10).map(q=>{let o=q.opts;if(y<4){o=shuf([q.ans,...shuf(o.filter(x=>x!==q.ans)).slice(0,2)])}return Object.assign({},q,{opts:o})});
+ const B1=take(q=>q.t==='tf',5);
+ const B2=y>=4?take(q=>q.t==='match',1):[];
+ const ansSeen=new Set();const B3=take(q=>q.t==='fill'&&!/\s/.test(q.ans)&&q.ans.length>=3&&!ansSeen.has(q.ans)&&(ansSeen.add(q.ans),true),5);
+ const ps=petOf(y);const B4=ps.length?ps[rnd(ps.length)]:null;
+ const C=WR[y].C[rnd(3)],D=WR[y].D?WR[y].D[rnd(3)]:null;
+ return {j,y,A,B1,B2,B3,B4,C,D,bank:shuf(B3.map(q=>q.ans)),opts4:B4?petBlanks(B4).map(b=>shuf([b.ans,...b.ds])):[],done:false}}
+function uaView(v){const P0=ua,y=P0.y;let h='<div class="card"><h2>Model '+P0.j+' · Tahun '+y+'</h2><p class="small muted">'+UAFMT[y]+'. Jawab semua soalan, kemudian tekan Hantar.</p></div>';let n=0;
+ h+='<div class="card"><h3>Bahagian A: Pilih jawapan yang betul</h3>'+P0.A.map((q,i)=>'<div class="qc" style="margin:12px 0"><div class="q">'+(++n)+'. '+esc(q.text.replace(/___/g,'.....'))+'</div>'+q.opts.map((o,k)=>'<label class="opt" style="display:block;margin:4px 0"><input type="radio" name="a'+i+'" value="'+k+'"> '+esc(o)+'</label>').join('')+'</div>').join('')+'</div>';
+ h+='<div class="card"><h3>Bahagian B</h3>';
+ if(P0.B1.length)h+='<p><b>B1. Betul atau salah?</b></p>'+P0.B1.map((q,i)=>'<div class="qc" style="margin:10px 0"><div class="q">'+(++n)+'. '+esc(q.text.replace('Betul atau salah? ',''))+'</div><label class="opt" style="display:inline-block;margin-right:6px"><input type="radio" name="t'+i+'" value="Betul"> Betul</label><label class="opt" style="display:inline-block"><input type="radio" name="t'+i+'" value="Salah"> Salah</label></div>').join('');
+ if(P0.B2.length){const q=P0.B2[0],defs=shuf(q.pairs.map(p=>p[1]));h+='<p style="margin-top:14px"><b>B2. Padankan istilah dengan maksud yang betul.</b></p>'+q.pairs.map((p,k)=>'<div class="mrow"><b>'+esc(p[0])+'</b><select class="mm" data-m="'+k+'"><option value="">Pilih…</option>'+defs.map(d=>'<option>'+esc(d)+'</option>').join('')+'</select></div>').join('')}
+ if(P0.B3.length)h+='<p style="margin-top:14px"><b>B3. Isi tempat kosong dengan perkataan daripada bank perkataan.</b></p><div class="fb info"><b>Bank perkataan:</b> '+P0.bank.map(esc).join(' · ')+'</div>'+P0.B3.map((q,i)=>'<div class="qc" style="margin:10px 0"><div class="q">'+(++n)+'. '+esc(q.text.replace(/___/,'')===q.text?q.text:q.text.replace('___','.....'))+' <select class="bb" data-i="'+i+'"><option value="">Pilih…</option>'+P0.bank.map(b=>'<option>'+esc(b)+'</option>').join('')+'</select></div></div>').join('');
+ if(P0.B4)h+='<p style="margin-top:14px"><b>B4. Baca petikan dan pilih jawapan yang betul.</b></p><div class="q" style="line-height:2.4;font-weight:400">'+petHtml(P0.B4,P0.opts4,false,'pp')+'</div>';
+ h+='</div><div class="card"><h3>Bahagian C</h3><p>'+esc(P0.C[0])+'</p><textarea class="ansin" id="wC" rows="6" aria-label="Jawapan Bahagian C"></textarea>'+(P0.D?'<h3 style="margin-top:14px">Bahagian D</h3><p>'+esc(P0.D[0])+'</p><textarea class="ansin" id="wD" rows="12" aria-label="Jawapan Bahagian D"></textarea>':'')+'</div>';
+ h+='<div class="card"><div class="row"><button class="btn" id="uaGo">Hantar</button><button class="btn alt" id="uaX">Keluar</button></div><div id="uaRes"></div></div>';
+ v.innerHTML=h;$('#uaX').onclick=()=>{ua=null;render()};
+ $('#uaGo').onclick=()=>{if(P0.done)return;const un=(q)=>q.u;const secs=[];const bad=[];let a=0,b=0;
+  const sec=(name,ok,tot)=>secs.push([name,ok,tot]);
+  let ok=0;P0.A.forEach((q,i)=>{const c=v.querySelector('input[name=a'+i+']:checked');const r=c&&q.opts[+c.value]===q.ans;rec(q.u,!!r,q.sp);if(r){ok++;S.bintang++}else bad.push([q,c?q.opts[+c.value]:'(tiada jawapan)',q.ans]);const lab=c&&c.parentNode;if(lab)lab.style.borderColor=r?'var(--good)':'var(--bad)'});sec('A',ok,P0.A.length);
+  if(P0.B1.length){ok=0;P0.B1.forEach((q,i)=>{const c=v.querySelector('input[name=t'+i+']:checked');const r=c&&c.value===q.ans;rec(q.u,!!r,q.sp);if(r){ok++;S.bintang++}else bad.push([q,c?c.value:'(tiada jawapan)',q.ans])});sec('B1',ok,P0.B1.length)}
+  if(P0.B2.length){const q=P0.B2[0];ok=0;[...v.querySelectorAll('.mm')].forEach(s=>{const r=s.value===q.pairs[+s.dataset.m][1];if(r)ok++;s.style.borderColor=r?'var(--good)':'var(--bad)'});rec(q.u,ok===q.pairs.length,q.sp);if(ok<q.pairs.length)bad.push([q,'(padanan)',q.pairs.map(p=>p[0]+' = '+p[1]).join('; ')]);sec('B2',ok,q.pairs.length)}
+  if(P0.B3.length){ok=0;[...v.querySelectorAll('.bb')].forEach(s=>{const q=P0.B3[+s.dataset.i];const r=s.value===q.ans;rec(q.u,r,q.sp);if(r){ok++;S.bintang++}else bad.push([q,s.value||'(tiada jawapan)',q.ans]);s.style.borderColor=r?'var(--good)':'var(--bad)'});sec('B3',ok,P0.B3.length)}
+  if(P0.B4){const bl=petBlanks(P0.B4),u=unitOf(P0.B4.id);ok=0;[...v.querySelectorAll('.pp')].forEach((s,k)=>{const r=s.value===bl[k].ans;rec(u,r,-1);if(r){ok++;S.bintang++}else bad.push([{text:'Petikan "'+P0.B4.t+'" ('+(k+1)+')',u,sp:-1},s.value||'(tiada jawapan)',bl[k].ans]);s.style.borderColor=r?'var(--good)':'var(--bad)'});sec('B4',ok,bl.length)}
+  a=secs.reduce((x,s)=>x+s[1],0);b=secs.reduce((x,s)=>x+s[2],0);
+  P0.done=true;v.querySelectorAll('input,select,textarea').forEach(x=>{x.disabled=true});$('#uaGo').disabled=true;
+  (S.uh||(S.uh=[])).push({y,j:P0.j,d:new Date().toLocaleDateString('ms-MY'),a,b});S.uh=S.uh.slice(-30);save();drawBar();
+  const wr=(k,pr)=>'<div class="card" style="margin:10px 0"><b>Bahagian '+k+' (penilaian kendiri, '+RUB[k].reduce((x,r)=>x+r[1],0)+' markah)</b><p class="small muted">Bandingkan tulisan anda dengan panduan, kemudian pilih markah untuk setiap kriteria. Minta guru menyemak tulisan anda.</p><div class="fb info"><b>Panduan isi:</b> '+esc(pr[1])+'</div>'+RUB[k].map((r,i)=>'<div class="mrow"><span>'+esc(r[0])+' (maks '+r[1]+')</span><select class="sm" data-k="'+k+'">'+Array.from({length:r[1]+1},(_,z)=>'<option>'+z+'</option>').join('')+'</select></div>').join('')+'<b id="tot'+k+'">Markah: 0 / '+RUB[k].reduce((x,r)=>x+r[1],0)+'</b></div>';
+  const names={A:'Bahagian A',B1:'B1 Betul/Salah',B2:'B2 Padanan',B3:'B3 Bank perkataan',B4:'B4 Petikan'};
+  const pc=Math.round(100*a/b);
+  $('#uaRes').innerHTML='<h3 style="margin-top:14px">Keputusan objektif</h3><div class="fb '+(pc>=70?'ok':'info')+'"><b>'+a+' / '+b+' ('+pc+'%)</b> '+'★'.repeat(stars(pc))+'☆'.repeat(3-stars(pc))+'</div><div class="tw"><table><thead><tr><th>Bahagian</th><th>Markah</th></tr></thead><tbody>'+secs.map(s=>'<tr><td>'+names[s[0]]+'</td><td>'+s[1]+' / '+s[2]+'</td></tr>').join('')+'</tbody></table></div>'+(bad.length?'<h3 style="margin-top:12px">Soalan untuk disemak ('+bad.length+')</h3>'+bad.map(x=>'<div class="fb no" style="margin-bottom:6px"><div class="small"><b>'+esc(x[0].u.t)+'</b></div><div>'+esc(x[0].text.replace('Betul atau salah? ',''))+'</div><div>Jawapan anda: '+esc(x[1])+'</div><div>Jawapan betul: <b>'+esc(x[2])+'</b></div></div>').join(''):'<div class="fb ok">Semua soalan objektif betul!</div>')+'<h3 style="margin-top:12px">Penulisan</h3>'+wr('C',P0.C)+(P0.D?wr('D',P0.D):'')+'<div class="row" style="margin-top:10px"><button class="btn" id="uaAgain">Cuba model baharu</button></div>';
+  document.querySelectorAll('.sm').forEach(s=>s.disabled=false);
+  document.querySelectorAll('.sm').forEach(s=>s.onchange=()=>{const k=s.dataset.k;const t=[...document.querySelectorAll('.sm[data-k='+k+']')].reduce((x,e)=>x+(+e.value),0);$('#tot'+k).textContent='Markah: '+t+' / '+RUB[k].reduce((x,r)=>x+r[1],0)});
+  $('#uaAgain').disabled=false;$('#uaAgain').onclick=()=>{ua=uaBuild(P0.j);render();window.scrollTo(0,0)};
+  $('#uaRes').scrollIntoView&&$('#uaRes').scrollIntoView({behavior:'smooth'})}}
+function uasaView(v){return ua?uaView(v):uaSetup(v)}
+/* ---------- Munsyi Bahasa ---------- */
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function munU(id,y){const T=n=>y+'.T'+n;let n=1;
+ if(y===1){n={nama:1,kerja:2,adj:2}[id]||3}
+ else if(y===2){n={nama:1,kerja:1,adj:2,hubung:2,sendi:2,tugas2:2}[id]||3}
+ else if(y===3){n=['ayatjenis','ayattm','aktifpasif'].includes(id)?2:1}
+ else{n=['imbuhan','majmuk','ganda'].includes(id)?2:['ayatjenis','ayattm','aktifpasif','songsang'].includes(id)?3:1}
+ return [T(n)]}
+function inSpec(sp,y){return sp.split(',').some(p=>{const r=p.split('-').map(Number);return r.length===1?r[0]===y:(y>=r[0]&&y<=r[1])})}
+function mnItems(a,y){const o=[];a.forEach(t=>{const m=/^@([\d,\-]+)\|(.*)$/.exec(t);if(!m)o.push(t);else if(inSpec(m[1],y)){const nw=y>1&&!inSpec(m[1],y-1);o.push((nw?'[[B]]':'')+m[2])}});return o}
+function munsyiView(v){const y=S.tahun;const ts=MUN.filter(m=>m.yrs.includes(y));
+ let h='<div class="card"><h2>Munsyi Bahasa · Tahun '+y+'</h2><p class="muted small">Nota tatabahasa mengikut DSKP Tahun '+y+'. Buka setiap tajuk, baca contoh ayat dan cuba soalan ringkas. Tekan Latihan topik ini untuk berlatih lagi.</p></div>';
+ ts.forEach(m=>{const li=a=>{const z=mnItems(a,y);return z.length?'<ul>'+z.map(i=>'<li>'+(i.startsWith('[[B]]')?'<span class="chip" style="min-height:0;padding:0 8px;font-size:12px">Baharu</span> '+md(i.slice(5)):md(i))+'</li>').join('')+'</ul>':''};
+  const sec=(t,a)=>{const x=li(a);return x?'<h3>'+t+'</h3>'+x:''};
+  h+='<details class="card" data-m="'+m.id+'"><summary><b>'+esc(m.t)+'</b> <span class="small muted">'+esc(m.sp[y]||'')+'</span></summary><div class="fb info" style="margin-top:8px">'+esc(m.thp[y]||'')+'</div>'+li(m.isi)+sec('Contoh ayat',m.contoh)+sec('Kesilapan lazim',m.salah)+'<div class="fb ok"><b>Tip mengingat:</b> '+esc(m.tip)+'</div><h3 style="margin-top:12px">Cuba sendiri</h3>'+
+  m.uji.filter(u=>!u[3]||u[3].includes(y)).map((u,i)=>'<div class="qc" style="margin:8px 0" data-ans="'+esc(u[1][u[2]])+'"><div class="q">'+md(u[0].replace(/___/g,'.....'))+'</div><div class="opts">'+shuf(u[1]).map(o=>'<button class="opt">'+esc(o)+'</button>').join('')+'</div><div class="fbq"></div></div>').join('')+
+  '<div class="row" style="margin-top:8px"><button class="btn sm" data-go="'+m.id+'">Latihan topik ini</button></div></details>'});
+ v.innerHTML=h;
+ v.querySelectorAll('.qc').forEach(q=>{const a=q.dataset.ans;q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===a;q.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add('ok')});if(!ok)b.classList.add('no');q.querySelector('.fbq').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul!':'Jawapan: '+esc(a))+'</div>'})});
+ v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sel.latihan=new Set(munU(b.dataset.go,y));tab='latihan';run=null;render();window.scrollTo(0,0)})}
+
 /* ---------- start ---------- */
 load();applyPal();render();if(!S.nama)openGate();
 (async()=>{CAP.dl=await cap('downloads');
