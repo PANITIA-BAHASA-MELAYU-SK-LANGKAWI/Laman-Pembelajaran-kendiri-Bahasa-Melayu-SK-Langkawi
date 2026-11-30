@@ -1924,7 +1924,7 @@ const MUN=[
  thp:{1:'Tahun 1: kenal dan gunakan kata adjektif.',2:'Tahun 2: sifat, warna, ukuran, bentuk dan waktu.',3:'Tahun 3: termasuk kata adjektif jarak.',4:'Tahun 4: cara, perasaan, pancaindera dan waktu.',5:'Tahun 5: pelbagai kata adjektif.',6:'Tahun 6: pelbagai kata adjektif dalam teks.'},
  isi:['**Kata adjektif** ialah perkataan yang menerangkan sifat atau keadaan kata nama.','@1,2,5,6|Sifat: rajin, jujur, pandai. Warna: merah, hijau, biru. Ukuran: besar, kecil, panjang, tinggi. Bentuk: bulat, segi empat.','@2,4-6|Waktu: pagi, petang, malam, lewat, awal.','@3,5,6|Jarak: jauh, dekat.','@4-6|Perasaan: gembira, sedih, marah, takut.','@4-6|Pancaindera: manis, pahit, harum, kasar, bising, terang.','@4-6|Cara: laju, perlahan, cermat, dengan teliti.','Adjektif boleh didahului kata penguat seperti **sangat**, **amat**, **sungguh**.'],
  contoh:['Gajah itu **besar**.','Kek itu **manis** dan **lembut**.','Pemandangan di sini **sungguh indah**.'],
- salah:['Mengelirukan adjektif dengan kata kerja. Ingat: adjektif menerangkan kata nama, kata kerja menyatakan perbuatan.'],
+ salah:['Mengelirukan adjektif dengan kata kerja. Adjektif menerangkan kata nama, kata kerja menyatakan perbuatan.'],
  tip:'Cuba letak "sangat" di depan perkataan itu. Jika sesuai (sangat besar, sangat manis), ia kata adjektif.',
  uji:[['Air sungai itu sangat ___.',['jernih','menulis','kerana'],0],['Kek itu ___ dan manis.',['lembut','meja','di'],0]]},
 {id:'hubung',t:'Kata Hubung',yrs:[2,3,4,5,6],
@@ -2114,6 +2114,15 @@ P('6.T3','Mesyuarat Pengawas',`Pengawas mengadakan mesyuarat di bilik guru. Ayat
 const BIDANG={M:'Mendengar dan Bertutur',R:'Membaca',W:'Menulis',S:'Aspek Seni Bahasa',T:'Aspek Tatabahasa'};
 function unitsOf(y){return UN.filter(u=>u.y===y)}
 function note(u,i){return u.n.length?u.n[i%u.n.length]:''}
+const STOP=new Set(['ialah','yang','dan','atau','bagi','dengan','untuk','dalam','adalah','itu','ini','pada','kepada','daripada','perkataan','betul','tepat','mempunyai','menjadi','contoh','contohnya','kita','saya']);
+function toks(s){return uniq((String(s).toLowerCase().match(/[a-z\-]{4,}/g)||[]).filter(w=>!STOP.has(w)))}
+function bestNote(u,qt,at){const qs=toks(qt),as=toks(at);let best='',bs=0;
+ u.n.forEach(n=>(String(n).match(/[^.!?]+[.!?]+/g)||[String(n)]).forEach(s=>{const l=s.toLowerCase();const a=String(at).toLowerCase().trim();if(a&&!l.includes(a))return;let sc=0;qs.forEach(w=>{if(l.includes(w))sc++});as.forEach(w=>{if(l.includes(w))sc+=2});if(sc>bs){bs=sc;best=s}}));
+ return bs>=2&&best.trim().length<=120?best.trim():''}
+function exOf(u,text,ans,open){const f=open?'':(/___|\.\.\./.test(text)?text.replace(/___|\.\.\./,ans):'');const nt=bestNote(u,text,open?'':ans);
+ let s=open?'':(f?'Ayat yang betul: '+f:'Jawapan yang betul: '+ans+'.');
+ if(nt)s+=(s?' ':'')+nt;return s}
+function exOfMatch(u,ps){const s='Padanan yang betul: '+ps.map(p=>p[1]+' = '+p[2]).join('; ')+'.';return s}
 const TH=/^(Perkataan|Kata |Antonim|Sinonim|Lawan|Peribahasa|Simpulan|Bandingan|Perumpamaan|Suku kata|Huruf|Penjodoh|Pantun|Syair|Sajak|Seloka|Nama |Contoh|Ucapan|Tanda|Rumusan|Memahami|Lagu|Ayat (yang|penyata|tanya|seruan|perintah|aktif|pasif|majmuk|tunggal|susunan|dasar)|Tulisan|Jawi)/;
 const ctx=t=>/["\u201c][^"\u201d]{12,}["\u201d]/.test(t)||!TH.test(t);
 // peraturan skop DSKP: [nama, regex ujian, tahun dibenarkan]
@@ -2161,19 +2170,19 @@ function mkPool(us,kuiz){
    while(ds.length<3&&more.length){ds.push(more.splice(rnd(more.length),1)[0])}
    return shuf([ans,...shuf(ds).slice(0,3)])};
   u.f.forEach((x,i)=>{const [sp,text,ans,d]=x;if(x[4]!==3&&!ctx(text))return;if(!inScope(u,text,ans))return;
-   pool.push({t:'mcq',u,sp,text,opts:mkOpts(ans,d,text),ans,ex:note(u,i),ar:x[4]});
-   if(text.includes('___')&&ans.length<=16&&!u.f.some(z=>z[1]===text&&z[2]!==ans))pool.push({t:'fill',u,sp,text,ans,ex:note(u,i)});
+   pool.push({t:'mcq',u,sp,text,opts:mkOpts(ans,d,text),ans,ex:exOf(u,text,ans),ar:x[4]});
+   if(text.includes('___')&&ans.length<=16&&!u.f.some(z=>z[1]===text&&z[2]!==ans))pool.push({t:'fill',u,sp,text,ans,ex:exOf(u,text,ans)});
    const ds=uniq((d||'').split('|').filter(Boolean));
    if(text.includes('___')&&ds.length){
     const truth=rnd(2)===0;let fk=ds.filter(z=>inScope(u,text,z));if(!fk.length)return;const fake=fk[rnd(fk.length)];
-    pool.push({t:'tf',u,sp,text:'Betul atau salah? '+text.replace('___',truth?ans:fake),opts:['Betul','Salah'],ans:truth?'Betul':'Salah',ex:'Ayat yang betul: '+text.replace('___',ans)+' '+note(u,i)})}
+    pool.push({t:'tf',u,sp,text:'Betul atau salah? '+text.replace('___',truth?ans:fake),opts:['Betul','Salah'],ans:truth?'Betul':'Salah',ex:exOf(u,text,ans)})}
   });
   u.p.forEach((x,i)=>{const [sp,key,text,ans,d]=x;if(!inScope(u,text,ans))return;
-   pool.push({t:'mcq',u,sp,art:key,text,opts:mkOpts(ans,d),ans,ex:note(u,i)})});
+   pool.push({t:'mcq',u,sp,art:key,text,opts:mkOpts(ans,d),ans,ex:exOf(u,text,ans)})});
   const PR=u.pr.filter(p=>inScope(u,p[1],p[2]));if(PR.length>=3){
    for(let r=0;r<2;r++){const ps=shuf(PR).slice(0,Math.min(4,u.pr.length));
-    pool.push({t:'match',u,sp:ps[0][0],text:'Padankan setiap istilah dengan maksud yang betul.',pairs:ps.map(p=>[p[1],p[2]]),ex:'Ulang kaji nota: '+note(u,r)})}}
-  if(!kuiz)u.k.filter(x=>inScope(u,x[1],x[2])).forEach(x=>pool.push({t:'open',u,sp:x[0],text:x[1],sample:x[2],ex:note(u,0)}));
+    pool.push({t:'match',u,sp:ps[0][0],text:'Padankan setiap istilah dengan maksud yang betul.',pairs:ps.map(p=>[p[1],p[2]]),ex:exOfMatch(u,ps)})}}
+  if(!kuiz)u.k.filter(x=>inScope(u,x[1],x[2])).forEach(x=>pool.push({t:'open',u,sp:x[0],text:x[1],sample:x[2],ex:exOf(u,x[1],x[2],true)}));
  });
  pool.forEach(q=>{q.ar=q.ar||(q.t==='open'?3:(q.t==='fill'||q.t==='match'||(q.t==='mcq'&&q.text.length>70))?2:1)});
  return pool;
@@ -2260,7 +2269,7 @@ function pageView(v){const start=run.i,end=Math.min(start+run.page,run.qs.length
  const upd=()=>{$('#pgst').textContent='Dijawab '+run.answered+' / '+cnt;if(run.answered>=cnt)nxt.disabled=false};
  nxt.onclick=()=>{run.i=end;if(run.i>=run.qs.length){run.done=true;save()}render();window.scrollTo(0,0)};
  v.querySelectorAll('.qc').forEach(card=>{const q=run.qs[+card.dataset.i];let tries=0,locked=false,my='';const fb=card.querySelector('.fbq');
-  const showF=(ok,extra)=>{fb.innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul! ':'')+(extra||'')+'</div>'+(q.ex?'<div class="fb info"><b>Ingat:</b> '+esc(q.ex)+'</div>':'')};
+  const showF=(ok,extra)=>{fb.innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul! ':'')+(extra||'')+'</div>'+(q.ex?'<div class="fb info"><b>Penerangan:</b> '+esc(q.ex)+'</div>':'')};
   const fin=(ok,first)=>{if(locked)return;locked=true;if(first){rec(q.u,ok,q.sp);if(ok)S.bintang+=1}if(ok)run.score++;run.log.push({q,ok,firstOk:!!(ok&&first),my});save();drawBar();card.style.borderColor=ok?'var(--good)':'var(--bad)';run.answered++;upd()};
   if(q.t==='mcq'||q.t==='tf'){card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;const ok=q.opts[+b.dataset.o]===q.ans;tries++;if(tries===1)my=q.opts[+b.dataset.o];
    if(ok){b.classList.add('ok');card.querySelectorAll('.opt').forEach(x=>x.disabled=true);showF(true);fin(true,tries===1)}
@@ -2300,7 +2309,7 @@ function finishQ(q,ok,firstTry){if(run.locked)return;run.locked=true;clearT();
 function timeUp(q){MY='(tiada jawapan, masa tamat)';document.querySelectorAll('.opt,#fgo,#mgo,#ogo').forEach(b=>b.disabled=true);
  if(q.t!=='open'){const fb=$('#fb');fb.innerHTML='<div class="fb no">Masa tamat.'+(run.kz?'':' Jawapan: '+esc(q.ans))+'</div>'}
  finishQ(q,false,true)}
-function showFb(ok,q,extra){$('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul! ':'')+(extra||'')+'</div>'+(q.ex?'<div class="fb info"><b>Ingat:</b> '+esc(q.ex)+'</div>':'')}
+function showFb(ok,q,extra){$('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'Betul! ':'')+(extra||'')+'</div>'+(q.ex?'<div class="fb info"><b>Penerangan:</b> '+esc(q.ex)+'</div>':'')}
 function ansOpt(b,q){if(run.locked)return;const val=q.opts[+b.dataset.o];if(!MY)MY=val;const ok=val===q.ans;run.tries++;
  if(run.kz){document.querySelectorAll('.opt').forEach(x=>{x.disabled=true});b.classList.add('pick');finishQ(q,ok,true);return}
  if(ok){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);showFb(true,q);finishQ(q,true,run.tries===1)}
@@ -2333,7 +2342,7 @@ function resultView(v){const n=run.qs.length,fo=run.log.filter(x=>x.firstOk).len
  const sps=[];tl.forEach(t=>Object.keys(t.sp).forEach(k=>{const r=t.sp[k];if(r[1]<r[0])sps.push([k,r[0]-r[1],r[0]])}));
  if(sps.length){sps.sort((a,b)=>b[1]-a[1]);h+='<h3 style="margin-top:14px">Standard Pembelajaran yang perlu diulang</h3><ul>'+sps.slice(0,8).map(s=>'<li>'+esc(s[0])+' <span class="muted small">('+s[1]+' salah daripada '+s[2]+' soalan)</span></li>').join('')+'</ul>'}
  const bad=run.log.filter(x=>!x.firstOk);
- if(bad.length){h+='<h3 style="margin-top:14px">Soalan yang perlu disemak ('+bad.length+')</h3>'+bad.map((x,i)=>{const q=x.q;const sp=spText(q);return '<div class="fb no" style="margin-bottom:8px"><div class="small"><b>'+esc(q.u.t)+'</b>'+(sp?' · '+esc(sp):'')+'</div><div style="margin:4px 0"><b>'+(i+1)+'. '+esc(q.text)+'</b></div>'+(x.my?'<div>Jawapan anda: '+esc(x.my)+'</div>':'')+'<div>Jawapan betul: '+esc(ansText(q))+'</div>'+(x.ok?'<div class="small">(Akhirnya betul selepas cuba semula.)</div>':'')+(q.ex?'<div class="small" style="margin-top:4px"><b>Ingat:</b> '+esc(q.ex)+'</div>':'')+'</div>'}).join('')}
+ if(bad.length){h+='<h3 style="margin-top:14px">Soalan yang perlu disemak ('+bad.length+')</h3>'+bad.map((x,i)=>{const q=x.q;const sp=spText(q);return '<div class="fb no" style="margin-bottom:8px"><div class="small"><b>'+esc(q.u.t)+'</b>'+(sp?' · '+esc(sp):'')+'</div><div style="margin:4px 0"><b>'+(i+1)+'. '+esc(q.text)+'</b></div>'+(x.my?'<div>Jawapan anda: '+esc(x.my)+'</div>':'')+'<div>Jawapan betul: '+esc(ansText(q))+'</div>'+(x.ok?'<div class="small">(Akhirnya betul selepas cuba semula.)</div>':'')+(q.ex?'<div class="small" style="margin-top:4px"><b>Penerangan:</b> '+esc(q.ex)+'</div>':'')+'</div>'}).join('')}
  h+='<div class="row" style="margin-top:12px"><button class="btn" id="rAgain">Cuba lagi</button><button class="btn alt" id="rPick">Pilih topik lain</button><button class="btn alt" id="rDl">Muat turun keputusan</button></div></div>';
  v.innerHTML=h;
  $('#rAgain').onclick=()=>{const us=unitsOf(S.tahun).filter(u=>(sel[tab]||new Set()).has(u.id));run={kz:run.kz,n:run.n,page:run.page,qs:pickQs(us.length?us:unitsOf(S.tahun),run.n||(run.kz?15:10),run.kz,run.kz?0:sel.ar),i:0,score:0,log:[],tries:0,done:false,locked:false};render()};
