@@ -1,0 +1,17 @@
+{
+  "name": "Laman Pembelajaran Kendiri Bahasa Melayu SK",
+  "short_name": "BM Kendiri",
+  "description": "Latihan, kuiz dan permainan Bahasa Melayu Tahun 1 hingga Tahun 6 mengikut DSKP.",
+  "lang": "ms",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffec3d",
+  "theme_color": "#e10600",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

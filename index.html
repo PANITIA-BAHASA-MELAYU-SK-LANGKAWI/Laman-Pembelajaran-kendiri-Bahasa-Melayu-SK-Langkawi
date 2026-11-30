@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e10600">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BM Kendiri">
 <title>Laman Pembelajaran Kendiri Bahasa Melayu SK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2563,6 +2570,17 @@ function munsyiView(v){const y=S.tahun;const ts=MUN.filter(m=>m.yrs.includes(y))
 
 /* ---------- start ---------- */
 load();applyPal();render();if(!S.nama)openGate();
+/* ---------- pasang sebagai aplikasi (PWA) ---------- */
+(function(){
+ try{if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+ let dp=null;const sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa)return;
+ const btn=document.createElement('button');btn.className='btn sm hide';btn.textContent='Pasang aplikasi';btn.style.cssText='position:fixed;right:12px;bottom:12px;z-index:15';document.body.appendChild(btn);
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;btn.classList.remove('hide')});
+ btn.onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;btn.classList.add('hide')};
+ window.addEventListener('appinstalled',()=>btn.classList.add('hide'));
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(ios){btn.classList.remove('hide');btn.onclick=()=>{const g=document.getElementById('gate');g.classList.remove('hide');g.innerHTML='<div class="card"><h2 id="gt">Pasang aplikasi</h2><p>Tekan butang Kongsi (petak dengan anak panah) dalam Safari, kemudian pilih <b>Tambah ke Skrin Utama</b>.</p><div class="row"><button class="btn" id="iX">Tutup</button></div></div>';document.getElementById('iX').onclick=()=>g.classList.add('hide')}}
+})();
 (async()=>{CAP.dl=await cap('downloads');
  CAP.room=await cap('room');if(CAP.room){try{CAP.room.onPeers(l=>{PEERS=Array.isArray(l)?l:Object.values(l||{});drawBar()});setPresence()}catch(e){}}
  })();
