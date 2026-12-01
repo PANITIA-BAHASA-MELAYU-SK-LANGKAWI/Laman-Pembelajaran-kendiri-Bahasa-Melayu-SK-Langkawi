@@ -2226,7 +2226,7 @@ function drawBar(){const b=$('#bar');
  const ys=$('#ysel');ys.innerHTML='<span class="yl">Pilih Tahun:</span><div class="ys">'+[1,2,3,4,5,6].map(y=>'<button type="button" data-yy="'+y+'" aria-pressed="'+(S.tahun===y)+'" aria-label="Tahun '+y+'"><small>Tahun</small>'+y+'</button>').join('')+'</div>';
  ys.querySelectorAll('[data-yy]').forEach(bt=>bt.onclick=()=>{const y=+bt.dataset.yy;if(y===S.tahun)return;S.tahun=y;sel={};run=null;pet=null;ua=null;save();render()});
  $('#bProf').onclick=openGate;$('#bDl').onclick=()=>dlMenu();$('#bTh').onclick=themeMenu;
- const t=$('#tabs');const T=[['latihan','Latihan'],['munsyi','Munsyi Bahasa'],['petikan','Petikan'],['uasa','UASA / UPSA'],['kuiz','Kuiz'],['main','Permainan']];
+ const t=$('#tabs');const T=[['latihan','Latihan'],['munsyi','Munsyi Bahasa'],['petikan','Petikan'],['uasa','UASA / UPSA'],['kuiz','Kuiz'],['main','Permainan'],['analisis','Analisis']];
  t.innerHTML=T.map(x=>'<button role="tab" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('');
  t.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{tab=bt.dataset.t;run=null;pet=null;ua=null;clearT();render()});
 }
@@ -2252,11 +2252,32 @@ function openGate(){const g=$('#gate');g.classList.remove('hide');
 /* ---------- views ---------- */
 function render(){clearT();drawBar();setPresence();const v=$('#view');
  if(tab==='latihan'||tab==='kuiz'){return run?runView(v):pickerView(v)}
+ if(tab==='analisis')return analisisView(v);
  if(tab==='munsyi')return munsyiView(v);
  if(tab==='petikan')return petikanView(v);
  if(tab==='uasa')return uasaView(v);
  if(tab==='main')return gamesView(v);
  return gamesView(v)}
+/* ---------- Analisis ---------- */
+function analisisView(v){
+ const us=unitsOf(S.tahun);
+ const rows=us.map(u=>{const r=S.units[u.id]||[0,0];return {u:u,n:r[0],c:r[1],p:r[0]?Math.round(100*r[1]/r[0]):-1}});
+ const tried=rows.filter(r=>r.n>0),tn=tried.reduce((a,r)=>a+r.n,0),tc=tried.reduce((a,r)=>a+r.c,0);
+ const strong=tried.filter(r=>r.n>=3&&r.p>=80).sort((a,b)=>b.p-a.p),weak=tried.filter(r=>r.n>=3&&r.p<50).sort((a,b)=>a.p-b.p),mid=tried.filter(r=>r.n>=3&&r.p>=50&&r.p<80).sort((a,b)=>a.p-b.p);
+ const li=r=>'<li style="margin:3px 0"><b>'+esc(r.u.t)+'</b> <span class="small muted">('+esc(r.u.b)+', '+r.p+'%)</span></li>';
+ let ws=[];us.forEach(u=>u.sp.forEach((t,i)=>{const r=(S.sps||{})[u.id+'#'+i];if(r&&r[0]>=3&&Math.round(100*r[1]/r[0])<50)ws.push({t:t,u:u,p:Math.round(100*r[1]/r[0])})}));
+ ws.sort((a,b)=>a.p-b.p);
+ let h='<div class="card"><h2>Analisis Saya 📊 · Tahun '+S.tahun+'</h2><p class="muted small">Lihat topik yang kuat dan topik yang perlu diperkukuh. Data dikira daripada soalan yang dijawab pada peranti ini. Tukar tahun di bahagian atas untuk melihat tahun lain.</p></div>';
+ if(!tried.length)h+='<div class="card"><b>Belum ada data untuk Tahun '+S.tahun+'.</b><p>Jawab latihan atau kuiz dahulu. Analisis akan muncul di sini.</p></div>';
+ else{const pc=Math.round(100*tc/tn);
+  h+='<div class="card"><h3 style="margin-top:0">Ringkasan</h3><div class="row" style="gap:18px;flex-wrap:wrap"><div><div style="font-size:30px;font-weight:800">'+pc+'%</div><div class="small muted">jawapan tepat</div></div><div><div style="font-size:30px;font-weight:800">'+tn+'</div><div class="small muted">soalan dijawab</div></div><div><div style="font-size:30px;font-weight:800">'+tried.length+' / '+us.length+'</div><div class="small muted">topik dicuba</div></div></div></div>';
+  h+='<div class="card"><h3 style="margin-top:0">💪 Topik kukuh</h3>'+(strong.length?'<ul style="margin:6px 0 0 18px;padding:0">'+strong.map(li).join('')+'</ul>':'<p class="small muted">Belum ada. Jawab sekurang-kurangnya 3 soalan bagi satu topik dan capai 80% ke atas.</p>')+'</div>';
+  h+='<div class="card"><h3 style="margin-top:0">🌱 Perlu diperkukuh</h3>'+((weak.length||mid.length)?'<ul style="margin:6px 0 0 18px;padding:0">'+weak.concat(mid).map(li).join('')+'</ul>':'<p class="small muted">Tiada topik lemah buat masa ini. Teruskan berlatih!</p>')+(weak.length?'<div class="row" style="margin-top:12px"><button class="btn" id="anGo">🎯 Perkukuh topik lemah</button></div>':'')+'</div>';
+  if(ws.length)h+='<div class="card"><h3 style="margin-top:0">Standard pembelajaran yang masih lemah</h3><ul style="margin:6px 0 0 18px;padding:0">'+ws.slice(0,8).map(x=>'<li style="margin:3px 0">'+esc(x.t)+' <span class="small muted">('+esc(x.u.t)+', '+x.p+'%)</span></li>').join('')+'</ul></div>';
+  h+='<div class="card"><h3 style="margin-top:0">Semua topik Tahun '+S.tahun+'</h3>'+rows.map(r=>{const st=r.n?status(r.p):null;return '<div style="margin:9px 0"><div class="row" style="justify-content:space-between;gap:8px"><span class="small"><b>'+esc(r.u.t)+'</b> <span class="muted">· '+esc(r.u.b)+'</span></span><span class="small" style="white-space:nowrap">'+(r.n?r.c+'/'+r.n+' ('+r.p+'%) · '+st[0]:'belum cuba')+'</span></div><div class="meter" aria-hidden="true" style="margin-top:4px"><i style="width:'+(r.n?r.p:0)+'%"></i></div></div>'}).join('')+'</div>';
+ }
+ v.innerHTML=h;
+ const go=$('#anGo');if(go)go.onclick=()=>{sel.latihan=new Set(weak.slice(0,5).map(r=>r.u.id));tab='latihan';run=null;render();window.scrollTo(0,0)}}
 function pickerView(v){const kz=tab==='kuiz';const us=unitsOf(S.tahun);const ch=sel[tab]||(sel[tab]=new Set(us.map(u=>u.id)));
  let h='<div class="card"><h2>'+(kz?'Kuiz Bermasa':'Latihan')+' · Tahun '+S.tahun+'</h2><p class="muted small">'+(kz?'Jawab 15 soalan. Setiap soalan ada 25 saat. Jawapan tepat ditunjukkan di akhir.':'Anda boleh cuba semula dan membaca penerangan.')+'</p>'+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pN">Bilangan soalan</label><select id="pN">'+[10,15,20,25,30,35,40,45,50].map(n=>'<option value="'+n+'"'+((sel.n||10)===n?' selected':'')+'>'+n+' soalan</option>').join('')+'</select></div>')+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pS">Soalan dipaparkan sekali gus</label><select id="pS">'+[5,6,7,8,9,10].map(n=>'<option value="'+n+'"'+((sel.ps||5)===n?' selected':'')+'>'+n+' soalan</option>').join('')+'</select></div>')+''+(kz?'':'<div class="fld" style="max-width:260px;margin:6px 0"><label for="pA">Aras soalan</label><select id="pA">'+[[0,'Campuran (Mudah, Sederhana, Tinggi)'],[1,'Aras 1 - Mudah'],[2,'Aras 2 - Sederhana'],[3,'Aras 3 - Tinggi']].map(a=>'<option value="'+a[0]+'"'+((sel.ar||0)===a[0]?' selected':'')+'>'+a[1]+'</option>').join('')+'</select></div>')+'<p class="muted small">Pilih topik:</p>';
  h+='<div class="row"><button class="btn sm alt" id="pAll">Pilih semua</button><button class="btn sm alt" id="pNone">Kosongkan</button></div><div class="units">';
