@@ -2240,15 +2240,14 @@ function themeMenu(){const g=$('#gate');g.classList.remove('hide');
  $('#tX').onclick=()=>g.classList.add('hide')}
 /* ---------- gate ---------- */
 function openGate(){const g=$('#gate');g.classList.remove('hide');
- g.innerHTML='<div class="card"><h2 id="gt">Selamat datang!</h2><p class="muted small">Masukkan maklumat untuk menyimpan kemajuan. Cukup nama panggilan, sekolah dan tahun.</p>'+
- '<div class="fld"><label for="gN">Nama (panggilan)</label><input id="gN" maxlength="40" autocomplete="off" value="'+esc(S.nama)+'"></div>'+
+ g.innerHTML='<div class="card"><h2 id="gt">Selamat datang!</h2><p class="muted small">Pilihan sahaja. Kamu boleh terus belajar tanpa mengisi nama.</p>'+
+ '<div class="fld"><label for="gN">Nama panggilan (pilihan)</label><input id="gN" maxlength="40" autocomplete="off" value="'+esc(S.nama)+'"></div>'+
  '<div class="fld" style="margin-top:8px"><label for="gS">Sekolah</label><input id="gS" maxlength="60" value="'+esc(S.sekolah)+'"></div>'+
  '<div style="margin-top:8px" class="small muted">Tahun</div><div class="yrs" id="gY">'+[1,2,3,4,5,6].map(y=>'<button class="chip" data-y="'+y+'" aria-pressed="'+(S.tahun===y)+'">'+y+'</button>').join('')+'</div>'+
  '<p class="small muted" style="margin-top:12px">Kemajuan disimpan pada peranti ini sahaja. Tiada data murid dihantar kepada sesiapa.</p>'+
  '<div class="row" style="margin-top:14px"><button class="btn" id="gGo">Mula belajar</button></div><p class="small muted" id="gErr"></p></div>';
  let y=S.tahun;g.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{y=+b.dataset.y;g.querySelectorAll('[data-y]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('#gGo').onclick=()=>{const n=$('#gN').value.trim();if(n.length<2){$('#gErr').textContent='Sila masukkan nama (sekurang-kurangnya 2 huruf).';return}
-  S.nama=n;S.sekolah=$('#gS').value.trim()||'-';S.tahun=y;sel={};run=null;pet=null;ua=null;save();g.classList.add('hide');setPresence();render()};
+ $('#gGo').onclick=()=>{const n=$('#gN').value.trim();S.nama=n;S.sekolah=$('#gS').value.trim()||'-';S.tahun=y;sel={};run=null;pet=null;ua=null;save();g.classList.add('hide');setPresence();render()};
  setTimeout(()=>{const i=$('#gN');if(i)i.focus()},50)}
 /* ---------- views ---------- */
 function render(){clearT();drawBar();setPresence();const v=$('#view');
@@ -2581,7 +2580,7 @@ function munsyiView(v){const y=S.tahun;const ts=MUN.filter(m=>m.yrs.includes(y))
  v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sel.latihan=new Set(munU(b.dataset.go,y));tab='latihan';run=null;render();window.scrollTo(0,0)})}
 
 /* ---------- start ---------- */
-load();applyPal();render();if(!S.nama)openGate();
+load();applyPal();render();
 /* ---------- pasang sebagai aplikasi (PWA) ---------- */
 (function(){
  try{if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
