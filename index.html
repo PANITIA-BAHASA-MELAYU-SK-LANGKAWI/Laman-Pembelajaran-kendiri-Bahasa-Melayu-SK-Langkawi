@@ -31,6 +31,15 @@ button,input,select,textarea{font:inherit}
 .pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.15);border-radius:99px;padding:4px 12px}
 .dot{width:9px;height:9px;border-radius:50%;background:#58e08f}
 .linkbtn{background:none;border:0;color:#d6e2ff;text-decoration:underline;cursor:pointer;padding:2px 4px;font-size:14px}
+.ysel{display:flex;align-items:center;gap:8px;margin:2px 0 12px;flex-wrap:wrap}
+.ysel .yl{font-family:var(--display);font-weight:700;font-size:17px;color:#fff;margin-right:2px}
+.ysel .ys{display:flex;gap:7px;flex:1 1 320px;max-width:560px}
+.ysel button{flex:1;min-width:0;min-height:52px;border:3px solid #1d1230;border-radius:14px;background:#fff;color:#1d1230;font-family:'Fredoka',var(--display),sans-serif;font-weight:700;font-size:22px;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 0 #1d1230;transition:transform .08s}
+.ysel button small{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.ysel button:hover{transform:translateY(-2px)}
+.ysel button[aria-pressed=true]{background:var(--gold,#ffd400);color:#1d1230;transform:translateY(3px);box-shadow:0 0 0 #1d1230,0 0 0 4px #fff;outline:0}
+.ysel button[aria-pressed=true] small{opacity:1}
+@media(max-width:480px){.ysel .yl{flex:0 0 100%}.ysel .ys{flex:1 1 100%;max-width:none}.ysel button{font-size:20px;min-height:54px}}
 .tabs{display:flex;gap:4px;overflow-x:auto}
 .tabs button{flex:1 0 auto;background:rgba(255,255,255,.1);color:#e3eafc;border:0;border-radius:12px 12px 0 0;padding:11px 16px;font-family:var(--display);font-weight:500;font-size:17px;cursor:pointer;min-height:46px}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--teal);font-weight:700}
@@ -167,6 +176,7 @@ h2{font-family:'Bungee','Fredoka',sans-serif;font-size:20px;color:var(--teal)}
 <h1>Laman Pembelajaran Kendiri Bahasa Melayu SK</h1>
 <p>Berlatih, jawab kuiz dan main permainan mengikut Standard Pembelajaran DSKP Bahasa Melayu Tahun 1 hingga Tahun 6.</p>
 <div class="bar" id="bar"></div>
+<div class="ysel" id="ysel" role="group" aria-label="Pilih tahun"></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 </div></header>
 <main id="view" aria-live="polite"></main>
@@ -2213,6 +2223,8 @@ function pct(){return S.a?Math.round(100*S.c/S.a):0}
 /* ---------- header ---------- */
 function drawBar(){const b=$('#bar');
  b.innerHTML='<span class="pill">'+esc(S.nama||'Tetamu')+' · Tahun '+S.tahun+'</span><span class="pill">★ <b>'+S.bintang+'</b></span><span class="pill">Tepat <b>'+pct()+'%</b></span><span class="pill">Siri <b>'+S.streak+'</b></span><span class="pill">'+level()+'</span><span class="pill"><span class="dot"></span> <b>'+Math.max(PEERS.length,1)+'</b> dalam talian</span><button class="linkbtn" id="bProf">Tukar profil</button><button class="linkbtn" id="bDl">Muat turun keputusan</button><button class="linkbtn" id="bTh">Tema</button>';
+ const ys=$('#ysel');ys.innerHTML='<span class="yl">Pilih Tahun:</span><div class="ys">'+[1,2,3,4,5,6].map(y=>'<button type="button" data-yy="'+y+'" aria-pressed="'+(S.tahun===y)+'" aria-label="Tahun '+y+'"><small>Tahun</small>'+y+'</button>').join('')+'</div>';
+ ys.querySelectorAll('[data-yy]').forEach(bt=>bt.onclick=()=>{const y=+bt.dataset.yy;if(y===S.tahun)return;S.tahun=y;sel={};run=null;pet=null;ua=null;save();render()});
  $('#bProf').onclick=openGate;$('#bDl').onclick=()=>dlMenu();$('#bTh').onclick=themeMenu;
  const t=$('#tabs');const T=[['latihan','Latihan'],['munsyi','Munsyi Bahasa'],['petikan','Petikan'],['uasa','UASA / UPSA'],['kuiz','Kuiz'],['main','Permainan']];
  t.innerHTML=T.map(x=>'<button role="tab" data-t="'+x[0]+'" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('');
